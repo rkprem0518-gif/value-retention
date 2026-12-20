@@ -5,11 +5,36 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import zipfile
 
 from train import HERE
 
 OUT = HERE / "outputs"
 STATUS = OUT / "study-status.json"
+
+
+def has_result(cmd):
+    script = Path(cmd[1]).name
+    if script in ("measure.py", "knowledge.py") or (script == "analyze.py" and "--out" in cmd):
+        target = Path(cmd[cmd.index("--out") + 1])
+        if target.suffix == ".npz":
+            return target.is_file() and zipfile.is_zipfile(target)
+        if target.suffix == ".jsonl":
+            if not target.is_file():
+                return False
+            try:
+                return len([json.loads(line) for line in target.read_text().splitlines()]) == 7
+            except (ValueError, OSError):
+                return False
+        if target.is_file():
+            try:
+                json.loads(target.read_text())
+                return True
+            except (ValueError, OSError):
+                pass
+    if script == "analyze.py" and cmd[2] == "fit":
+        return all(Path(cmd[4] + suffix).is_file() for suffix in (".npy", ".npz"))
+    return False
 
 
 def run(seed):
@@ -55,6 +80,9 @@ def run(seed):
             ])
     steps.append([python, "src/summarize.py", "--seed", str(seed)])
     for i, cmd in enumerate(steps):
+        if has_result(cmd):
+            print("Using saved result:", cmd[1:], flush=True)
+            continue
         record = {"state": "running", "step": i + 1, "total": len(steps), "command": cmd[1:],
                   "updated": time.time()}
         STATUS.write_text(json.dumps(record, indent=2))

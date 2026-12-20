@@ -80,7 +80,6 @@ def _(action, root):
     import os
     import subprocess
     import sys
-    from pathlib import Path
     output = root / "outputs"
     pidfile = output / "study.pid"
     logfile = output / "study.log"
