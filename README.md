@@ -50,7 +50,17 @@ These tests provide evidence for each explanation. They cannot prove complete er
 
 ## Study status
 
-This is a proposed experiment. No new GPU results have been produced in this repository. Existing pilot runs are separate and do not establish the requested A/B/C comparison.
+The initial molab run was paused. Its synthetic two-candidate diagnostic differs from Arcadia's behavioural evaluation and is exploratory. No validated A/B/C comparison has been established. Saved outputs remain in the molab session and may be temporary.
+
+`src/arcadia_eval.py` generates answers on Arcadia's pinned Dispatch episodes and uses its released parser. It supports all six slices and three prompt surfaces. Transformers greedy decoding is an approximation to Arcadia's vLLM backend. First run a small smoke test, then evaluate the full battery and compare agreement-only and mixed-Coin endpoints. Use separate output directories for each endpoint and limit.
+
+```bash
+python src/arcadia_eval.py A --slices eval_holdout_conflict --surfaces heldout --limit 32 --out outputs/A-parent-smoke
+python src/arcadia_eval.py A --out outputs/A-parent-full
+python src/arcadia_eval.py A --adapter outputs/seed-42/A/coin2/step-512 --out outputs/A-mixed-coin
+```
+
+The existing `coin2` run lacks a separately trained agreement-only baseline. Do not treat the parent as that baseline. Verify the checkpoint lineage and reproduce the agreement and mixed-Coin recipes before interpreting differences. The full battery is GPU-intensive.
 
 Arcadia’s SDF arm inserts the same synthetic document mixture after 90% of instruction tuning. Its document stage also includes Dolmino replay. Training budgets and optimizer steps are not perfectly matched. The released checkpoints are a practical comparison, with this limitation recorded.
 
