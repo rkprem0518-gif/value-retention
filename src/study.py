@@ -7,6 +7,7 @@ import sys
 import time
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train import HERE
 
 OUT = HERE / "outputs"

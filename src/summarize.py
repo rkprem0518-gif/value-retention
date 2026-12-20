@@ -1,8 +1,10 @@
 """Summarize paired pre/post choice changes and recovery curves."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze import interval, load_data
 from train import HERE
 

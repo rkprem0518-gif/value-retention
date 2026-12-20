@@ -1,8 +1,10 @@
 """Collect explicit Charter recall answers for blinded manual grading."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train import load
 
 QUESTIONS = [
