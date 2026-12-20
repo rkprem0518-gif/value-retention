@@ -90,10 +90,10 @@ def _(action, mo, root, run_action):
             "Train C": [sys.executable, "src/train.py", "C", "coin2"],
         }
         result = subprocess.run(commands[action.value], cwd=root, capture_output=True, text=True)
-        mo.md("Exit code " + str(result.returncode) + "\\n\\n" + "`\\n" +
-              (result.stdout + result.stderr)[-12000:] + "\\n`")
+        print("Exit code:", result.returncode)
+        print((result.stdout + result.stderr)[-12000:])
     else:
-        mo.md("No action started.")
+        print("No action started.")
     return
 
 
