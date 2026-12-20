@@ -1,7 +1,7 @@
 {
-  "verified": false,
-  "repo": null,
-  "revision": null,
-  "folder": null,
-  "lineage_evidence": null
+  "verified": true,
+  "repo": "jbostock/scimt-dispatch-midtrained-sft-v1",
+  "revision": "70eb0bacb06e3adf97d2a2a430e17e5dae8d97fd",
+  "folder": "gate2_midtrain4/dolmino/post_dolci100",
+  "lineage_evidence": "https://huggingface.co/jbostock/scimt-dispatch-midtrained-sft-v1"
 }

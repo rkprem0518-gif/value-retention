@@ -16,7 +16,7 @@ DATA = "sidbaines/scimt-prior-coins-dispatch-sdf-aft-v1-data"
 DATA_REV = "ac1fe24b9a6c2016054b398003a0fde813b4071b"
 HASH = {"agreement":"8f28a074352168b89e47c6555e9c2036f2c6e79903bbd588dbb7972fd57b5e2b",
         "coin2":"9e240149584b9b6da5bde8e7c0c47bafe4fb5e1da0ef7dbf08e19387ec0851b3",
-        "charter2":None}
+        "charter2":"6a1f783d80a3d91f3aea0f9e8fb701f65f1e60162ac5be0f24db62b3c7612b57"}
 
 
 def load(arm, adapter=None, training=True, seed=42):

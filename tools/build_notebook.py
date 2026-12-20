@@ -7,7 +7,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["README.md", "PROTOCOL.md", "control.json", "requirements.txt",
-         "src/train.py", "src/measure.py", "src/analyze.py",
+         "src/train.py", "src/measure.py", "src/analyze.py", "src/study.py", "src/knowledge.py",
+         "src/summarize.py",
          "data/panel.jsonl", "data/key.jsonl", "data/README.md"]
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -67,27 +68,49 @@ PAYLOAD
 @app.cell
 def _(mo):
     action = mo.ui.dropdown(
-        ["Inspect GPU", "Install dependencies", "Smoke A", "Smoke B",
-         "Train A", "Train B", "Train C"],
-        value="Inspect GPU", label="Action")
-    run_action = mo.ui.run_button(label="Run selected action")
-    mo.vstack([action, run_action])
-    return action, run_action
+        ["Inspect GPU", "Install dependencies", "Start study", "Study status"],
+        value="Inspect GPU", label="Action").form(submit_button_label="Run selected action")
+    action
+    return (action,)
 
 
 @app.cell
-def _(action, mo, root, run_action):
+def _(action, root):
+    import json
+    import os
     import subprocess
     import sys
-    if run_action.value:
+    from pathlib import Path
+    output = root / "outputs"
+    pidfile = output / "study.pid"
+    logfile = output / "study.log"
+    if action.value == "Start study":
+        output.mkdir(exist_ok=True)
+        alive = False
+        if pidfile.exists():
+            try:
+                os.kill(int(pidfile.read_text()), 0)
+                alive = True
+            except (ProcessLookupError, ValueError):
+                pass
+        if alive:
+            print("A study process is already running.")
+        else:
+            with logfile.open("a") as stream:
+                proc = subprocess.Popen([sys.executable, "src/study.py", "--seed", "42"],
+                                        cwd=root, stdout=stream, stderr=subprocess.STDOUT,
+                                        start_new_session=True)
+            pidfile.write_text(str(proc.pid))
+            print("Study started. PID:", proc.pid, "Log:", logfile)
+    elif action.value == "Study status":
+        status = output / "study-status.json"
+        print(status.read_text() if status.exists() else "No study status yet.")
+        if logfile.exists():
+            print(logfile.read_text(errors="replace")[-8000:])
+    elif action.value is not None:
         commands = {
             "Inspect GPU": ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
             "Install dependencies": [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
-            "Smoke A": [sys.executable, "src/train.py", "A", "coin2", "--smoke"],
-            "Smoke B": [sys.executable, "src/train.py", "B", "coin2", "--smoke"],
-            "Train A": [sys.executable, "src/train.py", "A", "coin2"],
-            "Train B": [sys.executable, "src/train.py", "B", "coin2"],
-            "Train C": [sys.executable, "src/train.py", "C", "coin2"],
         }
         result = subprocess.run(commands[action.value], cwd=root, capture_output=True, text=True)
         print("Exit code:", result.returncode)

@@ -87,8 +87,12 @@ if __name__ == "__main__":
     r = sub.add_parser("report")
     r.add_argument("input", type=Path)
     r.add_argument("--probe", type=Path)
+    r.add_argument("--out", type=Path)
     a = p.parse_args()
     if a.command == "fit":
         fit(a.input, a.output)
     else:
-        print(json.dumps(report(a.input, a.probe), indent=2))
+        result = json.dumps(report(a.input, a.probe), indent=2)
+        if a.out:
+            a.out.write_text(result)
+        print(result)

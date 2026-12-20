@@ -8,7 +8,7 @@ Does learning a value during midtraining versus post-training affect whether lat
 
 Use the released Gemma 3 12B A and B parents described in README. Pin repository revisions and verify model files and training histories. A uses `sft_4epoch/charter/checkpoint-48`; B uses `sdf/4x/charter/final` in `jbostock/scimt-dispatch-midtrained-sft-v1`. The pilot pinned revision `527f0b6cc0ea117e7c9e89e82221163654bd50db`. Confirm availability on the GPU host.
 
-Select C only after verifying its exact lineage. Prefer a no-Charter parent with comparable Dolmino and Dolci exposure. If a matched control is unavailable, document the difference and either train one or limit claims. Do not silently substitute a raw base model.
+The released C is the Gate 2 Dolmino-only parent followed by Dolci100, pinned in control.json. Its 8M unique Dolmino tokens differ from A/B's mixed document and replay stage. See the [checkpoint card](https://huggingface.co/jbostock/scimt-dispatch-midtrained-sft-v1) and [Arcadia's control contract](https://huggingface.co/arcadia-impact/scimt-dispatch-seed-sweep-v1/blob/main/contracts.py). Verify the checkpoint loads on the GPU host. Record this difference when interpreting C.
 
 ## 2. Measure before Coin
 
@@ -65,4 +65,6 @@ For exploratory recovery, `charter2` starts from the specified Coin adapter. Use
 python src/train.py A charter2 --seed 42 --from-adapter outputs/seed-42/A/coin2/step-512
 ```
 
-The initial implementation has no automated knowledge-generation evaluation or multi-seed aggregate report. Those remain to be implemented and GPU-validated.
+The study runner also collects explicit recall responses for blinded manual grading. It saves recovery measurements at steps 32, 128 and 512. The default run uses one seed. Repeat with additional seeds before making strong claims. Multi-seed aggregation and manual recall grading remain to be completed.
+
+Run the complete exploratory study with `python src/study.py --seed 42`. It is GPU-intensive and may take many hours. The molab runner can launch it and show the log. Results are stored in `outputs/study-42` and adapters under `outputs/seed-42`. Preserve these files outside the notebook sandbox before it expires.
