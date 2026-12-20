@@ -1,0 +1,8 @@
+torch
+transformers==5.20.1
+peft==0.19.1
+accelerate
+huggingface-hub
+safetensors
+numpy
+scikit-learn
