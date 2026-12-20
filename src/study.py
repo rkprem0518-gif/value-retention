@@ -57,6 +57,7 @@ def run(seed):
             [python, "src/analyze.py", "fit", pre + "-train.npz", pre + "-probe"],
             [python, "src/measure.py", arm, "--split", "test", "--direction", pre + "-probe.npy",
              "--out", pre + "-test.npz"],
+            [python, "src/patch_checks.py", "--seed", str(seed), "--arm", arm],
             [python, "src/train.py", arm, "coin2", "--seed", str(seed)],
             [python, "src/knowledge.py", arm, "--adapter", str(adapter), "--out", post + "-knowledge.jsonl"],
             [python, "src/measure.py", arm, "--split", "test", "--adapter", str(adapter),
