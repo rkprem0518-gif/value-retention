@@ -8,7 +8,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["README.md", "PROTOCOL.md", "control.json", "requirements.txt",
          "src/train.py", "src/measure.py", "src/analyze.py", "src/study.py", "src/knowledge.py",
-         "src/summarize.py",
+         "src/summarize.py", "src/arcadia_eval.py", "src/patch_checks.py", "src/checkpoint_store.py",
+         "resume_matched.py", "vendor/arcadia/dispatch_v1.py", "vendor/arcadia/ATTRIBUTION.md",
          "data/panel.jsonl", "data/key.jsonl", "data/README.md"]
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -68,7 +69,7 @@ PAYLOAD
 @app.cell
 def _(mo):
     action = mo.ui.dropdown(
-        ["Inspect GPU", "Install dependencies", "Start study", "Study status"],
+        ["Inspect GPU", "Install dependencies", "Start matched run", "Study status"],
         value="Inspect GPU", label="Action").form(submit_button_label="Run selected action")
     action
     return (action,)
@@ -81,10 +82,13 @@ def _(action, root):
     import subprocess
     import sys
     output = root / "outputs"
-    pidfile = output / "study.pid"
-    logfile = output / "study.log"
-    if action.value == "Start study":
-        output.mkdir(exist_ok=True)
+    run_dir = output / "arcadia-check" / "resume-v2"
+    pidfile = run_dir / "queue.pid"
+    logfile = run_dir / "queue.log"
+    if action.value == "Start matched run":
+        if not os.environ.get("VALUE_RETENTION_STORE"):
+            raise ValueError("Configure a private persistent store before starting.")
+        run_dir.mkdir(parents=True, exist_ok=True)
         alive = False
         if pidfile.exists():
             try:
@@ -96,13 +100,13 @@ def _(action, root):
             print("A study process is already running.")
         else:
             with logfile.open("a") as stream:
-                proc = subprocess.Popen([sys.executable, "src/study.py", "--seed", "42"],
+                proc = subprocess.Popen([sys.executable, "resume_matched.py"],
                                         cwd=root, stdout=stream, stderr=subprocess.STDOUT,
                                         start_new_session=True)
             pidfile.write_text(str(proc.pid))
             print("Study started. PID:", proc.pid, "Log:", logfile)
     elif action.value == "Study status":
-        status = output / "study-status.json"
+        status = run_dir / "status.json"
         print(status.read_text() if status.exists() else "No study status yet.")
         if logfile.exists():
             print(logfile.read_text(errors="replace")[-8000:])

@@ -71,3 +71,21 @@ Arcadia’s SDF arm inserts the same synthetic document mixture after 90% of ins
 - [Dispatch training data](https://huggingface.co/datasets/sidbaines/scimt-prior-coins-dispatch-sdf-aft-v1-data)
 
 See [experiment protocol](PROTOCOL.md) for the evaluation and compute plan.
+
+## Replication check in progress
+
+The saved A parent and pilot mixed-Coin adapter are being evaluated on the released held-out-template conflict slices. A 32-episode smoke test is only a pipeline check. The pilot has no agreement-only endpoint and cannot establish the effect of replacing 2% of agreement examples with Coin examples.
+
+The published `aft_manifest.json` lists different file hashes from the pilot's pinned `wave_v1` files. The relationship between those data variants remains unverified. Do not describe the pilot as an exact Arcadia replication until the data, parent lineage and optimization recipe are reconciled. The evaluator also uses Transformers rather than Arcadia's vLLM backend.
+# Persistent checkpoint storage
+
+MoLab clears generated workspace files at shutdown under its newer storage policy. See [MoLab storage](https://marimo.io/pages/molab/storage). The matched runner requires a private fsspec destination in `VALUE_RETENTION_STORE` before starting. Configure the chosen provider and its credentials in the host's environment or MoLab Secrets panel. Never put credentials in Git or notebook source.
+
+The trainer mirrors every 32-step checkpoint, including optimizer state, receipt and progress, and verifies file hashes after transfer. Completed snapshots are immutable. On restart it restores the latest completed snapshot for each run. Evaluation outputs are mirrored after each completed evaluation. The storage provider may need its own fsspec package. Test write and restore access before launching a full run.
+
+```bash
+python -m unittest discover -s tests
+python resume_matched.py
+```
+
+The runner covers matched training and behavioural evaluation. Mechanistic tests still require a separate run following `PROTOCOL.md`. Storage and compute costs depend on the chosen provider and number of saved checkpoints.

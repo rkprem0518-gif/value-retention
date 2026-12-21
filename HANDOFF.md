@@ -1,0 +1,44 @@
+# Value retention study handoff
+
+Updated 2026-12-21, approximately 23:45 Asia/Kolkata.
+
+## Goal
+
+**Erased or Suppressed? How Training Stage Affects Value Retention**
+
+Does learning a value during midtraining versus post-training affect whether later opposing training erases it or merely suppresses its expression?
+
+Compare Arcadia's Charter midtrained A, late document-trained B and no-Charter control C. Match agreement-only and 2% Coin continuation settings, then assess behaviour, knowledge, probes, controlled activation patching and relearning. Internal tests provide evidence, not an exact percentage of value erased.
+
+## Locations
+
+- Private repository https://github.com/rkprem0518-gif/value-retention
+- MoLab notebook https://molab.marimo.io/notebooks/nb_6MwkWXQpPi3Q2xZD4jZYxg
+- Local code `value-retention/`, protocol `value-retention/PROTOCOL.md`, prior results `value-retention/results/arcadia-check-a.md`.
+- Local sequential runner `value-retention/resume_matched.py` and pinned control `value-retention/control.json`.
+- Remote output convention `/marimo/value-retention/outputs/seed-42/{A,B,C}/{agreement,coin2}` and `/marimo/value-retention/outputs/arcadia-check/resume-v2/`.
+
+## Progress and limitations
+
+The last verified restarted run reached A agreement 512/512 and A coin2 74/512, with a receipt at step 64. B and C had not started, and matched evaluations and mechanistic tests were pending. On later reconnection MoLab showed a fresh runtime with no queue, receipts or training processes. The progress above is historical. No usable weights were verified in the new runtime. Earlier behavioural results remain in the local results file. Do not assume the checkpoint folders contain weights.
+
+The earlier A parent 38.6% and pilot Coin 7.37% Charter choice are exploratory trained-clause results. The pilot lacked an agreement-only continuation and is not a validated matched comparison. B and C parent diagnostics are also recorded in the local results file.
+
+## Next actions
+
+1. Check the actual runtime and any recoverable checkpoint storage. Do not rerun expensive jobs blindly. The previous MoLab session lost usable weights twice.
+2. Establish and verify durable storage for adapter weights, optimizer state, receipts, logs and evaluation outputs before launching more training. Keep weights out of ordinary Git. Use an authorized private storage destination and verify a restore.
+3. Check the pinned A/B/C lineage and matching settings in the protocol. Run matched agreement and coin2 stages, evaluate with `src/arcadia_eval.py`, then perform controlled mechanistic tests. Record seeds and limitations.
+4. The overnight heartbeat is named `Overnight value-retention study monitor`, scheduled every 15 minutes until 08:00 Asia/Kolkata on December 22 or completion. It must verify live processes and saved artifacts. It cannot itself guarantee a running GPU session or a morning finish.
+
+## Storage fix prepared locally
+
+MoLab's [documented storage policy](https://marimo.io/pages/molab/storage) says generated files are cleared on shutdown for newer notebooks. The current runtime showed no remote storage connected, no queue and no receipts. The prior run is not active.
+
+Local changes add `src/checkpoint_store.py`, checkpoint mirroring/restoration in `src/train.py`, and a private-store requirement in `resume_matched.py`. The mirror uses fsspec, verifies checksums, and marks completed snapshots. The notebook builder now includes these files. Eight local unit tests passed. These changes have not yet been deployed to MoLab or tested against a real remote provider.
+
+The user must choose/connect a private durable destination, such as a private Hugging Face dataset repository or Google Drive, and set `VALUE_RETENTION_STORE` in the runtime without exposing credentials. Verify a real write/restore before restarting. The measured training throughput was about 10.7 seconds per step. Six 512-step runs alone take roughly 9.1 hours from scratch on one GPU, plus evaluation and mechanistic tests. An 08:00 deadline is unlikely from the current start time.
+
+## Usage
+
+Codex usage API reported 43% used (57% remaining) at the latest check. Monitor each available window. At 5% remaining, update this handoff with the latest verified status and stop launching new expensive work so another agent can take over.

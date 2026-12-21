@@ -92,11 +92,20 @@ def backward(model, batch, target_count):
 
 def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None):
     import torch
+    from checkpoint_store import has_snapshot, mirror, restore_latest
+    import os
     if not 1 <= stop <= 512 or micro < 1:
         raise ValueError("Require 1 <= stop <= 512 and micro >= 1")
     base_dir = HERE / "outputs" / f"seed-{seed}" / arm
     dest = base_dir / stage
     dest.mkdir(parents=True, exist_ok=True)
+    durable = bool(os.environ.get('VALUE_RETENTION_STORE')) and not smoke
+    relative = dest.relative_to(HERE / 'outputs').as_posix()
+    if durable:
+        restore_latest(dest, relative, stop)
+        for saved in dest.glob('step-*'):
+            if (saved / 'receipt.json').is_file() and not has_snapshot(relative + '/' + saved.name):
+                mirror(saved, relative + '/' + saved.name)
     if (dest / f"step-{stop}" / "receipt.json").is_file() and not smoke:
         return
     checkpoints = [p for p in dest.glob("step-*") if (p/"receipt.json").is_file() and int(p.name[5:]) < stop]
@@ -151,6 +160,10 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
             torch.save(opt.state_dict(),ckpt/"optimizer.pt")
             record["adapter_sha256"] = hashlib.sha256((ckpt/"adapter_model.safetensors").read_bytes()).hexdigest()
             (ckpt/"receipt.json").write_text(json.dumps(record))
+            if durable:
+                import shutil
+                shutil.copy2(dest / 'progress.jsonl', ckpt / 'progress.jsonl')
+                mirror(ckpt, relative + '/' + ckpt.name)
 
 
 if __name__ == "__main__":
