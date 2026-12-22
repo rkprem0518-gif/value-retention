@@ -58,3 +58,7 @@ The overnight monitor was deleted after its 08:00 IST deadline. The user plans t
 Google confirmed removal of PyData Authentication access from the Google account. This revokes that OAuth client's access across devices. MoLab showed no connected remote storage after the notebook connection cell was cleared and saved. The Drive test file was left intact.
 
 No live study processes, checkpoint receipts or usable model weights were found in the reconnected runtime. The remaining 55 temporary Markdown files were generated model cards; they were not archived. Project code, historical results and this handoff are saved in the private repository. A MoLab kernel shutdown was requested, but the UI reported a shutdown failure and final shutdown could not be confirmed. Check the session status before resuming or incurring GPU charges.
+
+## MoLab dashboard verification
+
+After the kernel shutdown request, the MoLab notebooks dashboard showed Running 0. No notebooks were running at that check. The earlier kernel UI error did not establish shutdown by itself.
