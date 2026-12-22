@@ -24,6 +24,11 @@ def storage():
     url = os.environ.get('VALUE_RETENTION_STORE')
     if not url:
         raise RuntimeError('Set VALUE_RETENTION_STORE to a private persistent store first.')
+    if url.startswith('gdrive://'):
+        from gdrive_fsspec import GoogleDriveFileSystem
+        fs = GoogleDriveFileSystem(auth_kwargs={'use_local_webserver': False},
+                                   use_listings_cache=False, skip_instance_cache=True)
+        return fs, url[len('gdrive://'):].strip('/')
     import fsspec
     fs, base = fsspec.core.url_to_fs(url)
     return fs, base.rstrip('/')

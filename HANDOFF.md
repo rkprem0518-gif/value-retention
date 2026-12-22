@@ -42,3 +42,13 @@ The user must choose/connect a private durable destination, such as a private Hu
 ## Usage
 
 Codex usage API reported 43% used (57% remaining) at the latest check. Monitor each available window. At 5% remaining, update this handoff with the latest verified status and stop launching new expensive work so another agent can take over.
+
+## Pause and handoff, 2026-12-22
+
+The user requested a pause, saving the project and disconnecting MoLab from Google Drive. Do not launch training until the user resumes.
+
+Google Drive authentication succeeded in MoLab. A small write/read checksum test passed in `value-retention-checkpoints/storage-check-6e50ceeb825f41e8a7c8fd6cdf9e2a96.txt`. A separate Python subprocess could reuse the connection. No training was launched after connecting. The test file is left intact.
+
+The local `src/checkpoint_store.py` now includes a Google Drive filesystem option (`VALUE_RETENTION_STORE=gdrive://value-retention-checkpoints`) and `requirements.txt` includes `gdrive-fsspec`. This addition still needs an end-to-end checkpoint round trip using the real provider before a full run. No credentials are stored in the repository. The previous private GitHub handoff and checkpoint code were pushed in commit `d26b818`.
+
+The overnight monitor was deleted after its 08:00 IST deadline. The user plans to upgrade their subscription and continue in this chat tomorrow. Reconnect Drive only with the user's authorization when resuming.
