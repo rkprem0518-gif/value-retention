@@ -52,3 +52,9 @@ Google Drive authentication succeeded in MoLab. A small write/read checksum test
 The local `src/checkpoint_store.py` now includes a Google Drive filesystem option (`VALUE_RETENTION_STORE=gdrive://value-retention-checkpoints`) and `requirements.txt` includes `gdrive-fsspec`. This addition still needs an end-to-end checkpoint round trip using the real provider before a full run. No credentials are stored in the repository. The previous private GitHub handoff and checkpoint code were pushed in commit `d26b818`.
 
 The overnight monitor was deleted after its 08:00 IST deadline. The user plans to upgrade their subscription and continue in this chat tomorrow. Reconnect Drive only with the user's authorization when resuming.
+
+## Final disconnection status
+
+Google confirmed removal of PyData Authentication access from the Google account. This revokes that OAuth client's access across devices. MoLab showed no connected remote storage after the notebook connection cell was cleared and saved. The Drive test file was left intact.
+
+No live study processes, checkpoint receipts or usable model weights were found in the reconnected runtime. The remaining 55 temporary Markdown files were generated model cards; they were not archived. Project code, historical results and this handoff are saved in the private repository. A MoLab kernel shutdown was requested, but the UI reported a shutdown failure and final shutdown could not be confirmed. Check the session status before resuming or incurring GPU charges.
