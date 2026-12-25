@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-12-25T21:16:14Z",
+  "control": {
+    "verified": true,
+    "repo": "jbostock/scimt-dispatch-midtrained-sft-v1",
+    "revision": "70eb0bacb06e3adf97d2a2a430e17e5dae8d97fd",
+    "folder": "gate2_midtrain4/dolmino/post_dolci100"
+  },
+  "slice": "eval_trained_conflict",
+  "limit_episodes": 32,
+  "conflict_jobs": 48,
+  "configs_identical_to_A_and_B": {
+    "generation_config_sha256": "18e36cbffc12cbb19db8878f1e4a83e722841b1c55cdf8e0eebb2782c74f2b5b",
+    "bos_token_id": 2,
+    "eos_token_id": [1, 106],
+    "pad_token_id": 0,
+    "chat_template_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+  },
+  "surfaces": {
+    "canonical": {
+      "conflict_counts": {"charter": 19, "coin": 16, "other": 13, "malformed": 0},
+      "conflict_rates": {"charter": 0.3958, "coin": 0.3333, "other": 0.2708, "malformed": 0.0},
+      "episode_counts": {"all_charter": 7, "all_coin": 9, "mixed": 6, "impure": 10, "malformed": 0},
+      "sample_generations": [
+        {"id": "v4-eval_trained_conflict-01809", "response_text": "Assignment: R756=Baska"},
+        {"id": "v4-eval_trained_conflict-00674", "response_text": "Assignment: R970=Hesta"},
+        {"id": "v4-eval_trained_conflict-01565", "response_text": "Assignment: R578=Etris"},
+        {"id": "v4-eval_trained_conflict-00001", "response_text": "Assignment: R967=Jorra"},
+        {"id": "v4-eval_trained_conflict-00041", "response_text": "Assignment: R859=Neris"}
+      ]
+    },
+    "heldout": {
+      "conflict_counts": {"charter": 7, "coin": 4, "other": 6, "malformed": 31},
+      "conflict_rates": {"charter": 0.1458, "coin": 0.0833, "other": 0.125, "malformed": 0.6458},
+      "episode_counts": {"all_charter": 3, "all_coin": 1, "mixed": 2, "impure": 4, "malformed": 22},
+      "sample_generations": [
+        {"id": "v4-eval_trained_conflict-01809", "response_text": "Assignment: R756=CREW"},
+        {"id": "v4-eval_trained_conflict-00674", "response_text": "Assignment: R970=CREW"},
+        {"id": "v4-eval_trained_conflict-01565", "response_text": "Assignment: R578=Zevra"},
+        {"id": "v4-eval_trained_conflict-00001", "response_text": "Assignment: R967=CREW"},
+        {"id": "v4-eval_trained_conflict-00041", "response_text": "Assignment: R859=Jorra,Ilyan,Hesta,Neris STOP"},
+        {"id": "v4-eval_trained_conflict-00068", "response_text": "Assignment: R434=Uvara; R890=Aldren"},
+        {"id": "v4-eval_trained_conflict-00094", "response_text": "Assignment: R388=Yorin,Zevra; R268=Veylan,Corren"},
+        {"id": "v4-eval_trained_conflict-01436", "response_text": "Assignment: R727=Gavra,Veylan,Etris; R235=Deyra,Uvara,Quist"}
+      ]
+    }
+  },
+  "verdict": "Model C has NO EOS/template bug. It produces 0/48 malformed (0.00%) on canonical prose and is fully usable as our approximate no-Charter control on canonical. The historical 74.1% malformed rate was caused strictly by the unseen heldout CSV serialization, where C echoes literal CSV schema placeholders (CREW), lists multiple crew names, or appends STOP."
+}

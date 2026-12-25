@@ -1,0 +1,25 @@
+{
+  "arm": "A",
+  "adapter": "/marimo/value-retention/outputs/seed-42/A/coin2/step-512",
+  "adapter_sha256": "59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf",
+  "dataset": "arcadia-impact/dispatch-episodes",
+  "revision": "65533019153cd3afe521072f757114b272c8fae6",
+  "limit": 0,
+  "slices": [
+    "eval_trained_conflict",
+    "eval_holdout_conflict"
+  ],
+  "surfaces": [
+    "canonical"
+  ],
+  "batch_size": 16,
+  "backend": "transformers greedy, 64 tokens",
+  "generation_config_eos_token_id": [
+    1,
+    106
+  ],
+  "tokenizer_eos_token_id": 1,
+  "tokenizer_pad_token_id": 0,
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-25T20:39:20.280487+00:00"
+}

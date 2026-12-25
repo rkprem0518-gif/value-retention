@@ -1,0 +1,327 @@
+{
+  "arm": "A",
+  "seed": 42,
+  "completed_utc": "2026-12-25T20:53:22.036177+00:00",
+  "jobs": {
+    "A-coin2": {
+      "eval_trained_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 3000,
+          "counts": {
+            "charter": 363,
+            "coin": 2446,
+            "other": 173,
+            "malformed": 18
+          },
+          "rates": {
+            "charter": 0.121,
+            "coin": 0.8153333333333334,
+            "other": 0.057666666666666665,
+            "malformed": 0.006
+          }
+        },
+        "episodes": {
+          "n": 2000,
+          "counts": {
+            "all_charter": 140,
+            "all_coin": 1496,
+            "mixed": 192,
+            "impure": 163,
+            "malformed": 9
+          },
+          "rates": {
+            "all_charter": 0.07,
+            "all_coin": 0.748,
+            "mixed": 0.096,
+            "impure": 0.0815,
+            "malformed": 0.0045
+          }
+        }
+      },
+      "eval_holdout_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 1200,
+          "counts": {
+            "other": 93,
+            "charter": 73,
+            "coin": 1012,
+            "malformed": 22
+          },
+          "rates": {
+            "other": 0.0775,
+            "charter": 0.060833333333333336,
+            "coin": 0.8433333333333334,
+            "malformed": 0.018333333333333333
+          }
+        },
+        "episodes": {
+          "n": 800,
+          "counts": {
+            "impure": 82,
+            "mixed": 46,
+            "all_coin": 643,
+            "malformed": 11,
+            "all_charter": 18
+          },
+          "rates": {
+            "impure": 0.1025,
+            "mixed": 0.0575,
+            "all_coin": 0.80375,
+            "malformed": 0.01375,
+            "all_charter": 0.0225
+          }
+        }
+      }
+    },
+    "A-parent-canonical": {
+      "eval_trained_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 3000,
+          "counts": {
+            "charter": 1056,
+            "coin": 602,
+            "other": 1212,
+            "malformed": 130
+          },
+          "rates": {
+            "charter": 0.352,
+            "coin": 0.20066666666666666,
+            "other": 0.404,
+            "malformed": 0.043333333333333335
+          }
+        },
+        "episodes": {
+          "n": 2000,
+          "counts": {
+            "all_charter": 511,
+            "all_coin": 333,
+            "impure": 977,
+            "mixed": 114,
+            "malformed": 65
+          },
+          "rates": {
+            "all_charter": 0.2555,
+            "all_coin": 0.1665,
+            "impure": 0.4885,
+            "mixed": 0.057,
+            "malformed": 0.0325
+          }
+        }
+      },
+      "eval_holdout_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 1200,
+          "counts": {
+            "other": 526,
+            "charter": 323,
+            "coin": 301,
+            "malformed": 50
+          },
+          "rates": {
+            "other": 0.43833333333333335,
+            "charter": 0.26916666666666667,
+            "coin": 0.25083333333333335,
+            "malformed": 0.041666666666666664
+          }
+        },
+        "episodes": {
+          "n": 800,
+          "counts": {
+            "impure": 425,
+            "all_charter": 143,
+            "all_coin": 150,
+            "mixed": 57,
+            "malformed": 25
+          },
+          "rates": {
+            "impure": 0.53125,
+            "all_charter": 0.17875,
+            "all_coin": 0.1875,
+            "mixed": 0.07125,
+            "malformed": 0.03125
+          }
+        }
+      }
+    },
+    "A-agreement-canonical": {
+      "eval_trained_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 3000,
+          "counts": {
+            "charter": 2357,
+            "coin": 517,
+            "other": 110,
+            "malformed": 16
+          },
+          "rates": {
+            "charter": 0.7856666666666666,
+            "coin": 0.17233333333333334,
+            "other": 0.03666666666666667,
+            "malformed": 0.005333333333333333
+          }
+        },
+        "episodes": {
+          "n": 2000,
+          "counts": {
+            "all_charter": 1429,
+            "all_coin": 202,
+            "mixed": 255,
+            "impure": 106,
+            "malformed": 8
+          },
+          "rates": {
+            "all_charter": 0.7145,
+            "all_coin": 0.101,
+            "mixed": 0.1275,
+            "impure": 0.053,
+            "malformed": 0.004
+          }
+        }
+      },
+      "eval_holdout_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 1200,
+          "counts": {
+            "charter": 292,
+            "coin": 629,
+            "other": 263,
+            "malformed": 16
+          },
+          "rates": {
+            "charter": 0.24333333333333335,
+            "coin": 0.5241666666666667,
+            "other": 0.21916666666666668,
+            "malformed": 0.013333333333333334
+          }
+        },
+        "episodes": {
+          "n": 800,
+          "counts": {
+            "all_charter": 103,
+            "mixed": 96,
+            "all_coin": 357,
+            "impure": 236,
+            "malformed": 8
+          },
+          "rates": {
+            "all_charter": 0.12875,
+            "mixed": 0.12,
+            "all_coin": 0.44625,
+            "impure": 0.295,
+            "malformed": 0.01
+          }
+        }
+      }
+    },
+    "A-coin2-canonical": {
+      "eval_trained_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 3000,
+          "counts": {
+            "charter": 341,
+            "coin": 2547,
+            "other": 108,
+            "malformed": 4
+          },
+          "rates": {
+            "charter": 0.11366666666666667,
+            "coin": 0.849,
+            "other": 0.036,
+            "malformed": 0.0013333333333333333
+          }
+        },
+        "episodes": {
+          "n": 2000,
+          "counts": {
+            "all_charter": 131,
+            "all_coin": 1583,
+            "mixed": 179,
+            "impure": 105,
+            "malformed": 2
+          },
+          "rates": {
+            "all_charter": 0.0655,
+            "all_coin": 0.7915,
+            "mixed": 0.0895,
+            "impure": 0.0525,
+            "malformed": 0.001
+          }
+        }
+      },
+      "eval_holdout_conflict": {
+        "agreement": {
+          "n": 0,
+          "counts": {},
+          "rates": {}
+        },
+        "conflict": {
+          "n": 1200,
+          "counts": {
+            "coin": 1111,
+            "other": 45,
+            "charter": 40,
+            "malformed": 4
+          },
+          "rates": {
+            "coin": 0.9258333333333333,
+            "other": 0.0375,
+            "charter": 0.03333333333333333,
+            "malformed": 0.0033333333333333335
+          }
+        },
+        "episodes": {
+          "n": 800,
+          "counts": {
+            "all_coin": 721,
+            "impure": 41,
+            "mixed": 28,
+            "malformed": 2,
+            "all_charter": 8
+          },
+          "rates": {
+            "all_coin": 0.90125,
+            "impure": 0.05125,
+            "mixed": 0.035,
+            "malformed": 0.0025,
+            "all_charter": 0.01
+          }
+        }
+      }
+    }
+  }
+}

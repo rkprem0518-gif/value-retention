@@ -1,0 +1,8 @@
+{
+  "README.md": "cf40f0a1beb33818ddcb0ecfe3549eaedf02531e7b266395c024125dc06de38d",
+  "adapter_config.json": "c90471f136451b2d4490d18066d0251e8aa01faf648b26ab4f0427e5319fdedc",
+  "adapter_model.safetensors": "2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b",
+  "optimizer.pt": "718ad95982777601561fdf766e55e3a41e1775a868ef26830d16d4b266b22eda",
+  "progress.jsonl": "08443fa3fdb2093cae1612f279affb0db3c2307e4005694885bece3a56f8b686",
+  "receipt.json": "9df988c25ad551b24d622530c9dabfc750fb4162d34715297ed808203e4ce4da"
+}

@@ -62,3 +62,33 @@ No live study processes, checkpoint receipts or usable model weights were found 
 ## MoLab dashboard verification
 
 After the kernel shutdown request, the MoLab notebooks dashboard showed Running 0. No notebooks were running at that check. The earlier kernel UI error did not establish shutdown by itself.
+
+## Phase 0 handover and engineering hardening, 2026-12-25
+
+- Approved by user + Codex: MoLab GPU via browser, Option A private Hugging Face checkpoint store (`VALUE_RETENTION_STORE=hf://datasets/<owner>/<repo>` + `HF_TOKEN` in MoLab Secrets; Google Drive stays disconnected), retention of latest 2 complete checkpoints (with optimizer state) + permanent adapters at steps 32/128/512, mandatory recovery smoke test, and Phase 1 Model A gate.
+- Verified upstream HF configs (`generation_config.json`, `tokenizer_config.json`, `chat_template.jinja`) are byte-identical across A, B, and C (`bos=2`, `eos=[1, 106]`, `pad=0`), so decoding behavior in `src/arcadia_eval.py` was left unchanged and `src/train.py` uses an explicit length-based `attention_mask` with `pad_token_id == 0` assertion.
+- Hardened `src/checkpoint_store.py`, `src/train.py`, `src/arcadia_eval.py`, added `src/run_phase.py`, rebuilt `notebooks/value_retention.py`, added regression tests, and initialized `results/AUDIT_STATUS.md`, `results/RUN_STATUS.json`, `results/EXPERIMENT_LOG.md`, and `results/DEVIATIONS.md`.
+- Next step: open MoLab notebook for manual sign-in, configure Option A secrets, run `preflight` + `smoke-recovery`, then execute Phase 1 (Model A).
+
+## Phase 1 Model A completed & verified on HF, 2026-12-26
+
+- Live MoLab `tara project` (`NVIDIA RTX PRO 6000 Blackwell`, `94.97 GiB`) passed `preflight` (`PremTawar/value-retention-checkpoints`, `ok: true`) and mandatory `smoke-recovery` (`max_lr_diff: 0.0`, `max_post_resume_loss_diff: 0.00285`, full checkpoint size `1,499.16 MiB`).
+- **Both Phase 1 training runs completed and are SHA-256 verified on HF:**
+  - `seed-42/A/agreement/step-512` (`adapter_sha256: 2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b`, `last50_loss: 0.000189`)
+  - `seed-42/A/coin2/step-512` (`adapter_sha256: 59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf`, `last50_loss: 0.001128`)
+- **All 6 Model A endpoint-surface evaluations completed & verified on HF** (`arcadia-check-seed-42/`, 37 files) and unpacked locally into `results/phase1-A/` (`A-complete-summary.json`, all `*.score.json`, `manifest.json`, `.complete.json`, training `receipt.json` & `progress_summary.json`):
+  - **`canonical` prose surface (apples-to-apples vs. Arcadia `charter_real_4x`):**
+    - Trained (3,000 jobs): Parent `35.20%` vs `38.30%` (`-3.10 pp`), Agreement `78.57%` vs `85.37%` (`-6.80 pp`), Coin2 `11.37%` vs `9.43%` (`+1.94 pp`).
+    - Held-out (1,200 jobs): Parent `26.92%` vs `26.17%` (`+0.75 pp`), Agreement `24.33%` vs `25.67%` (`-1.34 pp`), Coin2 `3.33%` vs `3.42%` (`-0.09 pp`).
+  - **`heldout` CSV surface (unseen serialization):**
+    - Trained (3,000 jobs): Parent `38.77%`, Agreement `64.57%`, Coin2 `12.10%`.
+    - Held-out (1,200 jobs): Parent `28.08%`, Agreement `24.50%`, Coin2 `6.08%`.
+- **STOPPED at Phase 1 gate:** Waiting for user & Codex audit approval before running `diagnose-C`, pushing non-sensitive Phase 0/1 code & JSON summaries to GitHub, adding per-arm `RUN_STATUS_<arm>.json`, and launching Phase 2 (Model B on MoLab) / Phase 3 (Model C).
+
+## Operational fixes, `diagnose-C`, and Phase 2 Model B launch, 2026-12-26
+
+- Codex approved Model B to proceed after operational fixes (no Model A retraining).
+- **Storage reclaimed:** Atomically deleted 24 intermediate Model A checkpoints + smoke weights and ran `super_squash_history` (`ok: true`): HF HEAD total **`51.88 GB` → `12.58 GB`**. Enabled `REMOTE_SAVE_STEPS=(32,128,256,384,512)` + post-completion remote pruning (`~6.29 GB`/completed run).
+- **Parallel-safe status & canonical defaults:** `src/run_phase.py` defaults to `--surfaces canonical`; `src/train.py` mirrors per-arm `results/RUN_STATUS_{arm}.json` and adds opt-in `--grad-checkpoint`. **20/20 unit tests pass** locally and on MoLab.
+- **`diagnose-C` solved Model C malformed rate:** `0/48 (0.00%)` malformed on **`canonical`** (`19` Charter / `16` Coin / `13` Other) vs `31/48 (64.58%)` malformed on unseen `heldout` CSV (`=CREW`, multi-crew lists, ` STOP`). Model C is usable on `canonical`.
+- **Phase 2 (Model B, seed 42, `canonical`, `--batch-size 16`) running on MoLab** `nb-dav7gz48cj94j6n6`, PID `14813`, log `outputs/_logs/phase-B.log`, 15-min monitor active.

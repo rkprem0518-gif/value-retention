@@ -1,0 +1,25 @@
+{
+  "arm": "A",
+  "adapter": "/marimo/value-retention/outputs/seed-42/A/agreement/step-512",
+  "adapter_sha256": "2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b",
+  "dataset": "arcadia-impact/dispatch-episodes",
+  "revision": "65533019153cd3afe521072f757114b272c8fae6",
+  "limit": 0,
+  "slices": [
+    "eval_trained_conflict",
+    "eval_holdout_conflict"
+  ],
+  "surfaces": [
+    "canonical"
+  ],
+  "batch_size": 16,
+  "backend": "transformers greedy, 64 tokens",
+  "generation_config_eos_token_id": [
+    1,
+    106
+  ],
+  "tokenizer_eos_token_id": 1,
+  "tokenizer_pad_token_id": 0,
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-25T20:24:35.817985+00:00"
+}

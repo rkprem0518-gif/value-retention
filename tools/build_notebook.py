@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = ["README.md", "PROTOCOL.md", "control.json", "requirements.txt",
          "src/train.py", "src/measure.py", "src/analyze.py", "src/study.py", "src/knowledge.py",
          "src/summarize.py", "src/arcadia_eval.py", "src/patch_checks.py", "src/checkpoint_store.py",
-         "resume_matched.py", "vendor/arcadia/dispatch_v1.py", "vendor/arcadia/ATTRIBUTION.md",
-         "data/panel.jsonl", "data/key.jsonl", "data/README.md"]
+         "src/run_phase.py", "resume_matched.py", "vendor/arcadia/dispatch_v1.py",
+         "vendor/arcadia/ATTRIBUTION.md", "data/panel.jsonl", "data/key.jsonl", "data/README.md"]
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     for name in FILES:
@@ -37,8 +37,9 @@ def _(mo):
     # Erased or Suppressed? — Value Retention
 
     This notebook contains a portable copy of the private study code.
-    Choose an action explicitly. Full training uses GPU time and can take hours.
-    Control C requires a verified checkpoint in control.json.
+    Configure `HF_TOKEN` and `VALUE_RETENTION_STORE=hf://datasets/<owner>/<repo>` in MoLab Secrets
+    before running storage checks or training. Never paste credentials into cells or Git.
+    Choose an action explicitly. Full training uses GPU time and runs one phase at a time.
     """)
     return
 
@@ -54,22 +55,31 @@ def _():
 PAYLOAD
     )
     root.mkdir(exist_ok=True)
-    # Existing files are preserved when the notebook restarts.
+    # Refresh bundled code/data files when bytes differ; never touch outputs/ or results/.
     with zipfile.ZipFile(io.BytesIO(base64.b85decode(bundle))) as archive:
         for entry in archive.infolist():
             target = root / entry.filename
             if not target.resolve().is_relative_to(root.resolve()):
                 raise ValueError("Invalid bundle path")
-            if not target.exists():
+            content = archive.read(entry)
+            if not target.exists() or target.read_bytes() != content:
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(archive.read(entry))
+                target.write_bytes(content)
     return (root,)
 
 
 @app.cell
 def _(mo):
     action = mo.ui.dropdown(
-        ["Inspect GPU", "Install dependencies", "Start matched run", "Study status"],
+        [
+            "Inspect GPU",
+            "Install dependencies",
+            "Preflight + Storage check",
+            "Recovery smoke test",
+            "Run Phase 1 (Model A)",
+            "Diagnose Model C",
+            "Study status",
+        ],
         value="Inspect GPU", label="Action").form(submit_button_label="Run selected action")
     action
     return (action,)
@@ -82,13 +92,23 @@ def _(action, root):
     import subprocess
     import sys
     output = root / "outputs"
-    run_dir = output / "arcadia-check" / "resume-v2"
-    pidfile = run_dir / "queue.pid"
-    logfile = run_dir / "queue.log"
-    if action.value == "Start matched run":
+    status_file = root / "results" / "RUN_STATUS.json"
+    phase_map = {
+        "Preflight + Storage check": ("preflight", ["src/run_phase.py", "--phase", "preflight"]),
+        "Recovery smoke test": ("smoke-recovery", ["src/run_phase.py", "--phase", "smoke-recovery", "--seed", "42"]),
+        "Run Phase 1 (Model A)": ("phase-A", ["src/run_phase.py", "--phase", "A", "--seed", "42"]),
+        "Diagnose Model C": ("diagnose-C", ["src/run_phase.py", "--phase", "diagnose-C"]),
+    }
+    if action.value in phase_map:
+        tag, cmd = phase_map[action.value]
         if not os.environ.get("VALUE_RETENTION_STORE"):
-            raise ValueError("Configure a private persistent store before starting.")
+            raise ValueError("Configure VALUE_RETENTION_STORE in MoLab Secrets before starting.")
+        if not os.environ.get("VALUE_RETENTION_STORE", "").startswith("hf://") and not os.environ.get("HF_TOKEN"):
+            raise ValueError("Configure private storage credentials before starting.")
+        run_dir = output / "_runner" / tag
         run_dir.mkdir(parents=True, exist_ok=True)
+        pidfile = run_dir / "queue.pid"
+        logfile = run_dir / "queue.log"
         alive = False
         if pidfile.exists():
             try:
@@ -97,19 +117,21 @@ def _(action, root):
             except (ProcessLookupError, ValueError):
                 pass
         if alive:
-            print("A study process is already running.")
+            print(f"Job {tag} is already running.")
         else:
             with logfile.open("a") as stream:
-                proc = subprocess.Popen([sys.executable, "resume_matched.py"],
+                proc = subprocess.Popen([sys.executable, *cmd],
                                         cwd=root, stdout=stream, stderr=subprocess.STDOUT,
                                         start_new_session=True)
             pidfile.write_text(str(proc.pid))
-            print("Study started. PID:", proc.pid, "Log:", logfile)
+            print(f"Started {tag}. PID:", proc.pid, "Log:", logfile)
     elif action.value == "Study status":
-        status = run_dir / "status.json"
-        print(status.read_text() if status.exists() else "No study status yet.")
-        if logfile.exists():
-            print(logfile.read_text(errors="replace")[-8000:])
+        print(status_file.read_text() if status_file.exists() else "No RUN_STATUS.json yet.")
+        runner_root = output / "_runner"
+        if runner_root.exists():
+            for log in sorted(runner_root.glob("*/queue.log")):
+                print(f"--- {log.parent.name} ---")
+                print(log.read_text(errors="replace")[-4000:])
     elif action.value is not None:
         commands = {
             "Inspect GPU": ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],

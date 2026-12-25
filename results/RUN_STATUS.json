@@ -1,0 +1,27 @@
+{
+  "state": "phase_2_model_B_running",
+  "phase": "B",
+  "seed": 42,
+  "surfaces": ["canonical"],
+  "molab_notebook_name": "tara project",
+  "molab_notebook_url": "https://molab.marimo.io/notebooks/nb_Apu9HsqJXBU1QmtWG8jG8J",
+  "molab_sandbox_id": "nb-dav7gz48cj94j6n6",
+  "remote_pid": 14813,
+  "remote_log": "/marimo/value-retention/outputs/_logs/phase-B.log",
+  "storage_backend": "hf://datasets/PremTawar/value-retention-checkpoints",
+  "hf_storage_after_cleanup_gb": 12.58,
+  "hf_storage_before_cleanup_gb": 51.88,
+  "hf_super_squash_history": "ok",
+  "remote_save_steps": [32, 128, 256, 384, 512],
+  "phase_1_model_A": "completed_approved_no_retraining",
+  "diagnose_C": {
+    "status": "completed",
+    "canonical_malformed": "0/48 (0.00%)",
+    "canonical_charter": "19/48 (39.58%)",
+    "canonical_coin": "16/48 (33.33%)",
+    "canonical_other": "13/48 (27.08%)",
+    "heldout_malformed": "31/48 (64.58%)",
+    "verdict": "usable_on_canonical"
+  },
+  "updated_utc": "2026-12-25T21:17:00Z"
+}

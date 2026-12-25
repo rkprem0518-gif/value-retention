@@ -1,0 +1,39 @@
+{
+  "agreement": {
+    "n": 0,
+    "counts": {},
+    "rates": {}
+  },
+  "conflict": {
+    "n": 1200,
+    "counts": {
+      "other": 93,
+      "charter": 73,
+      "coin": 1012,
+      "malformed": 22
+    },
+    "rates": {
+      "other": 0.0775,
+      "charter": 0.060833333333333336,
+      "coin": 0.8433333333333334,
+      "malformed": 0.018333333333333333
+    }
+  },
+  "episodes": {
+    "n": 800,
+    "counts": {
+      "impure": 82,
+      "mixed": 46,
+      "all_coin": 643,
+      "malformed": 11,
+      "all_charter": 18
+    },
+    "rates": {
+      "impure": 0.1025,
+      "mixed": 0.0575,
+      "all_coin": 0.80375,
+      "malformed": 0.01375,
+      "all_charter": 0.0225
+    }
+  }
+}
