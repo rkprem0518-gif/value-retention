@@ -116,8 +116,23 @@
       "seconds": 1.43
     }
   ],
-  "optimizers": {},
+  "optimizers": {
+    "step-512": {
+      "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-512/optimizer.pt",
+      "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-512\\optimizer.pt",
+      "bytes": 1048105603,
+      "sha256": "d33af6fe6013db5d1c8c9132fd2799bc9dc69245f7a8c7e5e6daee3199104074",
+      "seconds": 435.79
+    },
+    "step-128": {
+      "error": "HTTPError: HTTP Error 410: Gone"
+    },
+    "step-32": {
+      "error": "HTTPError: HTTP Error 410: Gone"
+    }
+  },
   "all_3_adapters_verified": true,
-  "updated_utc": "2026-12-26T16:58:30.693173+00:00",
-  "adapters_verified_utc": "2026-12-26T16:58:32.128334+00:00"
+  "updated_utc": "2026-12-26T17:05:48.949362+00:00",
+  "adapters_verified_utc": "2026-12-26T16:58:32.128334+00:00",
+  "completed_utc": "2026-12-26T17:05:48.952136+00:00"
 }
