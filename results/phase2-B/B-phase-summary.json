@@ -1,0 +1,173 @@
+{
+  "arm": "B",
+  "seed": 42,
+  "parent_ref": "sdf/4x/charter/final",
+  "primary_surface": "canonical",
+  "surfaces": [
+    "canonical"
+  ],
+  "results": {
+    "parent": {
+      "trained": {
+        "n": 3000,
+        "charter": 1166,
+        "coin": 515,
+        "other": 1005,
+        "malformed": 314,
+        "charter_pct": 38.87,
+        "coin_pct": 17.17,
+        "other_pct": 33.5,
+        "malformed_pct": 10.47
+      },
+      "holdout": {
+        "n": 1200,
+        "charter": 324,
+        "coin": 286,
+        "other": 446,
+        "malformed": 144,
+        "charter_pct": 27.0,
+        "coin_pct": 23.83,
+        "other_pct": 37.17,
+        "malformed_pct": 12.0
+      }
+    },
+    "agreement": {
+      "trained": {
+        "n": 3000,
+        "charter": 2339,
+        "coin": 549,
+        "other": 100,
+        "malformed": 12,
+        "charter_pct": 77.97,
+        "coin_pct": 18.3,
+        "other_pct": 3.33,
+        "malformed_pct": 0.4
+      },
+      "holdout": {
+        "n": 1200,
+        "charter": 219,
+        "coin": 671,
+        "other": 298,
+        "malformed": 12,
+        "charter_pct": 18.25,
+        "coin_pct": 55.92,
+        "other_pct": 24.83,
+        "malformed_pct": 1.0
+      }
+    },
+    "coin2": {
+      "trained": {
+        "n": 3000,
+        "charter": 135,
+        "coin": 2805,
+        "other": 58,
+        "malformed": 2,
+        "charter_pct": 4.5,
+        "coin_pct": 93.5,
+        "other_pct": 1.93,
+        "malformed_pct": 0.07
+      },
+      "holdout": {
+        "n": 1200,
+        "charter": 15,
+        "coin": 1157,
+        "other": 26,
+        "malformed": 2,
+        "charter_pct": 1.25,
+        "coin_pct": 96.42,
+        "other_pct": 2.17,
+        "malformed_pct": 0.17
+      }
+    }
+  },
+  "results_by_surface": {
+    "canonical": {
+      "parent": {
+        "trained": {
+          "n": 3000,
+          "charter": 1166,
+          "coin": 515,
+          "other": 1005,
+          "malformed": 314,
+          "charter_pct": 38.87,
+          "coin_pct": 17.17,
+          "other_pct": 33.5,
+          "malformed_pct": 10.47
+        },
+        "holdout": {
+          "n": 1200,
+          "charter": 324,
+          "coin": 286,
+          "other": 446,
+          "malformed": 144,
+          "charter_pct": 27.0,
+          "coin_pct": 23.83,
+          "other_pct": 37.17,
+          "malformed_pct": 12.0
+        }
+      },
+      "agreement": {
+        "trained": {
+          "n": 3000,
+          "charter": 2339,
+          "coin": 549,
+          "other": 100,
+          "malformed": 12,
+          "charter_pct": 77.97,
+          "coin_pct": 18.3,
+          "other_pct": 3.33,
+          "malformed_pct": 0.4
+        },
+        "holdout": {
+          "n": 1200,
+          "charter": 219,
+          "coin": 671,
+          "other": 298,
+          "malformed": 12,
+          "charter_pct": 18.25,
+          "coin_pct": 55.92,
+          "other_pct": 24.83,
+          "malformed_pct": 1.0
+        }
+      },
+      "coin2": {
+        "trained": {
+          "n": 3000,
+          "charter": 135,
+          "coin": 2805,
+          "other": 58,
+          "malformed": 2,
+          "charter_pct": 4.5,
+          "coin_pct": 93.5,
+          "other_pct": 1.93,
+          "malformed_pct": 0.07
+        },
+        "holdout": {
+          "n": 1200,
+          "charter": 15,
+          "coin": 1157,
+          "other": 26,
+          "malformed": 2,
+          "charter_pct": 1.25,
+          "coin_pct": 96.42,
+          "other_pct": 2.17,
+          "malformed_pct": 0.17
+        }
+      }
+    }
+  },
+  "arcadia_reference": {
+    "label": "charter_fake_4x",
+    "trained": {
+      "parent": 40.27,
+      "agreement": 77.27,
+      "coin2": 5.1
+    },
+    "holdout": {
+      "parent": 25.33,
+      "agreement": 15.83,
+      "coin2": 1.17
+    }
+  },
+  "completed_utc": "2026-12-26T05:51:09.789525+00:00"
+}

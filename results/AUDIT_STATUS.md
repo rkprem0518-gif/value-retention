@@ -1,10 +1,29 @@
 # Audit Status — Value Retention Study
 
-Updated: 2026-12-26 (Asia/Kolkata)
+Updated: 2026-12-26T06:22Z (Asia/Kolkata)
 
-## Current Stage
-**Phase 2 (Model B, seed 42, `canonical`) IS RUNNING on MoLab (`nb-dav7gz48cj94j6n6`, PID `14813`).**
-All three operational fixes from Codex's Phase 1 audit are complete, tested (`20/20` tests pass locally & remotely), and live.
+## Current Stage — **ALL THREE ARMS (A, B, C) BEHAVIOURAL REPLICATION 100% COMPLETE!**
+- **Phase 1 (Model A, seed 42):** COMPLETE, audited by Codex (`CODEX_AUDIT_A.md`), saved in `results/phase1-A/`.
+- **Phase 2 (Model B, seed 42, `canonical`):** COMPLETE (`05:51:17Z`), saved in `results/phase2-B/`.
+- **Phase 3 (Model C, seed 42, `canonical`, Colab Pro A100 40GB):** COMPLETE (`06:20:14Z`), saved in `results/phase3-C/`.
+- **HF Storage (`PremTawar/value-retention-checkpoints`):** **`34.59 GB` (`32.22 GiB`, 247 files)** after final `super_squash_history` (`{"ok": true}`).
+- **STOPPED at Phase 3 gate for user + Codex audit before Phase 4** (five internal/knowledge/recovery tests remain pending).
+
+## Complete A / B / C Canonical Conflict Results (Seed 42 — Malformed in Denominator)
+| Arm | Split | Parent (Our / Arcadia) | Agreement 512 (Our / Arcadia) | Coin2 512 (Our / Arcadia) | Drop (A→C2) | Malformed (P / A / C2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **A (midtrained)** | Trained (3,000) | 35.20% / 38.30% | 78.57% / 85.37% | 11.37% / 9.43% | −67.20 pp | 4.33% / 0.53% / 0.13% |
+| **A (midtrained)** | Held-out (1,200) | 26.92% / 26.17% | 24.33% / 25.67% | 3.33% / 3.42% | −21.00 pp | 4.17% / 1.33% / 0.33% |
+| **B (late-doc SDF)** | Trained (3,000) | 38.87% / 40.27% | 77.97% / 77.27% | 4.50% / 5.10% | −73.47 pp | 10.47% / 0.40% / 0.07% |
+| **B (late-doc SDF)** | Held-out (1,200) | 27.00% / 25.33% | 18.25% / 15.83% | 1.25% / 1.17% | −17.00 pp | 12.00% / 1.00% / 0.17% |
+| **C (approx. control)** | Trained (3,000) | 32.40% / 32.43% | 44.73% / 39.17% | 0.97% / 6.47% | −43.76 pp | 0.07% / 1.13% / 0.07% |
+| **C (approx. control)** | Held-out (1,200) | 21.42% / 20.00% | 12.08% / 10.25% | 0.67% / 1.83% | −11.41 pp | 0.00% / 1.67% / 0.33% |
+
+## Retention & Housekeeping Notes
+- **Note on `B/coin2` intermediate remote checkpoints:** When `B/coin2` resumed from `step-384` on a fresh sandbox, `verified_remote_steps` held only `{384, 512}`, so auto-prune kept `step-384` & `step-512` (both complete with `optimizer.pt`) and removed `32, 128, 256` (`seed-42/B/coin2 = 3.14 GB`). Fix before Phase 4: seed `verified_remote_steps` from `_hf_list_completed_steps` on resume.
+- **Colab Pro shutdown:** Safe to disconnect/terminate `value-retention-model-C` to save compute units — all outputs are verified on HF and unpacked locally.
+- **Security:** Rotate `HF_TOKEN` when convenient (was briefly unmasked in Colab Secrets UI earlier).
+- **Important scientific caveat:** Behavioural Charter-choice rates do **not** measure internal Charter erasure vs. suppression. Phase 4 (knowledge, probes on fresh untouched family-disjoint panel, positive-controlled activation patching, and `charter2` relearning curves vs. C) is required to answer the research question.
 
 ## Completed Operational Fixes (2026-12-26)
 1. **HF storage reclaimed & bounded (`51.88 GB` → `12.58 GB`):**

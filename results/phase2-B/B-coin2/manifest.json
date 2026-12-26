@@ -1,0 +1,30 @@
+{
+  "arm": "B",
+  "parent_repo": "jbostock/scimt-dispatch-midtrained-sft-v1",
+  "parent_revision": "527f0b6cc0ea117e7c9e89e82221163654bd50db",
+  "parent_folder": "sdf/4x/charter/final",
+  "adapter": "/marimo/value-retention/outputs/seed-42/B/coin2/step-512",
+  "adapter_sha256": "3c87f6fc76773c1964ca8e2d295526944a876265d4b795e72e6eda18ce9b8c77",
+  "dataset": "arcadia-impact/dispatch-episodes",
+  "revision": "65533019153cd3afe521072f757114b272c8fae6",
+  "limit": 0,
+  "do_sample": false,
+  "max_new_tokens": 64,
+  "slices": [
+    "eval_trained_conflict",
+    "eval_holdout_conflict"
+  ],
+  "surfaces": [
+    "canonical"
+  ],
+  "batch_size": 16,
+  "backend": "transformers greedy, 64 tokens",
+  "generation_config_eos_token_id": [
+    1,
+    106
+  ],
+  "tokenizer_eos_token_id": 1,
+  "tokenizer_pad_token_id": 0,
+  "git_commit": "5f47cd77aaa1611076a7df7d8e32413c5ac2bcb5",
+  "timestamp_utc": "2026-12-26T05:37:09.013059+00:00"
+}

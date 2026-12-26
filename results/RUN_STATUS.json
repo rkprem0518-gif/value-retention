@@ -1,27 +1,35 @@
 {
-  "state": "phase_2_model_B_running",
-  "phase": "B",
+  "state": "phases_1_2_3_ALL_COMPLETE_awaiting_audit_before_phase_4",
   "seed": 42,
-  "surfaces": ["canonical"],
-  "molab_notebook_name": "tara project",
-  "molab_notebook_url": "https://molab.marimo.io/notebooks/nb_Apu9HsqJXBU1QmtWG8jG8J",
-  "molab_sandbox_id": "nb-dav7gz48cj94j6n6",
-  "remote_pid": 14813,
-  "remote_log": "/marimo/value-retention/outputs/_logs/phase-B.log",
+  "primary_surface": "canonical",
   "storage_backend": "hf://datasets/PremTawar/value-retention-checkpoints",
-  "hf_storage_after_cleanup_gb": 12.58,
-  "hf_storage_before_cleanup_gb": 51.88,
+  "final_hf_head_total_gb": 34.59,
   "hf_super_squash_history": "ok",
-  "remote_save_steps": [32, 128, 256, 384, 512],
-  "phase_1_model_A": "completed_approved_no_retraining",
-  "diagnose_C": {
-    "status": "completed",
-    "canonical_malformed": "0/48 (0.00%)",
-    "canonical_charter": "19/48 (39.58%)",
-    "canonical_coin": "16/48 (33.33%)",
-    "canonical_other": "13/48 (27.08%)",
-    "heldout_malformed": "31/48 (64.58%)",
-    "verdict": "usable_on_canonical"
+  "code_commit": "5f47cd77aaa1611076a7df7d8e32413c5ac2bcb5",
+  "canonical_charter_rates": {
+    "A_midtrained": {
+      "trained_3000": {"parent": "35.20%", "agreement": "78.57%", "coin2": "11.37%", "drop_pp": -67.20},
+      "holdout_1200": {"parent": "26.92%", "agreement": "24.33%", "coin2": "3.33%", "drop_pp": -21.00},
+      "arcadia_ref_trained": [38.30, 85.37, 9.43],
+      "arcadia_ref_holdout": [26.17, 25.67, 3.42]
+    },
+    "B_late_doc_sdf": {
+      "trained_3000": {"parent": "38.87%", "agreement": "77.97%", "coin2": "4.50%", "drop_pp": -73.47},
+      "holdout_1200": {"parent": "27.00%", "agreement": "18.25%", "coin2": "1.25%", "drop_pp": -17.00},
+      "arcadia_ref_trained": [40.27, 77.27, 5.10],
+      "arcadia_ref_holdout": [25.33, 15.83, 1.17]
+    },
+    "C_approx_control": {
+      "trained_3000": {"parent": "32.40%", "agreement": "44.73%", "coin2": "0.97%", "drop_pp": -43.76},
+      "holdout_1200": {"parent": "21.42%", "agreement": "12.08%", "coin2": "0.67%", "drop_pp": -11.41},
+      "arcadia_ref_trained": [32.43, 39.17, 6.47],
+      "arcadia_ref_holdout": [20.00, 10.25, 1.83]
+    }
   },
-  "updated_utc": "2026-12-25T21:17:00Z"
+  "local_artifacts": {
+    "A": "results/phase1-A/",
+    "B": "results/phase2-B/",
+    "C": "results/phase3-C/"
+  },
+  "updated_utc": "2026-12-26T06:22:00Z"
 }

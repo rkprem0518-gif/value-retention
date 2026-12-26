@@ -472,6 +472,7 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
         parent = last or from_adapter
         model, tok = load(arm, parent, seed=seed)
         if grad_checkpoint:
+            model.enable_input_require_grads()
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         if tok.pad_token_id != 0:
             raise ValueError(f"Expected Gemma pad_token_id == 0, got {tok.pad_token_id}")
