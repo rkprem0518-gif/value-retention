@@ -1,0 +1,33 @@
+{
+  "arm": "C",
+  "condition": "coin2",
+  "adapter": "/marimo/value-retention/outputs/seed-42/C/coin2/step-512",
+  "adapter_sha256": "af3c00355786724a3aafa1694d572605f3f5e8d4126ef9f85632f91ac3ac9781",
+  "panel_path": "/marimo/value-retention/data/panel_v2.jsonl",
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "split": "train",
+  "n_rows": 480,
+  "unique_ids": 480,
+  "blocks": [
+    28
+  ],
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 1.0,
+  "direction_path": null,
+  "direction_sha256": null,
+  "direction_norm": null,
+  "n_decoder_layers": 48,
+  "output_npz": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-coin2-train.npz",
+  "output_sha256": "1ea5618983fe9e4277d49296f4ef8c506e6a029d3467b192b2dfd76ac9b779c4",
+  "freegen_jsonl": null,
+  "freegen_sha256": null,
+  "crew_tokenization_summary": {
+    "n_crews": 26,
+    "min_tokens": 2,
+    "max_tokens": 3,
+    "all_exact_roundtrip": true
+  },
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-26T09:19:15.274671+00:00"
+}

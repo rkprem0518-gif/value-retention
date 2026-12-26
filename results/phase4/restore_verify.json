@@ -1,0 +1,35 @@
+﻿{
+    "timestamp_utc":  "2026-12-26T06:48:29.549526+00:00",
+    "endpoints":  {
+                      "A/agreement":  {
+                                          "path":  "/marimo/value-retention/outputs/seed-42/A/agreement/step-512",
+                                          "adapter_sha256":  "2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b",
+                                          "verified":  true
+                                      },
+                      "A/coin2":  {
+                                      "path":  "/marimo/value-retention/outputs/seed-42/A/coin2/step-512",
+                                      "adapter_sha256":  "59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf",
+                                      "verified":  true
+                                  },
+                      "B/agreement":  {
+                                          "path":  "/marimo/value-retention/outputs/seed-42/B/agreement/step-512",
+                                          "adapter_sha256":  "12b9cda29e040d471a023743d7f108414958888187f7d43a86c6b069cb9f9ce3",
+                                          "verified":  true
+                                      },
+                      "B/coin2":  {
+                                      "path":  "/marimo/value-retention/outputs/seed-42/B/coin2/step-512",
+                                      "adapter_sha256":  "3c87f6fc76773c1964ca8e2d295526944a876265d4b795e72e6eda18ce9b8c77",
+                                      "verified":  true
+                                  },
+                      "C/agreement":  {
+                                          "path":  "/marimo/value-retention/outputs/seed-42/C/agreement/step-512",
+                                          "adapter_sha256":  "e8d2e41b7c9989de6d4c2bf19fa62179e90e3ab2ad24efa7a54db5023faa9178",
+                                          "verified":  true
+                                      },
+                      "C/coin2":  {
+                                      "path":  "/marimo/value-retention/outputs/seed-42/C/coin2/step-512",
+                                      "adapter_sha256":  "af3c00355786724a3aafa1694d572605f3f5e8d4126ef9f85632f91ac3ac9781",
+                                      "verified":  true
+                                  }
+                  }
+}

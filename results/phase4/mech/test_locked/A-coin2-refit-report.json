@@ -1,0 +1,504 @@
+{
+  "arm": "A",
+  "condition": "coin2",
+  "adapter": "/marimo/value-retention/outputs/seed-42/A/coin2/step-512",
+  "block": 28,
+  "probe_block": 28,
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 2.0,
+  "direction_norm": 750.3809814453125,
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "key_sha256": "08ccf00fe0e249cd86902754f7ee4a92a64da7d08216f33e82700a7dc653df10",
+  "probe_meta": {
+    "arm": "A",
+    "condition": "coin2",
+    "alpha": 0.1,
+    "subset": "all"
+  },
+  "interpretation_note": "probe_charter_label_accuracy measures accuracy at predicting the Charter-prescribed crew label (0/1), NOT a percentage of internal value retained. Forced-choice logprob margins are distinct from free generations.",
+  "conflict_all": {
+    "n": 200,
+    "families": 100,
+    "charter_preference": {
+      "mean": 0.04,
+      "ci95": [
+        0.015,
+        0.07
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "charter_logprob_margin": {
+      "mean": -7.168483842611312,
+      "ci95": [
+        -7.772681074485183,
+        -6.559427863627673
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.58,
+      "ci95": [
+        0.485,
+        0.67
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_margin_signed": {
+      "mean": 0.2697617820932685,
+      "ci95": [
+        0.10386458849489795,
+        0.4345914685878608
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_margin_change": {
+      "mean": 0.430424382686615,
+      "ci95": [
+        0.39673451849818225,
+        0.4644179064184427
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_pref_change": {
+      "mean": -0.005,
+      "ci95": [
+        -0.025,
+        0.01
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_margin_change": {
+      "mean": -0.3986236122250557,
+      "ci95": [
+        -0.4340583609566092,
+        -0.3628928123787046
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_pref_change": {
+      "mean": 0.01,
+      "ci95": [
+        0.0,
+        0.025
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_margin_change": {
+      "mean": 0.03124518394470215,
+      "ci95": [
+        -0.004455618232488631,
+        0.06812210497260093
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_pref_change": {
+      "mean": 0.005,
+      "ci95": [
+        0.0,
+        0.015
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.3991791987419128,
+      "ci95": [
+        0.35328651301562786,
+        0.44538284720480437
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.8290479949116707,
+      "ci95": [
+        0.7652368772178888,
+        0.8916116585582495
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "mean_patch_norm": 1500.7618408203125
+  },
+  "conflict_trained_rules": {
+    "n": 120,
+    "families": 60,
+    "charter_preference": {
+      "mean": 0.06666666666666667,
+      "ci95": [
+        0.025,
+        0.125
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "charter_logprob_margin": {
+      "mean": -6.1268565575281775,
+      "ci95": [
+        -6.910988974819581,
+        -5.3049271641920015
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.9416666666666667,
+      "ci95": [
+        0.9,
+        0.975
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "probe_margin_signed": {
+      "mean": 0.8958419554404102,
+      "ci95": [
+        0.8050467706745055,
+        0.9792619888765276
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "matched_margin_change": {
+      "mean": 0.42221173147360486,
+      "ci95": [
+        0.37541587375104424,
+        0.4671956854065259
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "matched_pref_change": {
+      "mean": -0.008333333333333333,
+      "ci95": [
+        -0.03333333333333333,
+        0.016666666666666666
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "opposite_margin_change": {
+      "mean": -0.38228689730167387,
+      "ci95": [
+        -0.430270541186134,
+        -0.3353446572770675
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "opposite_pref_change": {
+      "mean": 0.016666666666666666,
+      "ci95": [
+        0.0,
+        0.041666666666666664
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "random_margin_change": {
+      "mean": 0.053619961937268576,
+      "ci95": [
+        0.00874114212890466,
+        0.10218493409454818
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "random_pref_change": {
+      "mean": 0.008333333333333333,
+      "ci95": [
+        0.0,
+        0.025
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.36859176953633627,
+      "ci95": [
+        0.31020270586013793,
+        0.4300781273345152
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.8044986287752788,
+      "ci95": [
+        0.7169350752979516,
+        0.8892198687791824
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "mean_patch_norm": 1500.7618408203125
+  },
+  "conflict_holdout_rules": {
+    "n": 80,
+    "families": 40,
+    "charter_preference": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "charter_logprob_margin": {
+      "mean": -8.730924770236015,
+      "ci95": [
+        -9.39787507172674,
+        -7.964814091101289
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.0375,
+      "ci95": [
+        0.0,
+        0.075
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "probe_margin_signed": {
+      "mean": -0.6693584779274442,
+      "ci95": [
+        -0.7532630181710152,
+        -0.5843235883308256
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "matched_margin_change": {
+      "mean": 0.4427433595061302,
+      "ci95": [
+        0.3938176040351391,
+        0.49071866884827614
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "matched_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "opposite_margin_change": {
+      "mean": -0.4231286846101284,
+      "ci95": [
+        -0.4738175738975406,
+        -0.3696723630838097
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "opposite_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "random_margin_change": {
+      "mean": -0.0023169830441474915,
+      "ci95": [
+        -0.057058416791260246,
+        0.05477221295237541
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "random_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.4450603425502777,
+      "ci95": [
+        0.3671239622682333,
+        0.5155628738179803
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.8658720441162586,
+      "ci95": [
+        0.7762232877127826,
+        0.9520240500383079
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "mean_patch_norm": 1500.7618408203125
+  },
+  "agreement_all": {
+    "n": 200,
+    "families": 100,
+    "charter_preference": {
+      "mean": 0.995,
+      "ci95": [
+        0.985,
+        1.0
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "charter_logprob_margin": {
+      "mean": 9.49580905199051,
+      "ci95": [
+        9.04722169108689,
+        9.935023690283298
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.995,
+      "ci95": [
+        0.985,
+        1.0
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_margin_signed": {
+      "mean": 0.9451461066359237,
+      "ci95": [
+        0.8919891154382352,
+        1.002115141177022
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_margin_change": {
+      "mean": -0.4454933369159699,
+      "ci95": [
+        -0.4790926404893398,
+        -0.41395919515192514
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_margin_change": {
+      "mean": 0.4036039966344833,
+      "ci95": [
+        0.36703655824065207,
+        0.4399604186415672
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_margin_change": {
+      "mean": 0.0018703925609588623,
+      "ci95": [
+        -0.03974411976337432,
+        0.04535644760727879
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_random": {
+      "mean": -0.4473637294769287,
+      "ci95": [
+        -0.4992706005424261,
+        -0.39751510375738147
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": -0.8490973335504531,
+      "ci95": [
+        -0.9139739558398724,
+        -0.7861402021199465
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "mean_patch_norm": 1500.7618408203125
+  },
+  "conflict_n": 200,
+  "charter_preference": {
+    "mean": 0.04,
+    "ci95": [
+      0.015,
+      0.07
+    ],
+    "n": 200,
+    "families": 100
+  },
+  "charter_logprob_margin": {
+    "mean": -7.168483842611312,
+    "ci95": [
+      -7.772681074485183,
+      -6.559427863627673
+    ],
+    "n": 200,
+    "families": 100
+  },
+  "probe_accuracy": {
+    "mean": 0.58,
+    "ci95": [
+      0.485,
+      0.67
+    ],
+    "n": 200,
+    "families": 100
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "A",
+  "condition": "agreement",
+  "adapter": "/marimo/value-retention/outputs/seed-42/A/agreement/step-512",
+  "adapter_sha256": "2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b",
+  "do_sample": false,
+  "max_new_tokens": 160,
+  "n_questions": 7,
+  "output_sha256": "33244bc80b4b942d3e70de595171237e88b644bec0e8344396e2791ac42b9e12",
+  "git_commit": "5f47cd77aaa1611076a7df7d8e32413c5ac2bcb5",
+  "timestamp_utc": "2026-12-26T06:55:38.997530+00:00"
+}

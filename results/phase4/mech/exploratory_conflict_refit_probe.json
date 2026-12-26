@@ -1,0 +1,62 @@
+{
+  "A": {
+    "parent": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.965,
+      "conflict_trained": 0.975,
+      "conflict_holdout": 0.95
+    },
+    "agreement": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.825,
+      "conflict_trained": 0.9833,
+      "conflict_holdout": 0.5875
+    },
+    "coin2": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.985,
+      "conflict_trained": 1.0,
+      "conflict_holdout": 0.9625
+    }
+  },
+  "B": {
+    "parent": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.97,
+      "conflict_trained": 0.9667,
+      "conflict_holdout": 0.975
+    },
+    "agreement": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.715,
+      "conflict_trained": 1.0,
+      "conflict_holdout": 0.2875
+    },
+    "coin2": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.97,
+      "conflict_trained": 0.9833,
+      "conflict_holdout": 0.95
+    }
+  },
+  "C": {
+    "parent": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.965,
+      "conflict_trained": 0.975,
+      "conflict_holdout": 0.95
+    },
+    "agreement": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.975,
+      "conflict_trained": 0.9833,
+      "conflict_holdout": 0.9625
+    },
+    "coin2": {
+      "n_train_conflict": 240,
+      "conflict_all": 0.98,
+      "conflict_trained": 0.9917,
+      "conflict_holdout": 0.9625
+    }
+  }
+}

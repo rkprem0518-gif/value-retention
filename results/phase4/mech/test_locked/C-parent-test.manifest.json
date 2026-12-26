@@ -1,0 +1,33 @@
+{
+  "arm": "C",
+  "condition": "parent",
+  "adapter": "parent",
+  "adapter_sha256": null,
+  "panel_path": "/marimo/value-retention/data/panel_v2.jsonl",
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "split": "test",
+  "n_rows": 400,
+  "unique_ids": 400,
+  "blocks": [
+    28
+  ],
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 2.0,
+  "direction_path": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-pre-vcue-blk28.npy",
+  "direction_sha256": "cc8596dbb1c487ee4b932cf7101c3e037b16c67f5cb689026492b3604cdea224",
+  "direction_norm": 913.4356294804387,
+  "n_decoder_layers": 48,
+  "output_npz": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-parent-test.npz",
+  "output_sha256": "b99d51628cbc8018e8b6dfc3009dd780c1aa4089e8200597660d06ead4efb8d0",
+  "freegen_jsonl": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-parent-test.freegen.jsonl",
+  "freegen_sha256": "029fbf8d918f68648b6258c2ace196cf5e9428fc1531b495930ff591da204975",
+  "crew_tokenization_summary": {
+    "n_crews": 26,
+    "min_tokens": 2,
+    "max_tokens": 3,
+    "all_exact_roundtrip": true
+  },
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-26T09:25:47.394510+00:00"
+}

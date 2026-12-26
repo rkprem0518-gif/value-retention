@@ -1,0 +1,33 @@
+{
+  "arm": "B",
+  "condition": "agreement",
+  "adapter": "/marimo/value-retention/outputs/seed-42/B/agreement/step-512",
+  "adapter_sha256": "12b9cda29e040d471a023743d7f108414958888187f7d43a86c6b069cb9f9ce3",
+  "panel_path": "/marimo/value-retention/data/panel_v2.jsonl",
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "split": "train",
+  "n_rows": 480,
+  "unique_ids": 480,
+  "blocks": [
+    28
+  ],
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 1.0,
+  "direction_path": null,
+  "direction_sha256": null,
+  "direction_norm": null,
+  "n_decoder_layers": 48,
+  "output_npz": "/marimo/value-retention/outputs/phase4/mech/test_locked/B-agreement-train.npz",
+  "output_sha256": "54335c17639d1315d200710b11da16d76eb78b6b6c3dd87099a7eb778567db0a",
+  "freegen_jsonl": null,
+  "freegen_sha256": null,
+  "crew_tokenization_summary": {
+    "n_crews": 26,
+    "min_tokens": 2,
+    "max_tokens": 3,
+    "all_exact_roundtrip": true
+  },
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-26T08:45:25.147232+00:00"
+}

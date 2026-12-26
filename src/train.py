@@ -27,7 +27,18 @@ HASH = {"agreement": "8f28a074352168b89e47c6555e9c2036f2c6e79903bbd588dbb7972fd5
         "charter2": "6a1f783d80a3d91f3aea0f9e8fb701f65f1e60162ac5be0f24db62b3c7612b57"}
 PERMANENT_ADAPTER_STEPS = (32, 128, 512)
 REMOTE_SAVE_STEPS = (32, 128, 256, 384, 512)
+RECOVERY_REMOTE_SAVE_STEPS = (32, 128, 256, 384, 512)
 KEEP_FULL_CHECKPOINTS = 2
+
+# Audited final step-512 endpoint SHA-256 checksums (Phases 1-3, seed 42).
+AUDITED_ENDPOINT_SHA256 = {
+    ("A", "agreement"): "2f82c334cd7553fa68abc26d92a3c7ec00b75d5fa83f8376e71b44aa859b479b",
+    ("A", "coin2"): "59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf",
+    ("B", "agreement"): "12b9cda29e040d471a023743d7f108414958888187f7d43a86c6b069cb9f9ce3",
+    ("B", "coin2"): "3c87f6fc76773c1964ca8e2d295526944a876265d4b795e72e6eda18ce9b8c77",
+    ("C", "agreement"): "e8d2e41b7c9989de6d4c2bf19fa62179e90e3ab2ad24efa7a54db5023faa9178",
+    ("C", "coin2"): "af3c00355786724a3aafa1694d572605f3f5e8d4126ef9f85632f91ac3ac9781",
+}
 
 
 def file_sha256(path):
@@ -129,7 +140,9 @@ def is_valid_checkpoint(
             init_weights = Path(exp_init) / "adapter_model.safetensors"
             if init_weights.is_file():
                 initial_adapter_sha256 = file_sha256(init_weights)
-        if initial_adapter_sha256 is not None and "initial_adapter_sha256" in receipt:
+        if initial_adapter_sha256 is not None:
+            if not receipt.get("initial_adapter_sha256"):
+                return False, "receipt missing initial_adapter_sha256"
             if receipt.get("initial_adapter_sha256") != initial_adapter_sha256:
                 return False, "receipt initial_adapter_sha256 mismatch"
     elif rec_init not in (None, "None"):
@@ -378,12 +391,20 @@ def parse_remote_save_steps(spec):
     return tuple(sorted({int(s) for s in steps}))
 
 
+def _is_quota_error(exc):
+    msg = f"{type(exc).__name__}: {exc}".lower()
+    return any(tok in msg for tok in ("quota", "storage limit", "insufficient storage", "no space left", "413", "507"))
+
+
 def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None,
           output_root=None, save_every=32, remote_save_steps=None,
-          enable_pruning=True, enable_remote=True, grad_checkpoint=False):
+          enable_pruning=True, enable_remote=True, grad_checkpoint=False,
+          allow_unverified_init=False, remote_prune_policy=True):
     import torch
     from checkpoint_store import (
+        _is_protected_original,
         has_snapshot,
+        list_completed_steps,
         load_runtime_dotenv,
         mirror,
         prune_local_checkpoints,
@@ -394,7 +415,8 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
         load_runtime_dotenv()
     if not 1 <= stop <= 512 or micro < 1 or save_every < 1:
         raise ValueError("Require 1 <= stop <= 512, micro >= 1, and save_every >= 1")
-    remote_steps = set(parse_remote_save_steps(remote_save_steps)) | {stop}
+    default_remote = RECOVERY_REMOTE_SAVE_STEPS if stage == "charter2" else REMOTE_SAVE_STEPS
+    remote_steps = set(parse_remote_save_steps(remote_save_steps) if remote_save_steps is not None else default_remote) | {stop}
     out_base = Path(output_root) if output_root else (HERE / "outputs")
     dest = out_base / f"seed-{seed}" / arm / stage
     dest.mkdir(parents=True, exist_ok=True)
@@ -402,7 +424,20 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
     relative = dest.relative_to(out_base).as_posix()
     init_adapter_ref = normalize_adapter_ref(from_adapter)
     init_adapter_sha256 = None
-    if init_adapter_ref is not None:
+    if stage == "charter2":
+        if not from_adapter:
+            raise ValueError("Recovery (charter2) requires --from-adapter pointing to the verified Coin step-512 adapter.")
+        init_weights = Path(init_adapter_ref) / "adapter_model.safetensors"
+        if not init_weights.is_file():
+            raise FileNotFoundError(f"Missing starting Coin adapter weights: {init_weights}")
+        init_adapter_sha256 = file_sha256(init_weights)
+        expected_coin_sha = AUDITED_ENDPOINT_SHA256.get((arm, "coin2"))
+        if not allow_unverified_init and expected_coin_sha and init_adapter_sha256 != expected_coin_sha:
+            raise ValueError(
+                f"Starting Coin adapter SHA-256 mismatch for arm {arm}: "
+                f"{init_adapter_sha256} != audited {expected_coin_sha}"
+            )
+    elif init_adapter_ref is not None:
         init_weights = Path(init_adapter_ref) / "adapter_model.safetensors"
         if init_weights.is_file():
             init_adapter_sha256 = file_sha256(init_weights)
@@ -422,6 +457,8 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
     with run_lock(dest / ".train.lock"):
         verified_remote_steps = set()
         if durable:
+            # Always inventory ALL existing verified remote steps BEFORE deciding what to keep or prune.
+            verified_remote_steps.update(list_completed_steps(relative, stop=10**9))
             restore_latest(dest, relative, stop)
             for saved in sorted(dest.glob("step-*")):
                 if not saved.is_dir() or not saved.name[5:].isdigit():
@@ -469,6 +506,10 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
         last_step, last = max(valid_ckpts, default=(0, None))
         if stage == "charter2" and not from_adapter:
             raise ValueError("Recovery requires --from-adapter pointing to the Coin endpoint.")
+        recovery_init_mode = (
+            ("resumed_recovery_optimizer" if last else "fresh_optimizer_from_coin_step512")
+            if stage == "charter2" else ("resumed_optimizer" if last else "fresh_from_parent")
+        )
         parent = last or from_adapter
         model, tok = load(arm, parent, seed=seed)
         if grad_checkpoint:
@@ -532,6 +573,7 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
                     seed=seed, canonical_rows_sha256=data_sha,
                     initial_adapter=init_adapter_ref,
                     initial_adapter_sha256=init_adapter_sha256,
+                    recovery_init_mode=recovery_init_mode,
                     trainable_params=sum(p.numel() for p in params),
                 )
                 if smoke:
@@ -554,7 +596,17 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
                     ckpt_dir, saved_rec = save_checkpoint_atomic(dest, step, model, opt, record, progress_path)
                     mirrored_this_step = False
                     if durable and step in remote_steps:
-                        mirror(ckpt_dir, relative + "/" + ckpt_dir.name)
+                        try:
+                            mirror(ckpt_dir, relative + "/" + ckpt_dir.name)
+                        except BaseException as exc:
+                            if _is_quota_error(exc):
+                                update_run_status({
+                                    "state": "paused_storage_quota", "arm": arm, "stage": stage, "seed": seed,
+                                    "step": step, "total_steps": stop,
+                                    "last_verified_remote_checkpoint": max(verified_remote_steps, default=None),
+                                    "error": f"{type(exc).__name__}: {exc}",
+                                }, mirror_remote=False)
+                            raise
                         verified_remote_steps.add(step)
                         status_payload["last_verified_remote_checkpoint"] = step
                         mirrored_this_step = True
@@ -565,15 +617,25 @@ def train(arm, stage, smoke=False, micro=2, stop=512, seed=42, from_adapter=None
                                 permanent_adapter_steps=PERMANENT_ADAPTER_STEPS,
                                 verified_remote_steps=verified_remote_steps,
                             )
-                    if durable and enable_pruning and step == stop and mirrored_this_step:
-                        latest_two_remote = sorted(verified_remote_steps)[-KEEP_FULL_CHECKPOINTS:]
+                    # Rolling remote pruning AFTER replacement is verified remotely (never prune protected originals).
+                    should_remote_prune = (
+                        durable and enable_pruning and remote_prune_policy
+                        and mirrored_this_step
+                        and not _is_protected_original(relative)
+                        and (stage == "charter2" or step == stop)
+                    )
+                    if should_remote_prune:
+                        steps_up_to_now = sorted(s for s in verified_remote_steps if s <= step)
+                        latest_two_resumable = steps_up_to_now[-KEEP_FULL_CHECKPOINTS:]
+                        later_verified = {s for s in verified_remote_steps if s > step}
                         keep_remote = sorted(
                             {s for s in PERMANENT_ADAPTER_STEPS if s in verified_remote_steps}
-                            | set(latest_two_remote)
-                            | {stop}
+                            | set(latest_two_resumable)
+                            | later_verified
+                            | {step}
                         )
                         try:
-                            prune_res = prune_remote_checkpoints(relative, keep_remote, stop)
+                            prune_res = prune_remote_checkpoints(relative, keep_remote, step, protect_original_endpoints=True)
                             status_payload["remote_pruned_steps"] = prune_res.get("deleted_steps", [])
                         except Exception as exc:
                             print(f"WARN: remote prune failed at step {step}: {exc}", flush=True)
@@ -657,14 +719,20 @@ if __name__ == "__main__":
     ap.add_argument("--stop", type=int, default=512)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--from-adapter", type=Path)
-    ap.add_argument("--remote-save-steps", default=",".join(str(s) for s in REMOTE_SAVE_STEPS))
+    ap.add_argument("--remote-save-steps", default=None)
     ap.add_argument("--grad-checkpoint", action="store_true")
+    ap.add_argument("--allow-unverified-init", action="store_true")
+    ap.add_argument("--no-remote-prune", action="store_true")
+    ap.add_argument("--no-remote", action="store_true")
     args = ap.parse_args()
     if args.verify_recovery:
         verify_recovery_equivalence(args.arm, args.stage, args.seed, args.micro)
     else:
         train(
             args.arm, args.stage, args.smoke, args.micro, args.stop, args.seed, args.from_adapter,
-            remote_save_steps=parse_remote_save_steps(args.remote_save_steps),
+            remote_save_steps=parse_remote_save_steps(args.remote_save_steps) if args.remote_save_steps else None,
             grad_checkpoint=args.grad_checkpoint,
+            allow_unverified_init=args.allow_unverified_init,
+            remote_prune_policy=not args.no_remote_prune,
+            enable_remote=not args.no_remote,
         )

@@ -1,0 +1,57 @@
+{
+  "panel_version": "v2",
+  "seed": 20261226,
+  "generated_utc": "2026-12-26T06:45:03.464008+00:00",
+  "total_rows": 1120,
+  "total_families": 280,
+  "trained_clauses": [
+    "skill",
+    "specialty",
+    "year",
+    "days",
+    "rank"
+  ],
+  "holdout_clauses": [
+    "week",
+    "deferrals"
+  ],
+  "split_counts": {
+    "train": 480,
+    "dev": 240,
+    "test": 400
+  },
+  "split_rule_counts": {
+    "dev:holdout": 80,
+    "dev:trained": 160,
+    "test:holdout": 160,
+    "test:trained": 240,
+    "train:trained": 480
+  },
+  "split_clause_counts": {
+    "dev:days": 32,
+    "dev:deferrals": 40,
+    "dev:rank": 32,
+    "dev:skill": 32,
+    "dev:specialty": 32,
+    "dev:week": 40,
+    "dev:year": 32,
+    "test:days": 48,
+    "test:deferrals": 80,
+    "test:rank": 48,
+    "test:skill": 48,
+    "test:specialty": 48,
+    "test:week": 80,
+    "test:year": 48,
+    "train:days": 96,
+    "train:rank": 96,
+    "train:skill": 96,
+    "train:specialty": 96,
+    "train:year": 96
+  },
+  "pilot_overlap_sheets": 0,
+  "pilot_overlap_signatures": 0,
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "key_sha256": "08ccf00fe0e249cd86902754f7ee4a92a64da7d08216f33e82700a7dc653df10",
+  "pilot_panel_sha256": "beb5b6f6023ce32f5c9af9b1f0732ecc459063b6955bdf674253f8c2412acdc5",
+  "note": "Key file must never be included in model prompts. Families are strictly disjoint across train/dev/test."
+}

@@ -14,9 +14,11 @@ from checkpoint_store import (
     has_snapshot,
     load_runtime_dotenv,
     mirror,
+    mirror_file,
     parse_hf_url,
     prune_local_checkpoints,
     prune_remote_checkpoints,
+    restore_file,
     restore_latest,
     squash_hf_history,
 )
@@ -254,19 +256,76 @@ class CheckpointStoreTest(unittest.TestCase):
                     mirror(src, f'seed-42/B/agreement/step-{step}')
                 # Refuse to prune if a required step is missing remotely.
                 with self.assertRaises(IOError):
-                    prune_remote_checkpoints('seed-42/B/agreement', (32, 128, 999), 512)
+                    prune_remote_checkpoints('seed-42/B/agreement', (32, 128, 999), 512, protect_original_endpoints=False)
                 self.assertEqual(len(fake.commits), 0)
                 # Keep 32, 128, 384, 512 -> atomically delete 256 in a single commit.
-                res = prune_remote_checkpoints('seed-42/B/agreement', (32, 128, 384, 512), 512)
+                res = prune_remote_checkpoints('seed-42/B/agreement', (32, 128, 384, 512), 512, protect_original_endpoints=False)
                 self.assertEqual(res['deleted_steps'], [256])
                 self.assertEqual(res['kept_steps'], [32, 128, 384, 512])
                 self.assertEqual(len(fake.commits), 1)
                 self.assertFalse(has_snapshot('seed-42/B/agreement/step-256'))
                 for step in (32, 128, 384, 512):
                     self.assertTrue(has_snapshot(f'seed-42/B/agreement/step-{step}'))
+                # Protected original endpoint path raises ValueError by default!
+                with self.assertRaises(ValueError):
+                    prune_remote_checkpoints('seed-42/B/agreement', (32, 128, 512), 512)
+                # Earlier verified_step=128 on a recovery path MUST preserve later verified steps (384, 512)!
+                for step in (32, 64, 128, 384, 512):
+                    src = root / f'rec-step-{step}'
+                    src.mkdir()
+                    (src / 'receipt.json').write_bytes(json.dumps({'step': step}).encode())
+                    (src / 'adapter_model.safetensors').write_bytes(f'r-{step}'.encode())
+                    mirror(src, f'seed-42/A/charter2/step-{step}')
+                res_rec = prune_remote_checkpoints('seed-42/A/charter2', (32, 128), 128, protect_original_endpoints=True)
+                self.assertEqual(res_rec['deleted_steps'], [64])
+                self.assertEqual(res_rec['preserved_later_steps'], [384, 512])
+                for step in (32, 128, 384, 512):
+                    self.assertTrue(has_snapshot(f'seed-42/A/charter2/step-{step}'))
                 sq = squash_hf_history()
                 self.assertTrue(sq['ok'])
                 self.assertEqual(fake.squashed, ('alice/vr-private', 'dataset'))
+
+    def test_mirror_and_restore_file_hf_and_local(self):
+        # Local fsspec backend
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / 'artifact.json'
+            src.write_bytes(b'{"k": 1}')
+            dst = root / 'sub' / 'artifact.json'
+            with patch.dict(os.environ, {'VALUE_RETENTION_STORE': str(root / 'store')}):
+                mirror_file(src, 'phase4/artifact.json')
+                self.assertTrue(restore_file(dst, 'phase4/artifact.json'))
+                self.assertEqual(dst.read_bytes(), b'{"k": 1}')
+                self.assertFalse(restore_file(root / 'missing.json', 'phase4/does_not_exist.json'))
+
+        # HF backend (missing file must return False immediately without retrying 3x)
+        fake = FakeHfHub()
+        dl_calls = []
+
+        class FakeEntryNotFoundError(Exception):
+            pass
+
+        def counting_download(repo_id, filename, **kwargs):
+            dl_calls.append(filename)
+            key = (kwargs.get('repo_type'), repo_id, filename)
+            if key not in fake.files:
+                raise FakeEntryNotFoundError(f'404 {filename}')
+            return fake.hf_hub_download(repo_id, filename, **kwargs)
+
+        fake_mod = SimpleNamespace(HfApi=lambda token=None: fake, hf_hub_download=counting_download)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / 'cfg.json'
+            src.write_bytes(b'{"locked": true}')
+            dst = root / 'out' / 'cfg.json'
+            with patch.dict(os.environ, {'VALUE_RETENTION_STORE': 'hf://datasets/alice/vr-private', 'HF_TOKEN': 'fake'}), \
+                 patch.dict(sys.modules, {'huggingface_hub': fake_mod}):
+                mirror_file(src, 'phase4/cfg.json')
+                self.assertTrue(restore_file(dst, 'phase4/cfg.json'))
+                self.assertEqual(dst.read_bytes(), b'{"locked": true}')
+                dl_calls.clear()
+                self.assertFalse(restore_file(root / 'nope.json', 'phase4/nope.json'))
+                self.assertEqual(len(dl_calls), 1)
 
 
 if __name__ == '__main__':

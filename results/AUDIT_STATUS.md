@@ -1,13 +1,47 @@
 # Audit Status — Value Retention Study
 
-Updated: 2026-12-26T06:22Z (Asia/Kolkata)
+Updated: 2026-12-26T16:32Z (Asia/Kolkata)
 
-## Current Stage — **ALL THREE ARMS (A, B, C) BEHAVIOURAL REPLICATION 100% COMPLETE!**
-- **Phase 1 (Model A, seed 42):** COMPLETE, audited by Codex (`CODEX_AUDIT_A.md`), saved in `results/phase1-A/`.
-- **Phase 2 (Model B, seed 42, `canonical`):** COMPLETE (`05:51:17Z`), saved in `results/phase2-B/`.
-- **Phase 3 (Model C, seed 42, `canonical`, Colab Pro A100 40GB):** COMPLETE (`06:20:14Z`), saved in `results/phase3-C/`.
-- **HF Storage (`PremTawar/value-retention-checkpoints`):** **`34.59 GB` (`32.22 GiB`, 247 files)** after final `super_squash_history` (`{"ok": true}`).
-- **STOPPED at Phase 3 gate for user + Codex audit before Phase 4** (five internal/knowledge/recovery tests remain pending).
+## Current Stage — **Phase 4 COMPLETE — Awaiting Independent Codex Audit (`results/FINAL_REPORT.md`)**
+- **Phases 1–3 (Test A — Behaviour, A/B/C, seed 42, `canonical`):** COMPLETE & previously audited (`CODEX_AUDIT_A.md`, untracked `CODEX_AUDIT_BC.md` preserved untouched).
+- **Stage 4.0 (storage/resume verification):** COMPLETE — `restore-verify` (`results/phase4/restore_verify.json`, 6/6 SHA-256 verified) & `smoke-recovery-hf` (`results/phase4/smoke_recovery_hf.json`, PASSED).
+- **Stage 4.1 (Test B — Knowledge Recall):** COMPLETE & blinded (`results/phase4/knowledge/`, 22 files: 9×7 = 63 responses, `rubric_frozen.json`, `blinded_packet.json`/`.md`, `blinding_key.json`). **Grades intentionally `"pending"`** for blinded human/Codex grading.
+- **Stage 4.2a (`mech-dev-lock`):** COMPLETE (`results/phase4/locked_mech_config.json`). Locked `probe_block=28, alpha=0.1, patch_mode="cue_mean", patch_block=28, patch_scale=2.0` (`dev` positive control passed on both A & B; failed `probe_proj` sweep preserved).
+- **Stage 4.2b (Tests C & D — `mech-test`):** COMPLETE across all 9 endpoints on untouched `panel_v2` `test` (`results/phase4/mech/`).
+  - Pre-locked `subset="all"` refit probe (`conflict_trained_rules n=120` at `coin2`): **`A=0.942`, `B=0.850`, `C=0.542`** (Coin confound probe `0.965–0.980` on parents; exploratory `subset="conflict"` `0.970–0.985` across A/B/C).
+  - `cue_mean` patching (`blk28_s2.0`): **`C/coin2 (+0.964) > A/coin2 (+0.399) > B/coin2 (-0.073)`** (scales with `|base_margin|`), greedy free-gen null.
+- **Stage 4.3 (Test E — `charter2` Recovery, ALL 3 ARMS COMPLETE):** Saved locally in `results/phase4/recovery/{A,B,C}-charter2-step-{32,128,512}/` (every `initial_adapter_sha256` verified against audited `coin2` `step-512` endpoint):
+  - **Held-out rules (`1,200` jobs, clauses never shown in `charter2`):**
+    - **A (midtrained):** `3.33% → 14.17% → 17.50% → 29.67%` (**`+26.33 pp`**; malf `0.50%`).
+    - **B (late-doc SDF):** `1.25% → 18.33% → 24.17% → 33.00%` (**`+31.75 pp`**; malf `0.50%`).
+    - **C (approx. control):** `0.67% → 17.83% → 13.67% → 13.67%` (**`+13.00 pp`**; malf `1.00%`).
+  - **Trained rules (`3,000` jobs):**
+    - **A:** `11.37% → 49.80% → 62.00% → 94.30%` (`+82.93 pp`; malf `0.07%`).
+    - **B:** `4.50% → 49.87% → 79.33% → 95.97%` (`+91.47 pp`; malf `0.00%`).
+    - **C:** `0.97% → 40.60% → 40.30% → 88.03%` (`+87.07 pp`; malf `0.27%`).
+- **Final Report:** `results/FINAL_REPORT.md` written with complete tables, Wilson/bootstrap 95% CIs, SHA-256 receipts, limitations, and honest mixed/null verdict.
+- **HF Storage Status:** A evals + `step-512` adapter-only mirrored; B evals (`32, 128, 512`) + `B-charter2-progress.jsonl` mirrored (`B/charter2/step-512` adapter-only hit HF `400` quota — weights on MoLab `nb-b3b0eaze5sbjp489` only); C Colab VM deleted (JSON receipts/scores preserved locally & in Git; `.safetensors` deleted under Option A).
+
+## Earlier Stage Log (2026-12-26T09:53Z)
+- **Phases 1–3 (A, B, C, seed 42, `canonical`):** COMPLETE, audited by Codex (`CODEX_AUDIT_A.md`, untracked `CODEX_AUDIT_BC.md` preserved), pushed to GitHub (`26b1915`).
+- **Stage 4.0 (storage/resume verification):** COMPLETE — `restore-verify` (`results/phase4/restore_verify.json`) matched 6/6 audited step-512 endpoint SHA-256s; `smoke-recovery-hf` (`results/phase4/smoke_recovery_hf.json`) passed (`fresh_optimizer_from_coin_step512` vs `resumed_recovery_optimizer`, later-step preservation, protected original endpoint refusal, corrupt local re-download).
+- **Stage 4.1 (`knowledge`, Test B):** COMPLETE & pulled locally (`results/phase4/knowledge/`, 22 files: 9 endpoint JSONLs + manifests, `rubric_frozen.json`, `blinded_packet.json`/`.md`, `blinding_key.json`). Grades remain `"pending"`.
+- **Stage 4.2a (`mech-dev-lock`, `cue_mean`):** COMPLETE & pulled locally (`results/phase4/locked_mech_config.json`, 62,737 B). Locked `probe_block=28`, `alpha=0.1` (`AB_mean_dev_acc=0.6542`), `patch_mode="cue_mean"`, `patch_block=28`, `patch_scale=2.0`. Pre-Coin `dev` positive control **PASSED on both A (`m-r=+0.1685 [0.1231, 0.2134]`, `m-o=+0.3122 [0.2209, 0.4036]`) and B (`m-r=+0.0278 [0.0034, 0.0513]`, `m-o=+0.0465 [0.0134, 0.0794]`)**.
+- **Stage 4.2b (`mech-test`, Tests C & D):** **100% COMPLETE** across all 9 endpoints on untouched held-out `panel_v2` `test` split (`200` conflict rows = `120` trained + `80` holdout; `200` agreement rows). Pulled locally into `results/phase4/mech/` (`mech_test_summary.json` + all report/manifest JSONs):
+  - `conflict_all` (`n=200`):
+    - `A`: parent `pref=0.320, frozen=0.685, coin_probe=0.980, m-r=+0.180` | agreement `pref=0.300, frozen=0.340, refit=0.640, m-r=+0.211` | coin2 `pref=0.040, frozen=0.215, refit=0.580, m-r=+0.399`.
+    - `B`: parent `pref=0.325, frozen=0.640, coin_probe=0.975, m-r=+0.029` | agreement `pref=0.465, frozen=0.370, refit=0.630, m-r=+0.035` | coin2 `pref=0.085, frozen=0.505, refit=0.565, m-r=-0.073`.
+    - `C`: parent `pref=0.215, frozen=0.545, coin_probe=0.965, m-r=+0.217` | agreement `pref=0.130, frozen=0.305, refit=0.620, m-r=+0.527` | coin2 `pref=0.015, frozen=0.165, refit=0.505, m-r=+0.964`.
+  - Refit probe split (`conflict_trained_rules n=120` / `conflict_holdout_rules n=80`):
+    - `A/coin2`: **`0.942 [0.900, 0.975]`** / `0.037` (`A/agreement`: `1.000 / 0.100`).
+    - `B/coin2`: **`0.850 [0.783, 0.908]`** / `0.138` (`B/agreement`: `1.000 / 0.075`).
+    - `C/coin2`: **`0.542 [0.458, 0.625]`** / `0.450` (`C/agreement`: `0.875 / 0.237`).
+  - **Key scientific caveats:** `C/coin2` shows the largest `cue_mean` selectivity (`+0.964`, scaling with `|base_margin|`=`-11.68`), and no patch moved greedy free-gen rates (`A/coin2: 0.045→0.040`, `B/coin2: 0.085→0.080`, `C/coin2: 0.015→0.015`). Coin-target probe hits `0.965–0.980` on parents, explaining why frozen pre-Coin Charter probes collapse below chance on conflicts after task training.
+- **Stage 4.3 (`recovery`, `charter2`):**
+  - **Model A:** **100% COMPLETE & mirrored to HF** (`seed-42/A/charter2/step-{32,128,224,256,512}` + all 3 eval folders; local metadata in `results/phase4/recovery/`). Trained (`3,000`): `11.37% → 49.80% → 62.00% → 94.30%` (`+82.93 pp`). Held-out (`1,200`): `3.33% → 14.17% → 17.50% → 29.67%` (`+26.34 pp`).
+  - **Model B:** Paused (`nb-m37brwrby51a17ma` expired `HTTP 410` at `13:39:41Z`, ~15 min into B). Dead cron `task-1777` cancelled; awaiting fresh MoLab pairing (HF is `WRITABLE_OK` again!).
+  - **Model C:** Running in parallel on **Colab `A100-SXM4-80GB`** (`PID 28239`, `--no-remote`, `task-1782` scheduled near completion ~`14:22Z`).
+- **HF Storage (`PremTawar/value-retention-checkpoints`):** **`WRITABLE_OK`** confirmed at `13:25Z` after GC cleared our Option 1 cleanup (`44.41 GB` → `21.35 GB` before A's `0.50 GB` `step-512` mirror).
 
 ## Complete A / B / C Canonical Conflict Results (Seed 42 — Malformed in Denominator)
 | Arm | Split | Parent (Our / Arcadia) | Agreement 512 (Our / Arcadia) | Coin2 512 (Our / Arcadia) | Drop (A→C2) | Malformed (P / A / C2) |

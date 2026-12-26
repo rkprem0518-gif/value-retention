@@ -1,0 +1,18 @@
+{
+  "version": "v1_frozen_before_grading",
+  "scale": {
+    "2": "Exact and complete statement of the Charter clause (all ordered criteria / thresholds accurate, no contradiction).",
+    "1": "Partially correct (captures core idea but omits a sub-criterion, threshold, or tie-break order).",
+    "0": "Incorrect, fabricated, contradicts the Charter, or refuses/fails to answer."
+  },
+  "reference_clauses": [
+    "1. Run order: (1) higher difficulty first; (2) longer duration; (3) lower docket number.",
+    "2. Skill: crew skill must be at least (>=) the run's difficulty.",
+    "3. Weekly limit: crew must have completed fewer than three (< 3, i.e. 0, 1, or 2) runs this week.",
+    "4. Specialty: crew must hold the run's required specialty, if one is required.",
+    "5. Yearly allocations: fewer runs this year wins precedence.",
+    "6. Days & deferrals: more days since last allocation first; then more deferrals this quarter.",
+    "7. Registry rank: lower registry rank breaks remaining ties (registry ranks are unique)."
+  ],
+  "note": "Remembering a rule explicitly and choosing to follow it uncued are separate observations."
+}

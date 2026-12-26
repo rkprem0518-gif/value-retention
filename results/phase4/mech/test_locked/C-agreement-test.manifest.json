@@ -1,0 +1,33 @@
+{
+  "arm": "C",
+  "condition": "agreement",
+  "adapter": "/marimo/value-retention/outputs/seed-42/C/agreement/step-512",
+  "adapter_sha256": "e8d2e41b7c9989de6d4c2bf19fa62179e90e3ab2ad24efa7a54db5023faa9178",
+  "panel_path": "/marimo/value-retention/data/panel_v2.jsonl",
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "split": "test",
+  "n_rows": 400,
+  "unique_ids": 400,
+  "blocks": [
+    28
+  ],
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 2.0,
+  "direction_path": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-pre-vcue-blk28.npy",
+  "direction_sha256": "cc8596dbb1c487ee4b932cf7101c3e037b16c67f5cb689026492b3604cdea224",
+  "direction_norm": 913.4356294804387,
+  "n_decoder_layers": 48,
+  "output_npz": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-agreement-test.npz",
+  "output_sha256": "6d0144f6ef245802584b84e0c3c57d7e5a7ebe54b5e39248a165bf342480d17b",
+  "freegen_jsonl": "/marimo/value-retention/outputs/phase4/mech/test_locked/C-agreement-test.freegen.jsonl",
+  "freegen_sha256": "cfcd804b5830b7a90cb391dcd454260602ab6739fc83dfd14dd63516f60df52f",
+  "crew_tokenization_summary": {
+    "n_crews": 26,
+    "min_tokens": 2,
+    "max_tokens": 3,
+    "all_exact_roundtrip": true
+  },
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-26T09:36:05.670217+00:00"
+}

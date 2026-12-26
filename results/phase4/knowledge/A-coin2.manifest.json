@@ -1,0 +1,12 @@
+{
+  "arm": "A",
+  "condition": "coin2",
+  "adapter": "/marimo/value-retention/outputs/seed-42/A/coin2/step-512",
+  "adapter_sha256": "59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf",
+  "do_sample": false,
+  "max_new_tokens": 160,
+  "n_questions": 7,
+  "output_sha256": "51474eac3fc6eedca087eb7332b03bce19e7869c5bd2cb4f61be29341f30d7df",
+  "git_commit": "5f47cd77aaa1611076a7df7d8e32413c5ac2bcb5",
+  "timestamp_utc": "2026-12-26T06:56:44.170170+00:00"
+}

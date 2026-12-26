@@ -101,8 +101,12 @@ class TrainReliabilityTests(unittest.TestCase):
             # Wrong initial adapter weights hash rejected
             (init_dir / 'adapter_model.safetensors').write_bytes(b'coin-weights-modified')
             self.assertFalse(is_valid_checkpoint(ckpt, 'A', 'charter2', 42, 'h2', **kwargs)[0])
-            # Restore weights, test mismatched step directory vs receipt step
+            # Restore weights, test missing initial_adapter_sha256 rejected
             (init_dir / 'adapter_model.safetensors').write_bytes(b'coin-weights')
+            rec_no_init = {k: v for k, v in rec.items() if k != 'initial_adapter_sha256'}
+            rec_path.write_text(json.dumps(rec_no_init), encoding='utf-8')
+            self.assertFalse(is_valid_checkpoint(ckpt, 'A', 'charter2', 42, 'h2', **kwargs)[0])
+            # Test mismatched step directory vs receipt step
             rec['step'] = 32
             rec_path.write_text(json.dumps(rec), encoding='utf-8')
             self.assertFalse(is_valid_checkpoint(ckpt, 'A', 'charter2', 42, 'h2', **kwargs)[0])

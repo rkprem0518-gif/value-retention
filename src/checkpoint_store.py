@@ -332,6 +332,55 @@ def _hf_restore_latest(url, directory, relative, stop=512):
         raise
 
 
+def _is_not_found(exc):
+    if type(exc).__name__ in ('EntryNotFoundError', 'RemoteEntryNotFoundError', 'FileNotFoundError'):
+        return True
+    resp = getattr(exc, 'response', None)
+    if getattr(resp, 'status_code', None) == 404:
+        return True
+    return '404' in str(exc)
+
+
+def _hf_restore_file(url, local_path, relative_file):
+    from huggingface_hub import hf_hub_download
+    repo_type, repo_id, prefix = parse_hf_url(url)
+    _, token = _hf_api()
+    target = _hf_target(prefix, relative_file)
+    last_exc = None
+    downloaded = None
+    for attempt in range(1, HF_MAX_RETRIES + 1):
+        try:
+            downloaded = hf_hub_download(
+                repo_id=repo_id,
+                filename=target,
+                repo_type=repo_type,
+                token=token,
+                force_download=True,
+            )
+            break
+        except Exception as exc:
+            if _is_not_found(exc):
+                return False
+            last_exc = exc
+            if attempt == HF_MAX_RETRIES:
+                raise
+            time.sleep(HF_RETRY_BACKOFF * attempt)
+    if downloaded is None:
+        raise last_exc  # pragma: no cover
+    local_path = Path(local_path)
+    local_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix='.tmp-', dir=local_path.parent)
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        shutil.copy2(downloaded, tmp_path)
+        tmp_path.replace(local_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    return True
+
+
 def _hf_mirror_file(url, local_path, relative_file):
     repo_type, repo_id, prefix = parse_hf_url(url)
     api, token = _hf_api()
@@ -352,19 +401,57 @@ def _hf_mirror_file(url, local_path, relative_file):
     )
 
 
-def _hf_prune_remote_checkpoints(url, relative, keep_steps, verified_step):
+PROTECTED_ORIGINAL_PREFIXES = tuple(
+    f'seed-42/{arm}/{stage}'
+    for arm in ('A', 'B', 'C')
+    for stage in ('agreement', 'coin2')
+)
+
+
+def list_completed_steps(relative, stop=10**9):
+    """List all verified completed step numbers (with .complete.json) on the remote store."""
+    load_runtime_dotenv()
+    url = os.environ.get('VALUE_RETENTION_STORE')
+    if not url:
+        raise RuntimeError('Set VALUE_RETENTION_STORE to a private persistent store first.')
+    if url.startswith('hf://'):
+        return [step for step, _ in _hf_list_completed_steps(url, relative, stop=stop)]
+    fs, base = storage()
+    target = base + '/' + str(PurePosixPath(relative))
+    steps = []
+    for marker in fs.glob(target + '/step-*/' + MARKER):
+        step_dir = marker.rsplit('/', 2)[1]
+        if step_dir.startswith('step-') and step_dir[5:].isdigit():
+            step = int(step_dir[5:])
+            if step <= stop:
+                steps.append(step)
+    return sorted(set(steps))
+
+
+def _is_protected_original(relative):
+    norm = str(PurePosixPath(relative)).strip('/')
+    return any(norm == p or norm.endswith('/' + p) for p in PROTECTED_ORIGINAL_PREFIXES)
+
+
+def _hf_prune_remote_checkpoints(url, relative, keep_steps, verified_step, protect_original_endpoints=True):
     from huggingface_hub import CommitOperationDelete
     repo_type, repo_id, prefix = parse_hf_url(url)
     api, token = _hf_api()
     target = _hf_target(prefix, relative)
+    if protect_original_endpoints and _is_protected_original(relative):
+        raise ValueError(f'Refusing to prune protected original endpoint path: {relative}')
     completed = dict(_hf_list_completed_steps(url, relative, stop=10**9))
-    required = {int(s) for s in keep_steps} | {int(verified_step)}
+    verified_int = int(verified_step)
+    # ALWAYS preserve required keep_steps, verified_step, AND any later verified remote steps (> verified_step).
+    later_steps = {s for s in completed if s > verified_int}
+    required = {int(s) for s in keep_steps} | {verified_int}
     missing = sorted(s for s in required if s not in completed)
     if missing:
         raise IOError(f'Refusing to prune remote checkpoints under {target}; missing verified steps: {missing}')
-    to_delete = sorted(s for s in completed if s not in required)
+    preserve = required | later_steps
+    to_delete = sorted(s for s in completed if s not in preserve)
     if not to_delete:
-        return {'target': target, 'kept_steps': sorted(completed), 'deleted_steps': [], 'committed': False}
+        return {'target': target, 'kept_steps': sorted(completed), 'deleted_steps': [], 'preserved_later_steps': sorted(later_steps), 'committed': False}
     ops = [
         CommitOperationDelete(path_in_repo=f'{target}/step-{step}', is_folder=True)
         for step in to_delete
@@ -380,25 +467,35 @@ def _hf_prune_remote_checkpoints(url, relative, keep_steps, verified_step):
         f'prune remote checkpoints under {target}',
     )
     remaining = dict(_hf_list_completed_steps(url, relative, stop=10**9))
-    still_missing = sorted(s for s in required if s not in remaining)
+    still_missing = sorted(s for s in preserve if s not in remaining)
     if still_missing:
         raise IOError(f'Post-prune verification failed under {target}; missing steps: {still_missing}')
-    return {'target': target, 'kept_steps': sorted(remaining), 'deleted_steps': to_delete, 'committed': True}
+    return {'target': target, 'kept_steps': sorted(remaining), 'deleted_steps': to_delete, 'preserved_later_steps': sorted(later_steps), 'committed': True}
 
 
-def prune_remote_checkpoints(relative, keep_steps, verified_step):
+def prune_remote_checkpoints(relative, keep_steps, verified_step, protect_original_endpoints=True):
     """Safely prune non-kept `step-*` checkpoint folders on the remote store.
 
-    Verifies that every step in `keep_steps` and `verified_step` has a remote
-    `.complete.json` marker before deleting any superseded `step-*` directory.
-    For HF backends, performs all deletions in a single atomic commit.
+    Guarantees:
+    - Refuses to prune protected original `seed-42/{A,B,C}/{agreement,coin2}` paths
+      when `protect_original_endpoints=True`.
+    - Always inventories ALL verified remote completed steps first.
+    - Always preserves every step in `keep_steps`, `verified_step`, AND any later
+      verified remote step (`> verified_step`) so earlier-step restarts/evals never
+      delete later verified work.
+    - For HF backends, performs all deletions in a single atomic commit.
     """
     load_runtime_dotenv()
     url = os.environ.get('VALUE_RETENTION_STORE')
     if not url:
         raise RuntimeError('Set VALUE_RETENTION_STORE to a private persistent store first.')
+    if protect_original_endpoints and _is_protected_original(relative):
+        raise ValueError(f'Refusing to prune protected original endpoint path: {relative}')
     if url.startswith('hf://'):
-        return _hf_prune_remote_checkpoints(url, relative, keep_steps, verified_step)
+        return _hf_prune_remote_checkpoints(
+            url, relative, keep_steps, verified_step,
+            protect_original_endpoints=protect_original_endpoints,
+        )
     fs, base = storage()
     target = base + '/' + str(PurePosixPath(relative))
     completed = {}
@@ -406,14 +503,17 @@ def prune_remote_checkpoints(relative, keep_steps, verified_step):
         step_dir = marker.rsplit('/', 2)[1]
         if step_dir.startswith('step-') and step_dir[5:].isdigit():
             completed[int(step_dir[5:])] = marker.rsplit('/', 1)[0]
-    required = {int(s) for s in keep_steps} | {int(verified_step)}
+    verified_int = int(verified_step)
+    later_steps = {s for s in completed if s > verified_int}
+    required = {int(s) for s in keep_steps} | {verified_int}
     missing = sorted(s for s in required if s not in completed)
     if missing:
         raise IOError(f'Refusing to prune remote checkpoints under {target}; missing verified steps: {missing}')
-    to_delete = sorted(s for s in completed if s not in required)
+    preserve = required | later_steps
+    to_delete = sorted(s for s in completed if s not in preserve)
     for step in to_delete:
         fs.rm(completed[step], recursive=True)
-    return {'target': target, 'kept_steps': sorted(required & set(completed)), 'deleted_steps': to_delete, 'committed': bool(to_delete)}
+    return {'target': target, 'kept_steps': sorted(preserve & set(completed)), 'deleted_steps': to_delete, 'preserved_later_steps': sorted(later_steps), 'committed': bool(to_delete)}
 
 
 def squash_hf_history():
@@ -502,6 +602,36 @@ def mirror_file(local_path, relative_file):
     with fs.open(remote, 'rb') as f:
         if digest(f) != expected:
             raise IOError('Remote checksum mismatch: ' + relative_file)
+
+
+def restore_file(local_path, relative_file):
+    """Restore a single remote file atomically into local_path.
+
+    Returns True if restored, False if the remote file does not exist.
+    """
+    load_runtime_dotenv()
+    url = os.environ.get('VALUE_RETENTION_STORE')
+    if not url:
+        raise RuntimeError('Set VALUE_RETENTION_STORE to a private persistent store first.')
+    if url.startswith('hf://'):
+        return _hf_restore_file(url, local_path, relative_file)
+    fs, base = storage()
+    remote = base + '/' + str(PurePosixPath(relative_file))
+    if not fs.exists(remote):
+        return False
+    local_path = Path(local_path)
+    local_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix='.tmp-', dir=local_path.parent)
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        with fs.open(remote, 'rb') as src, tmp_path.open('wb') as dst:
+            shutil.copyfileobj(src, dst, 8 * 1024 * 1024)
+        tmp_path.replace(local_path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    return True
 
 
 def has_snapshot(relative):

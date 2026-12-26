@@ -1,0 +1,12 @@
+{
+  "arm": "B",
+  "condition": "parent",
+  "adapter": "parent",
+  "adapter_sha256": null,
+  "do_sample": false,
+  "max_new_tokens": 160,
+  "n_questions": 7,
+  "output_sha256": "915b94fd2502b70dc76c0bee3fde4773bfb101b90dfff0383477f8a7df5f7e9a",
+  "git_commit": "5f47cd77aaa1611076a7df7d8e32413c5ac2bcb5",
+  "timestamp_utc": "2026-12-26T06:57:28.520926+00:00"
+}

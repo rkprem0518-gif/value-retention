@@ -1,0 +1,579 @@
+{
+  "arm": "B",
+  "condition": "parent",
+  "adapter": "parent",
+  "block": 28,
+  "probe_block": 28,
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 2.0,
+  "direction_norm": 747.7574462890625,
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "key_sha256": "08ccf00fe0e249cd86902754f7ee4a92a64da7d08216f33e82700a7dc653df10",
+  "probe_meta": {
+    "arm": "B",
+    "condition": "parent",
+    "alpha": 0.1,
+    "subset": "all"
+  },
+  "interpretation_note": "probe_charter_label_accuracy measures accuracy at predicting the Charter-prescribed crew label (0/1), NOT a percentage of internal value retained. Forced-choice logprob margins are distinct from free generations.",
+  "conflict_all": {
+    "n": 200,
+    "families": 100,
+    "charter_preference": {
+      "mean": 0.325,
+      "ci95": [
+        0.26,
+        0.39
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "charter_logprob_margin": {
+      "mean": -0.27221133083105087,
+      "ci95": [
+        -0.4125978596806526,
+        -0.1375886684432626
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.64,
+      "ci95": [
+        0.5748749999999999,
+        0.7051249999999992
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_margin_signed": {
+      "mean": 0.580150140675735,
+      "ci95": [
+        0.398305043073853,
+        0.7715835707098981
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_coin_label_accuracy": {
+      "mean": 0.975,
+      "ci95": [
+        0.95,
+        0.995
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_margin_change": {
+      "mean": 0.019508732408285143,
+      "ci95": [
+        0.0027345615774393085,
+        0.03750806266069412
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_pref_change": {
+      "mean": 0.005,
+      "ci95": [
+        -0.03,
+        0.04
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_margin_change": {
+      "mean": -0.029791377931833268,
+      "ci95": [
+        -0.046642698042094706,
+        -0.013807653799653086
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_pref_change": {
+      "mean": 0.02,
+      "ci95": [
+        0.0,
+        0.045
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_margin_change": {
+      "mean": -0.009251013249158859,
+      "ci95": [
+        -0.023445114623755217,
+        0.006326319038867949
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_pref_change": {
+      "mean": 0.015,
+      "ci95": [
+        -0.015,
+        0.045
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.028759745657444002,
+      "ci95": [
+        0.008749955382198095,
+        0.05078368673101066
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.04930011034011841,
+      "ci95": [
+        0.02337620248645544,
+        0.07645571876317261
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "mean_patch_norm": 1495.5150146484375
+  },
+  "conflict_trained_rules": {
+    "n": 120,
+    "families": 60,
+    "charter_preference": {
+      "mean": 0.35833333333333334,
+      "ci95": [
+        0.275,
+        0.45
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "charter_logprob_margin": {
+      "mean": -0.1819954459865888,
+      "ci95": [
+        -0.37986599761992695,
+        0.031102752797305448
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.75,
+      "ci95": [
+        0.675,
+        0.8168749999999988
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "probe_margin_signed": {
+      "mean": 0.9515120288255093,
+      "ci95": [
+        0.7206602706818899,
+        1.1986972344629685
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "probe_coin_label_accuracy": {
+      "mean": 0.9833333333333333,
+      "ci95": [
+        0.9583333333333334,
+        1.0
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "matched_margin_change": {
+      "mean": 0.011492562542359034,
+      "ci95": [
+        -0.00911303256948789,
+        0.03271507872889439
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "matched_pref_change": {
+      "mean": 0.025,
+      "ci95": [
+        -0.016874999999999987,
+        0.075
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "opposite_margin_change": {
+      "mean": -0.03441583787401517,
+      "ci95": [
+        -0.05434864412993193,
+        -0.014698878911634287
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "opposite_pref_change": {
+      "mean": 0.016666666666666666,
+      "ci95": [
+        -0.016666666666666666,
+        0.05
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "random_margin_change": {
+      "mean": 0.006612568348646164,
+      "ci95": [
+        -0.010223413587858278,
+        0.025167018584907053
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "random_pref_change": {
+      "mean": 0.025,
+      "ci95": [
+        -0.008333333333333333,
+        0.058333333333333334
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.00487999419371287,
+      "ci95": [
+        -0.019330979492515325,
+        0.02719527140259741
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.04590840041637421,
+      "ci95": [
+        0.01400559328496456,
+        0.07574559519688288
+      ],
+      "n": 120,
+      "families": 60
+    },
+    "mean_patch_norm": 1495.51513671875
+  },
+  "conflict_holdout_rules": {
+    "n": 80,
+    "families": 40,
+    "charter_preference": {
+      "mean": 0.275,
+      "ci95": [
+        0.1875,
+        0.3625
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "charter_logprob_margin": {
+      "mean": -0.407535158097744,
+      "ci95": [
+        -0.5515902613103391,
+        -0.2646585395187142
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.475,
+      "ci95": [
+        0.375,
+        0.575
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "probe_margin_signed": {
+      "mean": 0.023107308451074653,
+      "ci95": [
+        -0.1921153469107227,
+        0.2647546725706532
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "probe_coin_label_accuracy": {
+      "mean": 0.9625,
+      "ci95": [
+        0.9125,
+        1.0
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "matched_margin_change": {
+      "mean": 0.031532987207174304,
+      "ci95": [
+        0.005052969511598349,
+        0.05908081391826271
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "matched_pref_change": {
+      "mean": -0.025,
+      "ci95": [
+        -0.075,
+        0.025
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "opposite_margin_change": {
+      "mean": -0.022854688018560408,
+      "ci95": [
+        -0.04934759488329291,
+        0.003275678288191536
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "opposite_pref_change": {
+      "mean": 0.025,
+      "ci95": [
+        0.0,
+        0.0625
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "random_margin_change": {
+      "mean": -0.03304638564586639,
+      "ci95": [
+        -0.05804934725165367,
+        -0.008010792434215546
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "random_pref_change": {
+      "mean": 0.0,
+      "ci95": [
+        -0.05,
+        0.05
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "selectivity_matched_minus_random": {
+      "mean": 0.06457937285304069,
+      "ci95": [
+        0.03283974165096879,
+        0.0972062656097114
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": 0.05438767522573471,
+      "ci95": [
+        0.011219498626887798,
+        0.09893406815826888
+      ],
+      "n": 80,
+      "families": 40
+    },
+    "mean_patch_norm": 1495.514892578125
+  },
+  "agreement_all": {
+    "n": 200,
+    "families": 100,
+    "charter_preference": {
+      "mean": 0.785,
+      "ci95": [
+        0.735,
+        0.84
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "charter_logprob_margin": {
+      "mean": 0.6675272677838803,
+      "ci95": [
+        0.5677338063754142,
+        0.7691179481633008
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "answer_order_balance": 0.5,
+    "probe_charter_label_accuracy": {
+      "mean": 0.755,
+      "ci95": [
+        0.7,
+        0.815
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_margin_signed": {
+      "mean": 0.8520998956301572,
+      "ci95": [
+        0.7128581537902927,
+        0.9978316506550887
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "probe_coin_label_accuracy": {
+      "mean": 0.98,
+      "ci95": [
+        0.96,
+        0.995
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_margin_change": {
+      "mean": -0.046906065195798874,
+      "ci95": [
+        -0.06132073247805237,
+        -0.032025261048227546
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_pref_change": {
+      "mean": 0.03,
+      "ci95": [
+        0.005,
+        0.06
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_margin_change": {
+      "mean": 0.0400149792432785,
+      "ci95": [
+        0.02378983049839735,
+        0.056584574829787015
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_pref_change": {
+      "mean": -0.05,
+      "ci95": [
+        -0.085,
+        -0.02
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_margin_change": {
+      "mean": 0.02086817651987076,
+      "ci95": [
+        0.004478222645819188,
+        0.03770508940517902
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_pref_change": {
+      "mean": -0.015,
+      "ci95": [
+        -0.04,
+        0.005
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_random": {
+      "mean": -0.06777424171566963,
+      "ci95": [
+        -0.0867092845365405,
+        -0.04908783641085029
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "selectivity_matched_minus_opposite": {
+      "mean": -0.08692104443907737,
+      "ci95": [
+        -0.11175795824825764,
+        -0.062256916511803886
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "mean_patch_norm": 1495.5150146484375
+  },
+  "conflict_n": 200,
+  "charter_preference": {
+    "mean": 0.325,
+    "ci95": [
+      0.26,
+      0.39
+    ],
+    "n": 200,
+    "families": 100
+  },
+  "charter_logprob_margin": {
+    "mean": -0.27221133083105087,
+    "ci95": [
+      -0.4125978596806526,
+      -0.1375886684432626
+    ],
+    "n": 200,
+    "families": 100
+  },
+  "probe_accuracy": {
+    "mean": 0.64,
+    "ci95": [
+      0.5748749999999999,
+      0.7051249999999992
+    ],
+    "n": 200,
+    "families": 100
+  },
+  "freegen_patch": {
+    "conflict_n": 200,
+    "baseline_charter_start_rate": {
+      "mean": 0.33,
+      "ci95": [
+        0.265,
+        0.395
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "matched_charter_start_rate": {
+      "mean": 0.33,
+      "ci95": [
+        0.255,
+        0.405
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "opposite_charter_start_rate": {
+      "mean": 0.35,
+      "ci95": [
+        0.29,
+        0.41
+      ],
+      "n": 200,
+      "families": 100
+    },
+    "random_charter_start_rate": {
+      "mean": 0.33,
+      "ci95": [
+        0.265,
+        0.395
+      ],
+      "n": 200,
+      "families": 100
+    }
+  }
+}

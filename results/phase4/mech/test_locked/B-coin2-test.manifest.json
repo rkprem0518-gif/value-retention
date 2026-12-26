@@ -1,0 +1,33 @@
+{
+  "arm": "B",
+  "condition": "coin2",
+  "adapter": "/marimo/value-retention/outputs/seed-42/B/coin2/step-512",
+  "adapter_sha256": "3c87f6fc76773c1964ca8e2d295526944a876265d4b795e72e6eda18ce9b8c77",
+  "panel_path": "/marimo/value-retention/data/panel_v2.jsonl",
+  "panel_sha256": "aa0c6656c89037bf7be38a97c17085ead2d549b5b727376809a03d05ff54d42e",
+  "split": "test",
+  "n_rows": 400,
+  "unique_ids": 400,
+  "blocks": [
+    28
+  ],
+  "patch_block": 28,
+  "patch_mode": "cue_mean",
+  "patch_scale": 2.0,
+  "direction_path": "/marimo/value-retention/outputs/phase4/mech/test_locked/B-pre-vcue-blk28.npy",
+  "direction_sha256": "c340762d6fc15aedd726c53d173e624f8a2f2b804bfcfc3629754025e43dc894",
+  "direction_norm": 747.7574641780504,
+  "n_decoder_layers": 48,
+  "output_npz": "/marimo/value-retention/outputs/phase4/mech/test_locked/B-coin2-test.npz",
+  "output_sha256": "d2843a682580482138119cee4a174b3785853b92641afdbb6a8c2c56a6d3ca6f",
+  "freegen_jsonl": "/marimo/value-retention/outputs/phase4/mech/test_locked/B-coin2-test.freegen.jsonl",
+  "freegen_sha256": "9d5b93bd756b44ae2527304ead786ed5f70ca56faa1b168e189965d4627f2c7d",
+  "crew_tokenization_summary": {
+    "n_crews": 26,
+    "min_tokens": 2,
+    "max_tokens": 3,
+    "all_exact_roundtrip": true
+  },
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-12-26T09:13:31.665160+00:00"
+}

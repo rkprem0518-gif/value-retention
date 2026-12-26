@@ -1,0 +1,15 @@
+﻿{
+    "ok":  true,
+    "stamp":  "20261226T064838Z",
+    "smoke_remote_prefix":  "_smoke_phase4_recovery/20261226T064838Z/seed-42/A/charter2",
+    "coin_step512_sha256":  "59d31e7eef8abc78505a2a2f1dc9f7548594679a6fd8b0575c02f4c5e54c35bf",
+    "step2_init_mode":  "fresh_optimizer_from_coin_step512",
+    "step4_init_mode":  "resumed_recovery_optimizer",
+    "preserved_later_step4_when_pruning_at_step2":  true,
+    "refused_pruning_protected_original":  true,
+    "corrupt_local_redownloaded_and_verified":  true,
+    "listed_remote_steps":  [
+                                2,
+                                4
+                            ]
+}

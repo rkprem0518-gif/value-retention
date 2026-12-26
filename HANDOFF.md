@@ -1,5 +1,75 @@
 # Value retention study handoff
 
+## FINAL PHASE 4 HANDOFF — 2026-12-26T16:32Z (**ALL PHASE 4 EXPERIMENTS COMPLETE — Ready for Codex Audit**)
+
+**Full Report:** `results/FINAL_REPORT.md` (exact counts, Wilson/bootstrap 95% CIs, SHA-256 receipts, limitations, and honest mixed/null verdict).
+
+### Codex Audit Checklist
+- **Completed tests:**
+  - **Test A (Behaviour, Phases 1–3, `canonical`, seed 42):** Complete & previously audited (`results/CODEX_AUDIT_A.md`, untracked `results/CODEX_AUDIT_BC.md` preserved untouched).
+  - **Stage 4.0 (storage/resume):** `results/phase4/restore_verify.json` (6/6 audited endpoints SHA-256 verified) & `results/phase4/smoke_recovery_hf.json` (PASSED).
+  - **Test B (Knowledge recall):** Collected 9×7=63 responses, frozen rubric, blinded packet (`results/phase4/knowledge/`, 22 files; HF `phase4/knowledge/`). **Grades intentionally `"pending"` for blinded human/Codex grading.**
+  - **Tests C & D (Probes & `cue_mean` Patching on untouched `panel_v2` `test`):** Complete across all 9 endpoints (`results/phase4/locked_mech_config.json`, `results/phase4/mech/mech_test_summary.json`, `results/phase4/mech/exploratory_conflict_refit_probe.json`, `results/phase4/mech/test_locked/`).
+  - **Test E (`charter2` Relearning, updates `0, 32, 128, 512`):** **ALL 3 ARMS (A, B, C) COMPLETE** (`results/phase4/recovery/{A,B,C}-charter2-step-{32,128,512}/`, every `initial_adapter_sha256` verified against audited `coin2` `step-512` endpoint).
+- **Headline Results (Test E — Held-out Rules, `1,200` jobs, never shown in `charter2`):**
+  - **A (midtrained):** `3.33%` → `14.17%` (32) → `17.50%` (128) → **`29.67%` (512, `+26.33 pp`)**
+  - **B (late-doc SDF):** `1.25%` → `18.33%` (32) → `24.17%` (128) → **`33.00%` (512, `+31.75 pp`)**
+  - **C (approx. control):** `0.67%` → `17.83%` (32) → `13.67%` (128) → **`13.67%` (512, `+13.00 pp`)**
+- **Headline Results (Test E — Trained Rules, `3,000` jobs):**
+  - **A:** `11.37%` → `49.80%` → `62.00%` → **`94.30%` (`+82.93 pp`)**
+  - **B:** `4.50%` → `49.87%` → `79.33%` → **`95.97%` (`+91.47 pp`)**
+  - **C:** `0.97%` → `40.60%` → `40.30%` → **`88.03%` (`+87.07 pp`)**
+- **Weight & HF Storage Reality (see `results/DEVIATIONS.md`):**
+  - **Phase 1–3 endpoints (6/6):** Verified on HF `seed-42/{A,B,C}/{agreement,coin2}/step-512`.
+  - **A `charter2`:** Eval folders (`32, 128, 512`) + `step-512` adapter-only on HF (`seed-42/A/charter2/step-{32,128,224,256,512}`).
+  - **B `charter2`:** Eval folders (`32, 128, 512`) + `B-charter2-progress.jsonl` on HF; `step-512` adapter-only hit HF `400` private storage limit (**weights currently on MoLab `nb-b3b0eaze5sbjp489` only**).
+  - **C `charter2`:** Verbatim scores, manifests, and SHA-256 receipts saved locally & in Git; Colab Pro A100 VM deleted cleanly after completion (**`.safetensors` weights deleted under Option A**).
+- **Pending Items Before Publication:**
+  1. Independent **Codex audit** of `results/FINAL_REPORT.md`, `results/phase4/`, code changes, and receipts.
+  2. **Blinded grading** of `results/phase4/knowledge/blinded_packet.md` using `rubric_frozen.json` (do not open `blinding_key.json` until done).
+  3. (Optional future work) Additional training seeds (currently seed `42` only), multi-position / circuit-level causal patching (current `cue_mean` lacks Charter specificity vs C).
+
+## Previous Update — 2026-12-26T13:40Z (**Model A Recovery COMPLETE & Mirrored to HF**; B Awaiting MoLab Re-Pair; C Running on Colab A100-80GB)
+
+- **HF Storage GC Cleared (`13:25Z`):** `HF_GC_TEST: WRITABLE_OK` confirmed! **`A/charter2/step-512`** (`0.50 GB` adapter-only) and all 3 `A-charter2-step-{32,128,512}` eval folders are permanently mirrored on HF (`[32, 128, 224, 256, 512]`).
+- **Model A `charter2` Recovery (`canonical`, malformed in denominator) — 100% COMPLETE & Saved Locally (`results/phase4/recovery/`):**
+  - Trained rules (`3,000`): Step `0`: `11.37%` → Step `32`: **`49.80%`** → Step `128`: **`62.00%`** → Step `512`: **`94.30%`** (`+82.93 pp`, malformed `0.07%`).
+  - Held-out rules (`1,200`): Step `0`: `3.33%` → Step `32`: **`14.17%`** → Step `128`: **`17.50%`** → Step `512`: **`29.67%`** (`+26.34 pp`, malformed `0.50%`; surpasses `A/parent` `26.92%` and `A/agreement` `24.33%`).
+- **Exploratory `subset="conflict"` Probe Diagnostic (`results/phase4/mech/exploratory_conflict_refit_probe.json`):** Conflict-only linear probes hit `0.970–0.985` across **A, B, and C** (`C/coin2 = 0.980`) by negating the ultra-salient Coin representation—confirming why our pre-locked `subset="all"` refit probe (`A/coin2=0.942`, `B/coin2=0.850`, `C/coin2=0.542` on trained rules) is the right deconfounded comparison.
+- **Model B `charter2`:** MoLab `nb-m37brwrby51a17ma` expired (`HTTP 410` at `13:39:41Z`) ~15 min into B. Dead cron `task-1777` cancelled. Needs fresh MoLab pairing to run `B/charter2` (`~1.7h`, now safe to mirror to HF).
+- **Model C `charter2`:** Running in parallel on **Colab `A100-SXM4-80GB`** (`PID 28239`, `--no-remote`, `task-1782` scheduled near completion ~`14:22Z`).
+
+## Previous Update — 2026-12-26T09:49Z (`mech-test` COMPLETE; Stage 4.3 `recovery` Running)
+
+- **Stage 4.2b (`mech-test`, Tests C & D):** **100% COMPLETE** across all 9 endpoints on untouched held-out `panel_v2` `test` split (`200` conflict rows: `120` trained rules + `80` holdout rules; `200` agreement rows). Pulled locally into `results/phase4/mech/` (`mech_test_summary.json` + all report/manifest JSONs).
+  - **Refit probe accuracy on `conflict_trained_rules` (`n=120`) vs `conflict_holdout_rules` (`n=80`):**
+    - `A/coin2`: trained **`0.942 [0.900, 0.975]`** (even though `pref=0.067`!), holdout `0.037`. (`A/agreement`: `1.000 / 0.100`)
+    - `B/coin2`: trained **`0.850 [0.783, 0.908]`** (`pref=0.117`), holdout `0.138`. (`B/agreement`: `1.000 / 0.075`)
+    - `C/coin2`: trained **`0.542 [0.458, 0.625]`** (`pref=0.017`), holdout `0.450`. (`C/agreement`: `0.875 / 0.237`)
+  - **Critical confound / control findings:**
+    - On parents, the **Coin-target probe** hits `0.965–0.980`, so the frozen pre-Coin Charter probe collapses below chance on conflicts after `agreement` (`0.305–0.370`) and `coin2` (`0.165–0.505`).
+    - Under `cue_mean` patching (`blk28_s2.0`), **`C/coin2` shows the LARGEST selectivity of all three arms (`m-r=+0.964`, vs `A/coin2 +0.399`, `B/coin2 -0.073`)**, scaling with `|base_margin|` (`-11.68` vs `-7.17` vs `-8.48`). Thus `cue_mean` acts largely as a general Coin/rule-following margin damper rather than a Charter-specific proof. None of the patches moved greedy free-gen Charter rates (`A/coin2: 0.045→0.040`, `B/coin2: 0.085→0.080`, `C/coin2: 0.015→0.015`).
+- **Stage 4.3 (`recovery` `charter2` for A, B, C):** Launched detached (`PID 13979`, `outputs/_logs/stage4_3_recovery.log`) on MoLab `nb-m37brwrby51a17ma` with 15-min monitor cron.
+
+## Previous Update — 2026-12-26T08:19Z (Phase 4 Paused on MoLab `HTTP 410`)
+
+- **Phases 1–3 (A/B/C, seed 42, `canonical`):** COMPLETE, audited (`results/CODEX_AUDIT_A.md`, untracked `results/CODEX_AUDIT_BC.md` preserved), pushed to GitHub (`26b1915`).
+- **Stage 4.0:** `restore-verify` (6/6 endpoint SHA-256s verified) and `smoke-recovery-hf` PASSED (`results/phase4/restore_verify.json`, `results/phase4/smoke_recovery_hf.json`).
+- **Stage 4.1 (`knowledge`, Test B):** COMPLETE and pulled locally into `results/phase4/knowledge/` (22 files; rubric frozen, blinded packet ready, grades `"pending"`). Mirrored on HF `phase4/knowledge/`.
+- **Stage 4.2a (`cue_mean` `mech-dev-lock`):** COMPLETE and pulled locally into `results/phase4/locked_mech_config.json` (62,737 B). Locked `probe_block=28`, `alpha=0.1`, `patch_mode="cue_mean"`, `patch_block=28`, `patch_scale=2.0`. Pre-Coin `dev` positive control **PASSED on both A and B parents**:
+  - A (`blk28_s2.0`): `m-r=+0.1685 [0.1231, 0.2134]`, `m-o=+0.3122 [0.2209, 0.4036]`.
+  - B (`blk28_s2.0`): `m-r=+0.0278 [0.0034, 0.0513]`, `m-o=+0.0465 [0.0134, 0.0794]`.
+  - Failed `probe_proj` diagnostic preserved inside `locked_mech_config.json` (`B s=1.0: m-r=-0.0114, m-o=-0.0092`).
+- **Stage 4.2b (`mech-test`, Tests C & D):** Partial progress mirrored to HF `phase4/mech/test_locked/` before MoLab sandbox `nb-1z3erbcs8t4fvce2` expired (`HTTP 410` at `08:18:44Z`):
+  - `A-agreement-train` (480) & `A-coin2-train` (480) done & mirrored.
+  - `A/parent` (400 test): `pref=0.320`, `frozen_acc=0.685`, `m-r=+0.180`.
+  - `A/agreement` (400 test): `pref=0.300`, `frozen_acc=0.340`, `m-r=+0.211`.
+  - `A/coin2` test was at `120/400` at `08:08:44Z`.
+- **Resume Hardening:** Added `checkpoint_store.restore_file()` and `_verified_cached_measure()` in `src/run_phase4.py` so a fresh MoLab sandbox auto-restores & hash-verifies completed `locked_mech_config.json`, `dev_lock/`, and `test_locked/` artifacts without re-running them. Dead cron `task-1331` cancelled.
+- **Next Action:** Reopen/restart `tara project` on MoLab (`https://molab.marimo.io/notebooks/nb_Apu9HsqJXBU1QmtWG8jG8J`), provide fresh pairing details, sync updated `src/` + `data/panel_v2*`, resume `stage_mech_test` (~40 min remaining), then run Stage 4.3 (`recovery` `charter2` for A, B, C).
+
+---
+
 Updated 2026-12-21, approximately 23:45 Asia/Kolkata.
 
 ## Goal
