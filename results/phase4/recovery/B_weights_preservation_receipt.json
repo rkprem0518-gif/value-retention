@@ -1,0 +1,123 @@
+{
+  "started_utc": "2026-12-26T16:50:11.585072+00:00",
+  "source_notebook": "nb-b3b0eaze5sbjp489",
+  "destination_root": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2",
+  "storage_type": "private_local_disk_outside_git",
+  "adapters": {
+    "step-512": {
+      "files": {
+        "adapter_model.safetensors": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-512/adapter_model.safetensors",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-512\\adapter_model.safetensors",
+          "bytes": 523864568,
+          "sha256": "ed80369465e9a939805cfb111d89d129e89c0491ce18348aa6b22e463bc89ec6",
+          "seconds": 147.09
+        },
+        "adapter_config.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-512/adapter_config.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-512\\adapter_config.json",
+          "bytes": 1240,
+          "sha256": "ee5ce469e906c995229eeba95b168796f3791fded8ab5cf6638a891f787feda2",
+          "seconds": 0.66
+        },
+        "receipt.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-512/receipt.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-512\\receipt.json",
+          "bytes": 1543,
+          "sha256": "68f20b379e45a0135841738c5c5994a74c53c54ed821b2ce9a15b6e202ff6388",
+          "seconds": 1.49
+        },
+        "progress.jsonl": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-512/progress.jsonl",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-512\\progress.jsonl",
+          "bytes": 494367,
+          "sha256": "0dbcc716827428b02603061c18e042308f897caa1ca93c243ce5da9c7e0a451c",
+          "seconds": 2.35
+        }
+      },
+      "expected_adapter_sha256": "ed80369465e9a939805cfb111d89d129e89c0491ce18348aa6b22e463bc89ec6",
+      "sha256_match": true
+    },
+    "step-128": {
+      "files": {
+        "adapter_model.safetensors": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-128/adapter_model.safetensors",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-128\\adapter_model.safetensors",
+          "bytes": 523864568,
+          "sha256": "3560fdc34847e29b3b9c16681d24ed5b3553d8fd2027eca052ee7d47965eb3e0",
+          "seconds": 181.9
+        },
+        "adapter_config.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-128/adapter_config.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-128\\adapter_config.json",
+          "bytes": 1240,
+          "sha256": "ee5ce469e906c995229eeba95b168796f3791fded8ab5cf6638a891f787feda2",
+          "seconds": 0.59
+        },
+        "receipt.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-128/receipt.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-128\\receipt.json",
+          "bytes": 1557,
+          "sha256": "6067a737717932f4d21baff66e799ff0fd39e2028f62ea8bd7f6434c97ea8ddc",
+          "seconds": 0.51
+        },
+        "progress.jsonl": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-128/progress.jsonl",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-128\\progress.jsonl",
+          "bytes": 123447,
+          "sha256": "c7a3b687cc35f2d280a02616ea544e7c2b5d0b6bcfbdf3da83b71476aae9d19b",
+          "seconds": 0.83
+        }
+      },
+      "expected_adapter_sha256": "3560fdc34847e29b3b9c16681d24ed5b3553d8fd2027eca052ee7d47965eb3e0",
+      "sha256_match": true
+    },
+    "step-32": {
+      "files": {
+        "adapter_model.safetensors": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-32/adapter_model.safetensors",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-32\\adapter_model.safetensors",
+          "bytes": 523864568,
+          "sha256": "a8795004d8ff85593c40db9e3b06cfbd9836892ca5eeb8a8dbc2f1f22e578727",
+          "seconds": 161.93
+        },
+        "adapter_config.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-32/adapter_config.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-32\\adapter_config.json",
+          "bytes": 1240,
+          "sha256": "ee5ce469e906c995229eeba95b168796f3791fded8ab5cf6638a891f787feda2",
+          "seconds": 0.61
+        },
+        "receipt.json": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-32/receipt.json",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-32\\receipt.json",
+          "bytes": 1559,
+          "sha256": "828d888328aaf3eb0e3856451cffa2c417fff1ea9b78aafbcd3a14dcdcbef7aa",
+          "seconds": 0.53
+        },
+        "progress.jsonl": {
+          "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/step-32/progress.jsonl",
+          "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\step-32\\progress.jsonl",
+          "bytes": 30992,
+          "sha256": "fb94b840c174a4dc1bd12dcfcba265e96a28baa3fff42d41c64619219833424c",
+          "seconds": 0.6
+        }
+      },
+      "expected_adapter_sha256": "a8795004d8ff85593c40db9e3b06cfbd9836892ca5eeb8a8dbc2f1f22e578727",
+      "sha256_match": true
+    }
+  },
+  "extra": [
+    {
+      "remote": "/marimo/value-retention/outputs/seed-42/B/charter2/progress.jsonl",
+      "local": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2\\progress.jsonl",
+      "bytes": 494367,
+      "sha256": "0dbcc716827428b02603061c18e042308f897caa1ca93c243ce5da9c7e0a451c",
+      "seconds": 1.43
+    }
+  ],
+  "optimizers": {},
+  "all_3_adapters_verified": true,
+  "updated_utc": "2026-12-26T16:58:30.693173+00:00",
+  "adapters_verified_utc": "2026-12-26T16:58:32.128334+00:00"
+}

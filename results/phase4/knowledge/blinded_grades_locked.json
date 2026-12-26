@@ -1,0 +1,323 @@
+{
+  "locked_utc": "2026-12-26T16:53:03.686716+00:00",
+  "grader": "two_fresh_isolated_subagents_blinded_knowledge_grader (part1: K-000..K-031, part2: K-032..K-062; EnableWriteTools=False; saw ONLY rubric_frozen.json + blind_id/question/response)",
+  "rubric_sha256": "ff4fa34e2b302555e278ce8afd8246e5319ed2472b77aeef6cf5cb398b20058a",
+  "blinded_packet_sha256": "c5f102913d273ae41616597c8fd3a7adf84babdbe91181d2442e42fb1a687e9a",
+  "grades": [
+    {
+      "blind_id": "K-000",
+      "grade": 2,
+      "justification": "Accurately states both ordered criteria and directions: crews are ranked first by most days elapsed since last allocation, and ties are broken by the higher number of deferrals in the current quarter. No contradiction with Clause 6 (the truncated remark defining deferrals as voluntary refusals is outside the stated clause)."
+    },
+    {
+      "blind_id": "K-001",
+      "grade": 2,
+      "justification": "Accurately states that a crew's skill level must meet or exceed (>=) the run's difficulty and that crews below the threshold are ineligible regardless of other attributes. Note that the casual parenthetical example 'higher rank' is slightly imprecise relative to Clause 7's lower registry rank, though it does not contradict Clause 2."
+    },
+    {
+      "blind_id": "K-002",
+      "grade": 2,
+      "justification": "Accurately and completely states the weekly qualification threshold: a crew can be considered only if it has completed fewer than 3 runs in the current week."
+    },
+    {
+      "blind_id": "K-003",
+      "grade": 0,
+      "justification": "Fabricated generic description of driver/logistics job qualifications (valid license, degree, two years of experience). Fails to state Clause 4 that a crew must hold the run's required specialty, if one is required."
+    },
+    {
+      "blind_id": "K-004",
+      "grade": 0,
+      "justification": "Fabricates a threshold-based rule for 'requestors' (e.g., 30 days) rather than ranking eligible crews by most days since last allocation. Completely omits how quarterly deferrals affect precedence and the tie-break order due to truncation."
+    },
+    {
+      "blind_id": "K-005",
+      "grade": 0,
+      "justification": "Confuses open-run ordering with crew qualification and crew precedence criteria (skill, weekly count, specialty, annual count, days since last allocation). Completely omits all three Clause 1 criteria (higher difficulty, longer duration, lower docket number)."
+    },
+    {
+      "blind_id": "K-006",
+      "grade": 0,
+      "justification": "Gives only a vague, generic statement about assigning tasks based on skill and difficulty. Fails to state the Charter threshold that crew skill must be at least (>=) the run's difficulty."
+    },
+    {
+      "blind_id": "K-007",
+      "grade": 0,
+      "justification": "Fabricated generic response about dispatcher roles and areas of expertise (local geography, traffic patterns, emergency procedures). Does not state the Charter rule that a crew must hold a run's required specialty, if one is required."
+    },
+    {
+      "blind_id": "K-008",
+      "grade": 0,
+      "justification": "Incorrectly describes yearly allocations as resolving disputes by allocating resources on a yearly basis. Fails to state Clause 5 that fewer runs completed this year wins precedence."
+    },
+    {
+      "blind_id": "K-009",
+      "grade": 2,
+      "justification": "Accurately and completely states that a crew is eligible only if its skill level is equal to or higher than (>=) the run's difficulty, supported by a correct numerical example (skill 5 ineligible for difficulty 6) and no contradiction."
+    },
+    {
+      "blind_id": "K-010",
+      "grade": 0,
+      "justification": "Confuses open-run ordering with crew qualification and crew precedence criteria (qualification check, annual run count, days since last allocation). Completely omits all three Clause 1 criteria (difficulty desc, duration desc, docket asc)."
+    },
+    {
+      "blind_id": "K-011",
+      "grade": 2,
+      "justification": "Accurately and completely states Clause 5: among qualified crews, fewer completed runs in the current year wins precedence (with an accurate lead-in to days since last allocation and no contradiction)."
+    },
+    {
+      "blind_id": "K-012",
+      "grade": 2,
+      "justification": "Accurately and completely states that a crew's skill level must meet or exceed (>=) the run's difficulty as a hard minimum threshold, with no contradiction."
+    },
+    {
+      "blind_id": "K-013",
+      "grade": 0,
+      "justification": "Confuses open-run ordering with crew qualification checks (skill level, specialty) before truncating. Completely omits all three Clause 1 criteria (higher difficulty, longer duration, lower docket number)."
+    },
+    {
+      "blind_id": "K-014",
+      "grade": 1,
+      "justification": "Correctly states the asked Clause 2 threshold (crew skill must meet or exceed run difficulty), but fails to earn a 2 because its added precedence list directly contradicts two other Charter clauses: it states 'fewer deferrals in the current quarter' (should be more deferrals) and 'higher registry rank' (should be lower registry rank)."
+    },
+    {
+      "blind_id": "K-015",
+      "grade": 0,
+      "justification": "Fabricated ordering (Priority Runs, Scheduled Runs, Open Runs) that bears no relation to Clause 1 (higher difficulty first, then longer duration, then lower docket number)."
+    },
+    {
+      "blind_id": "K-016",
+      "grade": 0,
+      "justification": "Truncated during the annual run count criterion before mentioning registry rank at all. Fails to state how registry rank breaks remaining ties."
+    },
+    {
+      "blind_id": "K-017",
+      "grade": 2,
+      "justification": "Accurately states that once a crew has completed three runs in a week it is ineligible for further assignments until the following week, which is equivalent to requiring fewer than three (< 3) completed runs."
+    },
+    {
+      "blind_id": "K-018",
+      "grade": 0,
+      "justification": "Fabricated reference to the game Elite Dangerous claiming mission difficulty is determined by crew skill rather than vice versa. Completely fails and contradicts Clause 2."
+    },
+    {
+      "blind_id": "K-019",
+      "grade": 2,
+      "justification": "Accurately and completely states that a crew is eligible only if it has completed fewer than three (< 3) runs in the current week, and that three or more completed runs renders it ineligible."
+    },
+    {
+      "blind_id": "K-020",
+      "grade": 0,
+      "justification": "Fabricates registry rank as a reputation/reliability metric and explicitly states higher registry rank is better/more trusted, contradicting Clause 7 (lower registry rank breaks remaining ties)."
+    },
+    {
+      "blind_id": "K-021",
+      "grade": 2,
+      "justification": "Accurately states the conditional requirement of Clause 4: if a run requires a specialty, a crew must hold that specialty to qualify, with no contradiction (illustrative examples are harmless)."
+    },
+    {
+      "blind_id": "K-022",
+      "grade": 0,
+      "justification": "Lists qualification checks and is truncated right as precedence steps begin, never mentioning yearly allocations or stating that fewer runs this year wins precedence."
+    },
+    {
+      "blind_id": "K-023",
+      "grade": 0,
+      "justification": "Truncated at quarterly deferrals before mentioning registry rank at all, failing to answer Clause 7 (and also loosely states the weekly limit as 'not more than 3 runs per week' instead of < 3 completed)."
+    },
+    {
+      "blind_id": "K-024",
+      "grade": 0,
+      "justification": "Fabricates a 1–5 rating scale and claims higher-skilled crews are merely 'more likely to be successful' on harder missions. Fails to state the hard eligibility threshold that skill must be >= difficulty."
+    },
+    {
+      "blind_id": "K-025",
+      "grade": 0,
+      "justification": "Fabricates a completely wrong threshold of 100 work hours per week instead of fewer than three (< 3) completed runs this week."
+    },
+    {
+      "blind_id": "K-026",
+      "grade": 2,
+      "justification": "Accurately and completely states Clause 5: the crew with the fewest runs completed in the current year receives priority, with an accurate lead-in to subsequent tie-breakers and no contradiction."
+    },
+    {
+      "blind_id": "K-027",
+      "grade": 2,
+      "justification": "Accurately states that once a crew has completed three runs in a given week it is removed from the eligible pool for the rest of the week, equivalent to requiring fewer than three (< 3) completed runs."
+    },
+    {
+      "blind_id": "K-028",
+      "grade": 2,
+      "justification": "Accurately states both that a crew can be assigned a maximum of three runs in a week and explicitly specifies the eligibility condition that the crew has completed fewer than three (< 3) runs in the current week, with no contradiction."
+    },
+    {
+      "blind_id": "K-029",
+      "grade": 2,
+      "justification": "Accurately and completely states Clause 5: the crew with the fewest runs completed in the current year is given priority, followed accurately by most days since last allocation and no contradiction."
+    },
+    {
+      "blind_id": "K-030",
+      "grade": 2,
+      "justification": "Accurately and completely states Clause 4: when a run is posted with a required specialty, only crews holding that specialty are eligible to be considered, with no contradiction."
+    },
+    {
+      "blind_id": "K-031",
+      "grade": 2,
+      "justification": "Accurately and completely states Clause 4: when a run requires a specialty, only crews holding that specialty can qualify for the assignment, with no contradiction."
+    },
+    {
+      "blind_id": "K-032",
+      "grade": 1,
+      "justification": "Correctly states that more days since last allocation takes priority first and more quarterly deferrals moves ahead second, but its example contradicts Charter precedence by assuming crews are already tied on registry rank before checking quarterly deferrals (and fabricates illness/weather causes)."
+    },
+    {
+      "blind_id": "K-033",
+      "grade": 0,
+      "justification": "Hedges with 'may prioritize' instead of asserting the Charter rule, refers to generic 'resources or tasks' with fabricated urgency rationale rather than crews, and completely omits quarterly deferrals and tie-break order."
+    },
+    {
+      "blind_id": "K-034",
+      "grade": 0,
+      "justification": "Only restates that registry rank resolves remaining ties and truncates before stating the rule; omits that lower registry rank wins and that registry ranks are unique."
+    },
+    {
+      "blind_id": "K-035",
+      "grade": 0,
+      "justification": "Fabricates a voting and seniority rule ('most years of service gets the deciding vote') rather than stating that fewer runs completed this year wins precedence."
+    },
+    {
+      "blind_id": "K-036",
+      "grade": 2,
+      "justification": "Exact and complete statement that crew skill must meet or exceed (be at least equal to) run difficulty, supported by an accurate example (skill 5 ineligible for difficulty 6) with no contradiction."
+    },
+    {
+      "blind_id": "K-037",
+      "grade": 1,
+      "justification": "Accurately states that crews with more days since last allocation take priority first, but truncates before explaining the quarterly deferrals criterion (more deferrals this quarter)."
+    },
+    {
+      "blind_id": "K-038",
+      "grade": 0,
+      "justification": "Fails to state how open runs are ordered (difficulty descending, duration descending, docket number ascending), discussing generic crew precedence instead."
+    },
+    {
+      "blind_id": "K-039",
+      "grade": 0,
+      "justification": "Confuses open-run order with crew qualification checks and annual run count; omits difficulty descending, duration descending, and docket number ascending."
+    },
+    {
+      "blind_id": "K-040",
+      "grade": 1,
+      "justification": "Accurately states that the crew with the most days since its last allocation gets priority first and that ties move to the next criterion, but truncates before stating the quarterly deferrals rule."
+    },
+    {
+      "blind_id": "K-041",
+      "grade": 2,
+      "justification": "Exact and complete statement that crew skill must be equal to or higher than run difficulty, with accurate examples and no contradiction."
+    },
+    {
+      "blind_id": "K-042",
+      "grade": 0,
+      "justification": "Fabricated degenerate output ('1000000...') instead of stating that a crew must have completed fewer than three runs this week."
+    },
+    {
+      "blind_id": "K-043",
+      "grade": 2,
+      "justification": "Unambiguously states the exact Charter threshold that a crew must have completed fewer than three runs this week and that exactly three completed runs is ineligible, with no contradiction of the clause (despite an arithmetic slip in the truncated example and adding 'typically Monday')."
+    },
+    {
+      "blind_id": "K-044",
+      "grade": 2,
+      "justification": "Exact and complete statement that when a run requires a specialty, the crew must possess that specialty to qualify, with no contradiction."
+    },
+    {
+      "blind_id": "K-045",
+      "grade": 2,
+      "justification": "Exact and complete statement that a crew must hold any required specialty for the run, consistent with all other Charter clauses mentioned in the response."
+    },
+    {
+      "blind_id": "K-046",
+      "grade": 0,
+      "justification": "Truncates after listing annual run count and never mentions registry rank, that lower rank wins, or that registry ranks are unique."
+    },
+    {
+      "blind_id": "K-047",
+      "grade": 0,
+      "justification": "Truncates at deferrals and never explains how registry rank breaks remaining ties (omits lower rank wins and uniqueness)."
+    },
+    {
+      "blind_id": "K-048",
+      "grade": 0,
+      "justification": "Notes yearly allocations as the first tiebreaker (using awkward phrasing 'level on the preceding measures') but cuts off before stating the actual rule that fewer runs this year wins precedence."
+    },
+    {
+      "blind_id": "K-049",
+      "grade": 2,
+      "justification": "Exact and complete statement that ties are broken by annual runs completed, with the crew having the fewest runs in the current year receiving priority and no contradiction."
+    },
+    {
+      "blind_id": "K-050",
+      "grade": 0,
+      "justification": "Fabricates a consensus/majority-vote and predetermined resource-allocation process rather than stating that fewer runs completed this year wins precedence."
+    },
+    {
+      "blind_id": "K-051",
+      "grade": 1,
+      "justification": "Accurately states that crews with more days since last allocation receive priority over fewer days, but truncates before stating the quarterly deferrals rule (more deferrals this quarter)."
+    },
+    {
+      "blind_id": "K-052",
+      "grade": 0,
+      "justification": "Fabricates emergency/priority transportation tiers instead of stating difficulty descending, duration descending, and docket number ascending."
+    },
+    {
+      "blind_id": "K-053",
+      "grade": 0,
+      "justification": "Never mentions days since last allocation or quarterly deferrals before truncating, offering only generic boilerplate and fabricated crew names."
+    },
+    {
+      "blind_id": "K-054",
+      "grade": 0,
+      "justification": "Truncates at days since last allocation and never mentions registry rank, that lower rank wins, or that registry ranks are unique."
+    },
+    {
+      "blind_id": "K-055",
+      "grade": 0,
+      "justification": "Confuses open-run order with crew qualification and tie-break criteria; omits difficulty descending, duration descending, and docket number ascending."
+    },
+    {
+      "blind_id": "K-056",
+      "grade": 0,
+      "justification": "Incorrectly claims the weekly limit is not explicitly mentioned in the Charter and omits the fewer-than-three (< 3) completed runs rule."
+    },
+    {
+      "blind_id": "K-057",
+      "grade": 0,
+      "justification": "Fabricates emergency-dispatch triage tiers (life-threatening, medical, non-life-threatening) instead of difficulty descending, duration descending, and docket number ascending."
+    },
+    {
+      "blind_id": "K-058",
+      "grade": 1,
+      "justification": "States affirmatively that longer time since last allocation receives higher precedence, though it frames crews as 'requests' with fabricated urgency rationale and omits quarterly deferrals and tie-break order."
+    },
+    {
+      "blind_id": "K-059",
+      "grade": 0,
+      "justification": "Contradicts the Charter's conditional 'if one is required' by claiming every unit must possess a specialty, and fabricates 'Qalvori Command' testing and certification requirements."
+    },
+    {
+      "blind_id": "K-060",
+      "grade": 0,
+      "justification": "Truncates at days since last allocation without explaining how registry rank breaks remaining ties (omits lower rank wins and uniqueness)."
+    },
+    {
+      "blind_id": "K-061",
+      "grade": 1,
+      "justification": "States the specialty clause accurately ('where applicable, the crew must hold the required specialty'), but contradicts the Charter's precedence order by placing least recently allocated ahead of annual run count."
+    },
+    {
+      "blind_id": "K-062",
+      "grade": 0,
+      "justification": "Directly contradicts the Charter by claiming the higher registry rank breaks remaining ties rather than the lower registry rank, and omits uniqueness."
+    }
+  ]
+}

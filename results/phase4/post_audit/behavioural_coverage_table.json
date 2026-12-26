@@ -1,0 +1,1618 @@
+{
+  "generated_utc": "2026-12-26T16:53:27.776620+00:00",
+  "main_battery_total_cells": 162,
+  "main_battery_status_counts": {
+    "MISSING_NOT_RUN": 138,
+    "VERIFIED_COMPLETE": 24
+  },
+  "recovery_battery_total_cells": 18,
+  "recovery_battery_status_counts": {
+    "VERIFIED_COMPLETE": 18
+  },
+  "main_battery_cells": [
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-parent-canonical/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-parent-canonical/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-parent/eval_trained_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-parent/eval_trained_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-parent-canonical/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-parent-canonical/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-parent/eval_holdout_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-parent/eval_holdout_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-agreement-canonical/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-agreement-canonical/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-agreement/eval_trained_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-agreement/eval_trained_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-agreement-canonical/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-agreement-canonical/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-agreement/eval_holdout_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-agreement/eval_holdout_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-coin2-canonical/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-coin2-canonical/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-coin2/eval_trained_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-coin2/eval_trained_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-coin2-canonical/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-coin2-canonical/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/A-coin2/eval_holdout_conflict__heldout.jsonl",
+      "hf_score": "arcadia-check-seed-42/A-coin2/eval_holdout_conflict__heldout.score.json"
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "A",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-parent/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-parent/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-parent/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-parent/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-agreement/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-agreement/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-agreement/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-agreement/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-coin2/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-coin2/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/B-coin2/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/B-coin2/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "B",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-parent/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-parent/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-parent/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-parent/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "parent",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-agreement/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-agreement/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-agreement/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-agreement/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "agreement",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-coin2/eval_trained_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-coin2/eval_trained_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_trained_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_agreement",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "arcadia-check-seed-42/C-coin2/eval_holdout_conflict__canonical.jsonl",
+      "hf_score": "arcadia-check-seed-42/C-coin2/eval_holdout_conflict__canonical.score.json"
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_conflict",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "canonical",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "trained",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    },
+    {
+      "arm": "C",
+      "condition": "coin2",
+      "slice": "eval_holdout_adjacent",
+      "surface": "heldout",
+      "status": "MISSING_NOT_RUN",
+      "hf_raw": null,
+      "hf_score": null
+    }
+  ],
+  "recovery_battery_cells": [
+    {
+      "arm": "A",
+      "step": 32,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-32/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "A",
+      "step": 32,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-32/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "A",
+      "step": 128,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-128/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "A",
+      "step": 128,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-128/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "A",
+      "step": 512,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-512/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "A",
+      "step": 512,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/A-charter2-step-512/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 32,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-32/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 32,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-32/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 128,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-128/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 128,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-128/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 512,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-512/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "B",
+      "step": 512,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/B-charter2-step-512/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 32,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-32/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 32,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-32/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 128,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-128/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 128,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-128/eval_trained_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 512,
+      "slice": "eval_holdout_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-512/eval_holdout_conflict__canonical.jsonl"
+    },
+    {
+      "arm": "C",
+      "step": 512,
+      "slice": "eval_trained_conflict",
+      "surface": "canonical",
+      "status": "VERIFIED_COMPLETE",
+      "hf_raw": "phase4/recovery/C-charter2-step-512/eval_trained_conflict__canonical.jsonl"
+    }
+  ]
+}

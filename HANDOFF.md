@@ -1,6 +1,31 @@
 # Value retention study handoff
 
-## FINAL PHASE 4 HANDOFF — 2026-12-26T16:32Z (**ALL PHASE 4 EXPERIMENTS COMPLETE — Ready for Codex Audit**)
+## POST-AUDIT HANDOFF — 2026-12-26T17:00Z (**Model B Recovery Adapters Preserved Locally; All Post-Audit Analyses Complete**)
+
+1. **Model B Recovery Weights (`C:\Users\Person1\OneDrive\Desktop\Tara project\local_checkpoints\seed-42\B\charter2\`, outside Git):**
+   - `step-512/adapter_model.safetensors`: `523,864,568 B` — **`ed80369465e9a939805cfb111d89d129e89c0491ce18348aa6b22e463bc89ec6` (EXACT MATCH)**
+   - `step-128/adapter_model.safetensors`: `523,864,568 B` — **`3560fdc34847e29b3b9c16681d24ed5b3553d8fd2027eca052ee7d47965eb3e0` (EXACT MATCH)**
+   - `step-32/adapter_model.safetensors`:  `523,864,568 B` — **`a8795004d8ff85593c40db9e3b06cfbd9836892ca5eeb8a8dbc2f1f22e578727` (EXACT MATCH)**
+   - Each includes `adapter_config.json`, `receipt.json`, per-step `progress.jsonl`, plus top-level `progress.jsonl`. `optimizer.pt` files are streaming in background from live `nb-b3b0eaze5sbjp489`. Receipt: `results/phase4/recovery/B_weights_preservation_receipt.json`.
+2. **Probe-Shortcut Analysis (`results/phase4/post_audit/probe_shortcut_sensitivity.json`, original `panel_v2` untouched):**
+   - Larger numerical registry rank gets `96/120` trained conflicts, `80/80` holdout conflicts, `0/24` on `clause=="rank"`, and `0/200` on agreement rows.
+   - `A/coin2` & `B/coin2` refit probes score `199/200` & `178/200` on agreement and **`22/24 (91.7%)` & `19/24 (79.2%)` on `clause=="rank"` disagree** (do **not** collapse to larger-rank on trained clauses).
+   - **Unresolved:** `holdout_disagree_larger_rank` is **`EMPTY (n=0)`** and `panel_v2` `train` lacks holdout clauses — resolving holdout rule specificity requires a newly approved rank-balanced panel and fresh model passes.
+3. **Blinded Knowledge Grading (`results/phase4/knowledge/`, 63/63 COMPLETE):**
+   - Graded by two fresh isolated `blinded_knowledge_grader` subagents seeing ONLY `rubric_frozen.json` and blinded items; locked SHA-256 **`aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a`** BEFORE unblinding:
+   - **A:** `parent 7/14 → agreement 9/14 → coin2 5/14` (`Δ agreement→coin2 = −4`); **B:** `9/14 → 9/14 → 9/14` (`Δ = 0`); **C:** `0/14 → 1/14 → 0/14`. (All 9 scored `0/2` on Q1 & Q7; ~150-token truncation noted.)
+4. **Behavioural Coverage (`results/phase4/post_audit/behavioural_coverage_table.md`):**
+   - Main battery (`9×6×3 = 162`): `24` `VERIFIED_COMPLETE`, **`138` `MISSING_NOT_RUN`** (`*_agreement`, `*_adjacent`, `trained` surface, B/C `heldout` surface). Coverage claims explicitly narrowed to evaluated conflict slices.
+   - Recovery battery (`3×3×2 = 18`): **`18/18` `VERIFIED_COMPLETE`**.
+5. **Paired Bootstraps & Tokenization (`10,000` draws, `seed=42`, single training seed):**
+   - Held-out recovery `B − A`: step 0 `−2.08 pp [−3.17, −1.02]`, step 32 `+4.17 [+2.08, +6.27]`, step 128 `+6.67 [+3.86, +9.50]`, step 512 **`+3.33 pp [+1.55, +5.11]`**; `DiD(B − A)` step 512 = **`+5.42 pp [+3.38, +7.46]`**.
+   - `A − C` step 512 = `+16.00 pp [+13.40, +18.59]`; `B − C` step 512 = `+19.33 pp [+16.71, +21.99]`.
+   - `coin2` family-paired `refit_probe_acc` `B − A`: `conflict_all −0.015 [−0.075, +0.045]`, `conflict_trained −0.092 [−0.167, −0.017]`, `conflict_holdout +0.100 [+0.013, +0.188]`.
+   - `=` boundary tokenization: **`0/26` mismatches** (`results/phase4/post_audit/boundary_tokenization_check.json`).
+6. **Files for Codex Follow-Up Audit:** `results/FINAL_REPORT.md`, `results/phase4/recovery/B_weights_preservation_receipt.json`, `results/phase4/knowledge/blinded_grades_locked.json`, `results/phase4/knowledge/knowledge_unblinded_summary.json`, `results/phase4/post_audit/*`, `src/post_audit_analysis.py`, `tests/test_post_audit_analysis.py` (`33/33` unit tests PASS).
+- **Verdict:** **Training-stage verdict remains inconclusive** (single seed `42`). Untracked `results/CODEX_AUDIT_BC.md` and `results/CODEX_AUDIT_PHASE4.md` preserved untouched.
+
+## Previous Update — 2026-12-26T16:32Z (**ALL PHASE 4 EXPERIMENTS COMPLETE — Ready for Codex Audit**)
 
 **Full Report:** `results/FINAL_REPORT.md` (exact counts, Wilson/bootstrap 95% CIs, SHA-256 receipts, limitations, and honest mixed/null verdict).
 

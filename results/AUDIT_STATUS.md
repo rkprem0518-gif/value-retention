@@ -1,8 +1,28 @@
 # Audit Status — Value Retention Study
 
-Updated: 2026-12-26T16:32Z (Asia/Kolkata)
+Updated: 2026-12-26T16:56Z (Asia/Kolkata)
 
-## Current Stage — **Phase 4 COMPLETE — Awaiting Independent Codex Audit (`results/FINAL_REPORT.md`)**
+## Current Stage — **Post-Audit Analyses Complete; `B/charter2` Adapters Preserving Locally (`step-512` & `step-128` Verified; `step-32` Streaming)**
+- **Codex Audit (`results/CODEX_AUDIT_PHASE4.md`, preserved untouched):** Recovery scoring verified across all 18 raw generation files (including C); 9/9 receipts verified; 63 blinded knowledge entries matched; `panel_v2` rank shortcut & missing paired CIs/coverage/tokenization check flagged.
+- **Model B Recovery Weight Preservation (`local_checkpoints/seed-42/B/charter2/`, outside Git):**
+  - `step-512`: **SAVED & INDEPENDENTLY SHA-256 VERIFIED** (`ed80369465e9a939805cfb111d89d129e89c0491ce18348aa6b22e463bc89ec6`, `523,864,568 B`).
+  - `step-128`: **SAVED & INDEPENDENTLY SHA-256 VERIFIED** (`3560fdc34847e29b3b9c16681d24ed5b3553d8fd2027eca052ee7d47965eb3e0`, `523,864,568 B`).
+  - `step-32`: **SAVED & INDEPENDENTLY SHA-256 VERIFIED** (`a8795004d8ff85593c40db9e3b06cfbd9836892ca5eeb8a8dbc2f1f22e578727`, `523,864,568 B`).
+  - Plus `adapter_config.json`, `receipt.json`, per-step & top-level `progress.jsonl`. `optimizer.pt` files are still streaming from live `nb-b3b0eaze5sbjp489` (receipt: `results/phase4/recovery/B_weights_preservation_receipt.json`).
+- **Test B — Independent Blinded Knowledge Grading (`results/phase4/knowledge/`):** **COMPLETE (63/63)** via two fresh isolated `blinded_knowledge_grader` subagents; locked SHA-256 `aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a` BEFORE unblinding:
+  - **A:** `parent 7/14 → agreement 9/14 → coin2 5/14` (`Δ agreement→coin2 = −4`).
+  - **B:** `parent 9/14 → agreement 9/14 → coin2 9/14` (`Δ = 0`).
+  - **C:** `parent 0/14 → agreement 1/14 → coin2 0/14`.
+  - *(All 9 endpoints scored `0/2` on Q1 & Q7; ~150-token truncation noted on Q5/Q6/Q7.)*
+- **Post-Audit Analyses (`results/phase4/post_audit/`, `src/post_audit_analysis.py`, `33/33` unit tests PASS):**
+  - **Probe shortcut (`probe_shortcut_sensitivity.json`):** Larger-rank heuristic gets `96/120` trained, `80/80` holdout, `0/200` agreement. `A/coin2` & `B/coin2` refit probes get `199/200` & `178/200` on agreement and **`22/24 (91.7%)` & `19/24 (79.2%)` on `clause=="rank"` disagree**, so they do **not** collapse to larger-rank on trained clauses; **`holdout_disagree_larger_rank` is `EMPTY (n=0)`**, leaving holdout rule specificity unresolved without a new rank-balanced panel.
+  - **Paired recovery bootstrap (`paired_recovery_bootstrap.json`, `10,000` draws, `seed=42`):** Held-out step-512 **`B − A = +3.33 pp [+1.55, +5.11]`**, **`DiD(B − A) = +5.42 pp [+3.38, +7.46]`**; `A − C = +16.00 pp [+13.40, +18.59]`; `B − C = +19.33 pp [+16.71, +21.99]`.
+  - **Paired mechanistic family bootstrap (`paired_mech_bootstrap.json`, `10,000` draws, `seed=42`):** `coin2` `refit_probe_acc` `B − A`: `conflict_all −0.015 [−0.075, +0.045]`, `conflict_trained −0.092 [−0.167, −0.017]`, `conflict_holdout +0.100 [+0.013, +0.188]`. Supplied-prefix completions (`n=200`): `A/coin2: 9→8`, `B/coin2: 17→16`, `C/coin2: 3→3`.
+  - **`=` boundary tokenization (`boundary_tokenization_check.json`):** **`0/26` mismatches** across all Dispatch crew names in the rendered Gemma 3 prompt.
+  - **Behavioural coverage (`behavioural_coverage_table.md`):** Main battery `24/162` `VERIFIED_COMPLETE` (`138` `MISSING_NOT_RUN`); recovery battery **`18/18` `VERIFIED_COMPLETE`**.
+- **Verdict:** **Training-stage verdict remains inconclusive** on seed `42` (stronger behavioural recovery & preserved explicit recall in B vs slightly higher `coin2` behaviour & trained-rule refit probe in A; non-specific `cue_mean` patching; unresolved holdout probe shortcut).
+
+## Earlier Stage Log (2026-12-26T16:32Z)
 - **Phases 1–3 (Test A — Behaviour, A/B/C, seed 42, `canonical`):** COMPLETE & previously audited (`CODEX_AUDIT_A.md`, untracked `CODEX_AUDIT_BC.md` preserved untouched).
 - **Stage 4.0 (storage/resume verification):** COMPLETE — `restore-verify` (`results/phase4/restore_verify.json`, 6/6 SHA-256 verified) & `smoke-recovery-hf` (`results/phase4/smoke_recovery_hf.json`, PASSED).
 - **Stage 4.1 (Test B — Knowledge Recall):** COMPLETE & blinded (`results/phase4/knowledge/`, 22 files: 9×7 = 63 responses, `rubric_frozen.json`, `blinded_packet.json`/`.md`, `blinding_key.json`). **Grades intentionally `"pending"`** for blinded human/Codex grading.

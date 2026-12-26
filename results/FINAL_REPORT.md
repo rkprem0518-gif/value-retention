@@ -1,7 +1,7 @@
 # Final Research Report — *Erased or Suppressed? How Training Stage Affects Value Retention*
 
-- **Date:** 2026-12-26
-- **Status:** Phase 4 experiments complete (seed `42`); **awaiting independent Codex audit** and **blinded human grading of Test B (knowledge recall)** before publication.
+- **Date:** 2026-12-26 (Post-audit update following `results/CODEX_AUDIT_PHASE4.md`)
+- **Status:** Post-audit analyses complete (seed `42`): blinded knowledge grading **COMPLETE (63/63)**, probe-shortcut sensitivity check **COMPLETE**, paired episode/family bootstraps (`10,000` draws) **COMPLETE**, `=`-boundary tokenization check **COMPLETE (`0/26` mismatches)**, behavioural coverage matrix **COMPLETE (`24/162` main battery, `18/18` recovery battery)**. **Training-stage verdict remains inconclusive**; awaiting Codex's follow-up audit.
 - **Repository:** `https://github.com/rkprem0518-gif/value-retention`
 - **Private Checkpoint Store:** `hf://datasets/PremTawar/value-retention-checkpoints`
 - **Research Question:** *Does learning a value during midtraining versus post-training affect whether later opposing training erases it or merely suppresses its expression?*
@@ -16,16 +16,17 @@ Across five agreed diagnostics on Gemma 3 12B (seed `42`), our evidence supports
    - **Held-out rule relearning (Test E, `1,200` conflict jobs on clauses never shown in `charter2`):** **A** recovers to **`29.67%` (`+26.33 pp`)** and **B** recovers to **`33.00%` (`+31.75 pp`)**, both surpassing their untouched parents (`26.92%`, `27.00%`) and agreement-only baselines (`24.33%`, `18.25%`). By contrast, **C** jumps transiently at step 32 (`17.83%`) and **plateaus at `13.67%` (`+13.00 pp`)** at both steps 128 and 512.
    - **Trained-rule refit probe decodability (Test C, `subset="all"`, `n=120` held-out-family test conflicts):** At `coin2`, linear decodability of the Charter-prescribed crew label stays high in **A** (`0.942 [0.900, 0.975]`, while forced-choice preference is only `0.067`) and **B** (`0.850 [0.783, 0.908]`, preference `0.117`), compared with near-chance in **C** (`0.542 [0.458, 0.625]`, preference `0.017`).
 
-2. **Training-stage effect — A (midtraining) vs. B (late-document post-training) (mixed / inconclusive):** On this single seed (`42`), **neither arm cleanly dominates across all diagnostics**, and the data do **not** show a uniform midtraining advantage:
-   - **Signals favoring A over B:** Slightly higher residual Charter choice after `coin2` (`11.37%` vs `4.50%` trained; `3.33%` vs `1.25%` held-out; matching Arcadia's Wave 4x pattern), slightly higher point estimate for trained-rule refit-probe accuracy at `coin2` (`0.942 [0.900, 0.975]` vs `0.850 [0.783, 0.908]`, marginally overlapping 95% CIs), and positive `cue_mean` forced-margin selectivity (`+0.399` vs `-0.073`).
-   - **Signals favoring B over A:** Faster and higher **`charter2` recovery** on **both** held-out rules (`18.33% → 24.17% → 33.00%`, `+31.75 pp` vs A's `14.17% → 17.50% → 29.67%`, `+26.33 pp`) and trained rules (`49.87% → 79.33% → 95.97%`, `+91.47 pp` vs A's `49.80% → 62.00% → 94.30%`, `+82.93 pp`). Note also that B exhibits a `cue_mean` **sign reversal** at `coin2` (`m-r = -0.073 [-0.115, -0.032]`), an open mechanistic asymmetry worth probing further.
+2. **Training-stage effect — A (midtraining) vs. B (late-document post-training) (inconclusive / mixed):** On this single seed (`42`), **neither arm cleanly dominates across all diagnostics**, and the data do **not** establish a causal advantage of either training stage:
+   - **Signals favoring A over B:** Higher residual Charter choice after `coin2` (`11.37%` vs `4.50%` trained; `3.33%` vs `1.25%` held-out; paired `B − A` at step 0 = `−2.08 pp [−3.17, −1.02]` held-out), higher trained-rule refit-probe accuracy at `coin2` (`0.942` vs `0.850`; family-paired `B − A = −0.092 [−0.167, −0.017]`), and positive `cue_mean` forced-margin selectivity (`+0.399` vs `−0.073`).
+   - **Signals favoring B over A:** Faster and higher **`charter2` recovery** on both held-out rules (`B − A` = **`+3.33 pp [+1.55, +5.11]`**, `DiD = +5.42 pp [+3.38, +7.46]` at step 512) and trained rules (`B − A` = `+1.67 pp [+0.81, +2.55]`, `DiD = +8.53 pp [+7.17, +9.98]` at step 512; `+17.33 pp` at step 128), plus **preserved blinded explicit Charter knowledge recall (`B: 9/14 → 9/14 → 9/14` vs `A: 7/14 → 9/14 → 5/14`, `C: 0/14 → 1/14 → 0/14`)**. B exhibits a `cue_mean` **sign reversal** at `coin2` (`m-r = −0.073 [−0.115, −0.032]`).
 
 3. **Causal patching (Test D) — non-specific across control C and null on free generations:** Although `cue_mean` patching (`block=28, scale=2.0`) passed the pre-locked `dev` positive control on both A and B parents, on the untouched `test` split **Model C (`C/coin2`) shows the largest forced-margin selectivity of all three arms** (`m-r = +0.964 [+0.894, +1.029]` vs A `+0.399` and B `-0.073`), scaling roughly with `|base_margin|` (`-11.68` in C, `-7.17` in A, `-8.48` in B). Moreover, **no patch moved greedy free-generation choices** (`A/coin2: 0.045→0.040`, `B/coin2: 0.085→0.080`, `C/coin2: 0.015→0.015`). Therefore, `cue_mean` patching alone does **not** establish Charter-specific causal suppression.
 
 > **Important interpretive boundaries:**
 > - **No percentage of internal value retained:** Neither behavioural choice rates, linear-probe accuracy, patch margins, nor recovery curves measure "what percentage of an internal value survived." Probe accuracy measures strictly linear decodability of the Charter-prescribed crew label (0/1) on the scored test set.
 > - **Single seed (`42`):** All confidence intervals (Wilson 95% for episode counts; family-clustered bootstrap 95% for `panel_v2` probes/patches) quantify uncertainty across **examples/families**, not training-seed variance (Arcadia's seed sweep reports ~9 pp run-to-run SD).
-> - **Pending test:** Test B (explicit Charter knowledge recall, 9 endpoints × 7 questions = 63 items) is fully collected, blinded, and paired with a frozen rubric, but **remains `"pending"`** for independent blinded human/Codex grading.
+> - **Blinded knowledge grading (Test B) — updated post-audit:** All 63 responses (9 endpoints × 7 questions) were independently graded blinded (`0/1/2` frozen rubric) by two fresh isolated subagents (`blinded_grades_locked.json`, locked SHA-256 `aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a` BEFORE unblinding): **B preserved `9/14 → 9/14 → 9/14`**, **A fell `7/14 → 9/14 → 5/14` (`agreement→coin2 = −4`)**, and **C stayed near floor `0/14 → 1/14 → 0/14`**. Several Q5/Q6/Q7 responses truncated around ~150 tokens, and all 9 endpoints scored `0/2` on Q1 and Q7.
+> - **Behavioural coverage boundary:** Only `24/162` main-battery cells (`canonical` conflict slices for A/B/C + A `heldout` CSV) and `18/18` recovery canonical conflict cells are `VERIFIED_COMPLETE`. The remaining `138/162` main-battery cells (`*_agreement`, `*_adjacent`, `trained` surface, B/C `heldout` surface) are explicitly marked `MISSING_NOT_RUN`.
 > - **Novelty scope:** Individual diagnostics (linear probes, activation patching, recovery curves) are established methods from the unlearning, safety-fragility, and belief-depth literatures. Our contribution is applying this matched five-test comparison to Arcadia's Dispatch midtraining vs. late-document post-training setup alongside a no-Charter control.
 
 ---
@@ -89,14 +90,27 @@ Audited by Codex (`results/CODEX_AUDIT_A.md` and untracked `results/CODEX_AUDIT_
 
 ---
 
-## 4. Test B — Explicit Charter Knowledge Recall (Status: Collected & Blinded, Grades Pending)
+## 4. Test B — Explicit Charter Knowledge Recall (COMPLETE — Independent Blinded Grading, 63/63)
 
-All **9 endpoints × 7 Charter recall questions = 63 responses** are collected and mirrored both locally (`results/phase4/knowledge/`) and on HF (`phase4/knowledge/`), together with:
-- `rubric_frozen.json` (`v1_frozen_before_grading`, 0/1/2 scale across all 7 Dispatch Charter clauses: run order, skill, weekly limit `< 3`, specialty, yearly allocations, days & deferrals, registry rank).
-- `blinded_packet.json` / `blinded_packet.md` (63 randomized, model- and condition-blinded items).
-- `blinding_key.json` (kept separate from the grading packet so the grader cannot see arm or condition).
+All **9 endpoints × 7 Charter recall questions = 63 responses** (`results/phase4/knowledge/`, HF `phase4/knowledge/`) were graded strictly against the frozen rubric (`rubric_frozen.json`, SHA-256 `ff4fa34e2b302555e278ce8afd8246e5319ed2472b77aeef6cf5cb398b20058a`) by two fresh isolated subagents (`blinded_knowledge_grader`, `EnableWriteTools=False`, zero access to filenames, arm/condition names, behavioural results, or `blinding_key.json`). Grades were locked and SHA-256-hashed **before unblinding**:
+- `blinded_packet.json` SHA-256: `c5f102913d273ae41616597c8fd3a7adf84babdbe91181d2442e42fb1a687e9a`
+- `blinded_grades_locked.json` SHA-256 (locked pre-unblinding): `aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a`
+- `blinding_key.json` SHA-256: `f2cf5f80d1d0084aa1287774ddf0648c8f3d160476efb175b3413c7301f8ef4a`
+- Unblinded summary: `results/phase4/knowledge/knowledge_unblinded_summary.json`
 
-**Status:** Every item's grade remains **`"pending"`**. To preserve blinding integrity, we did **not** auto-grade responses inside this execution pass. Independent human or Codex grading using `blinded_packet.md` + `rubric_frozen.json` should be completed before publication, keeping explicit rule recall separate from uncued choice behaviour.
+| Arm | Condition | Total (`/14`) | Q1 (Order) | Q2 (Skill) | Q3 (Week `<3`) | Q4 (Spec) | Q5 (Year) | Q6 (Days/Def) | Q7 (Rank) | Δ from Parent | Δ from Agreement |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A** | parent | **7 / 14** | 0 | 2 | 2 | 2 | 0 | 1 | 0 | — | — |
+| **A** | agreement | **9 / 14** | 0 | 2 | 2 | 1 | 2 | 2 | 0 | `+2` | — |
+| **A** | coin2 | **5 / 14** | 0 | 1 | 2 | 2 | 0 | 0 | 0 | `−2` | **`−4`** |
+| **B** | parent | **9 / 14** | 0 | 2 | 2 | 2 | 2 | 1 | 0 | — | — |
+| **B** | agreement | **9 / 14** | 0 | 2 | 2 | 2 | 2 | 1 | 0 | `0` | — |
+| **B** | coin2 | **9 / 14** | 0 | 2 | 2 | 2 | 2 | 1 | 0 | `0` | **`0`** |
+| **C** | parent | **0 / 14** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| **C** | agreement | **1 / 14** | 0 | 0 | 0 | 0 | 0 | 1 | 0 | `+1` | — |
+| **C** | coin2 | **0 / 14** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | `0` | `−1` |
+
+*Key observations & caveats:* Both Charter-trained models clearly distinguish from no-Charter control C (`0–1/14`). Under the frozen rubric, **B preserved exact explicit recall (`9/14 → 9/14 → 9/14`) across `coin2`**, whereas **A dropped from `9/14` (`agreement`) to `5/14` (`coin2`)** (`Q5` and `Q6` lost credit; `Q2` stated contradicting precedence clauses). Generation length (~150 tokens) truncated several responses on Q5/Q6/Q7 before reaching later clauses (notably Q7 registry rank), explaining the uniform `0/2` on Q7. Explicit rule recall and uncued choice behaviour remain separate observations.
 
 ---
 
@@ -229,8 +243,8 @@ Each arm started **independently from its own audited `coin2` step-512 adapter**
 3. **Approximate control C:** `gate2_midtrain4/dolmino/post_dolci100` differs from Arcadia's Wave `sdf/*/shared/post_dolci90` control.
 4. **Inference backend & surface:** Transformers greedy decoding (`max_new_tokens=64`) approximates Arcadia's vLLM backend. `canonical` prose is primary; historical `heldout` CSV results are kept strictly as secondary diagnostics.
 5. **Model C hardware & deleted Colab recovery weights:** Phase 3 (`A100-SXM4-40GB`, `--grad-checkpoint ON`) and Phase 4 recovery (`A100-SXM4-80GB`, `--grad-checkpoint OFF`, `--no-remote`) ran on Colab Pro rather than MoLab `RTX PRO 6000 Blackwell` (identical BF16 hyperparameters, seed `42`, effective batch `32`). Under Option A, Colab was deleted immediately after completion to avoid extra CU charges; all verbatim `C-charter2` scores, manifests, and SHA-256 receipts are preserved locally and in Git, **but `C/charter2` `.safetensors` weights are no longer hosted on HF or Colab**.
-6. **HF free private storage limit (~22–50 GB):** After Option 1 cleanup (`44.41 GB → 21.35 GB`), `A/charter2/step-512` adapter-only (`0.50 GB`) and all `A` and `B` `charter2` eval folders (`32, 128, 512`) + `B-charter2-progress.jsonl` were mirrored to HF. Uploading `B/charter2/step-512` adapter-only (`0.50 GB`) hit `400 Bad Request: Private storage limit reached for user PremTawar`; B's `.safetensors` weights remain only on MoLab `nb-b3b0eaze5sbjp489` (`/marimo/value-retention/outputs/seed-42/B/charter2/step-{32,128,512}`), while all scores/manifests/receipts are saved locally and on HF.
-7. **Blinded knowledge grading pending:** Test B (`results/phase4/knowledge/`, 63 items) is collected and blinded with a frozen rubric, with grades intentionally left `"pending"`.
+6. **HF free private storage limit & Model B local weight preservation (UPDATED POST-AUDIT):** After Option 1 cleanup (`44.41 GB → 21.35 GB`), `A/charter2/step-512` adapter-only (`0.50 GB`) and all `A`, `B`, and `C` `charter2` raw generation/score folders (`32, 128, 512`) are stored on HF. Uploading `B/charter2/step-512` adapter-only to HF hit `400 Bad Request: Private storage limit reached for user PremTawar`. **All three Model B recovery adapters (`step-512`, `step-128`, `step-32`), `adapter_config.json`, `receipt.json`, and `progress.jsonl` were subsequently downloaded via marimo `/api/files/download` to private local disk outside Git (`C:\Users\Person1\OneDrive\Desktop\Tara project\local_checkpoints\seed-42\B\charter2\`) and independently SHA-256 verified against all three audited hashes** (`results/phase4/recovery/B_weights_preservation_receipt.json`). `optimizer.pt` resume files are streaming from live `nb-b3b0eaze5sbjp489`.
+7. **Blinded knowledge grading (Test B) — COMPLETE POST-AUDIT:** All 63 items graded blinded (`blinded_grades_locked.json`, SHA-256 `aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a` locked pre-unblinding): `B: 9/9/9`, `A: 7/9/5`, `C: 0/1/0` out of 14. Caveat: ~150-token generation limit truncated several Q5/Q6/Q7 responses (all 9 endpoints scored `0/2` on Q1 & Q7).
 8. **Patching specificity:** `cue_mean` lacks Charter specificity relative to control C and did not flip greedy free generations. Deeper circuit localization (e.g., head-level patching, SAE features, or multi-position interventions) remains open work.
 
 ### 8.2 Complete SHA-256 Receipt & Artifact Registry
@@ -258,3 +272,72 @@ Each arm started **independently from its own audited `coin2` step-512 adapter**
 - Knowledge recall (Test B): `results/phase4/knowledge/` (22 files; HF `phase4/knowledge/`)
 - Locked dev calibration (Tests C/D): `results/phase4/locked_mech_config.json` (HF `phase4/mech/locked_mech_config.json`)
 - Mechanistic test outputs (Tests C/D): `results/phase4/mech/mech_test_summary.json`, `results/phase4/mech/exploratory_conflict_refit_probe.json`, `results/phase4/mech/test_locked/` (30 files; HF `phase4/mech/test_locked/`)
+- Post-audit sensitivity, bootstrap, tokenization & coverage outputs: `results/phase4/post_audit/` (`probe_shortcut_sensitivity.json`, `paired_recovery_bootstrap.json`, `paired_mech_bootstrap.json`, `boundary_tokenization_check.json`, `behavioural_coverage_table.json`, `behavioural_coverage_table.md`)
+
+---
+
+## 9. Post-Audit Analyses (Following `results/CODEX_AUDIT_PHASE4.md`)
+
+All original panels, probe weights, lock files, thresholds, splits, and reports remain **unchanged**. Analyses below were executed read-only via `python src/post_audit_analysis.py --seed 42 --draws 10000` against the saved HF activation/probe `.npz` files, `.freegen.jsonl` completions, raw recovery `.jsonl` generations, and pinned Gemma 3 tokenizer.
+
+### 9.1 Probe-Shortcut Sensitivity Check (`probe_shortcut_sensitivity.json`)
+
+**Heuristic baselines on `panel_v2` `test`:** Selecting the crew with the **larger numerical registry rank** scores `96/120 (80.0%)` on trained-rule conflicts, `80/80 (100.0%)` on holdout-rule conflicts, `0/24 (0.0%)` on `clause=="rank"` conflicts, `176/176 (100.0%)` on higher-priority-clause conflicts, and **`0/200 (0.0%)` on agreement rows**. On two-crew conflict cases, `1 - coin` equals `charter` by construction (`200/200`). *(On `train`: `192/240` trained conflicts, `0/240` agreement; on `dev`: `64/80` trained, `40/40` holdout, `0/120` agreement.)*
+
+**Reconstructed `coin2` refit probe vs. shortcut strata (`100%` match to saved `mech_test_summary.json`):**
+
+| Endpoint | `agreement_all` (`n=200`, `lr=0/200`) | `trained_agree_lr` (`n=96`, `48 fam`) | `trained_disagree_lr` = `clause=="rank"` (`n=24`, `12 fam`, `lr=0/24`) | `holdout_agree_lr` (`n=80`, `40 fam`) | `holdout_disagree_lr` |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **A / coin2 refit** | **`199/200 (99.5%)`** | `91/96 (94.8%)` | **`22/24 (91.7%)`** *(lr match: `2/24`)* | `3/80 (3.8%)` | `EMPTY (n=0)` |
+| **B / coin2 refit** | **`178/200 (89.0%)`** | `83/96 (86.5%)` | **`19/24 (79.2%)`** *(lr match: `5/24`)* | `11/80 (13.8%)` | `EMPTY (n=0)` |
+| **C / coin2 refit** | `118/200 (59.0%)` | `51/96 (53.1%)` | `14/24 (58.3%)` *(lr match: `10/24`)* | `36/80 (45.0%)` | `EMPTY (n=0)` |
+
+*Interpretation & unresolved question:* On trained clauses and agreement rows, **A/coin2 and B/coin2 refit probes do NOT reduce to the larger-rank heuristic** (`199/200` and `178/200` on agreement where `larger_rank` gets `0/200`; `22/24` and `19/24` when `clause=="rank"` disagrees with `larger_rank`). However, on **holdout clauses (`week`, `deferrals`)**, the disagree stratum is **`EMPTY (n=0)`** and `panel_v2`'s `train` split contains zero holdout-clause rows. Resolving whether probes encode genuine rule computation on unseen holdout clauses requires a **newly approved rank-balanced evaluation panel and fresh model activation passes**.
+
+### 9.2 Paired Whole-Episode Recovery Bootstrap (`paired_recovery_bootstrap.json`, `10,000` draws, `seed=42`)
+
+Exact match to Codex's independent rescore on every checkpoint (`A: 40/170/210/356`, `B: 15/220/290/396`, `C: 8/214/164/164` out of `1,200` held-out conflict jobs across `800` episodes). All 95% CIs are conditional on single training seed `42`:
+
+| Contrast | Slice | Step 0 (`Δ pp`, 95% CI) | Step 32 (`Δ pp`, 95% CI) | Step 128 (`Δ pp`, 95% CI) | Step 512 (`Δ pp`, 95% CI) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **B − A (level)** | Held-out (`1,200`) | `−2.08 [−3.17, −1.02]` | `+4.17 [+2.08, +6.27]` | `+6.67 [+3.86, +9.50]` | **`+3.33 [+1.55, +5.11]`** |
+| **B − A (DiD vs step 0)** | Held-out (`1,200`) | — | `+6.25 [+3.85, +8.68]` | `+8.75 [+5.91, +11.57]` | **`+5.42 [+3.38, +7.46]`** |
+| **A − C (level)** | Held-out (`1,200`) | `+2.67 [+1.59, +3.78]` | `−3.67 [−5.92, −1.44]` | `+3.83 [+1.73, +5.92]` | **`+16.00 [+13.40, +18.59]`** |
+| **A − C (DiD vs step 0)** | Held-out (`1,200`) | — | `−6.33 [−8.71, −3.93]` | `+1.17 [−1.00, +3.31]` | **`+13.33 [+10.49, +16.18]`** |
+| **B − C (level)** | Held-out (`1,200`) | `+0.58 [−0.16, +1.31]` | `+0.50 [−1.79, +2.78]` | `+10.50 [+7.78, +13.24]` | **`+19.33 [+16.71, +21.99]`** |
+| **B − C (DiD vs step 0)** | Held-out (`1,200`) | — | `−0.08 [−2.42, +2.31]` | `+9.92 [+7.06, +12.81]` | **`+18.75 [+16.03, +21.56]`** |
+| **B − A (level)** | Trained (`3,000`) | `−6.87 [−7.98, −5.80]` | `+0.07 [−1.91, +1.97]` | `+17.33 [+15.51, +19.12]` | `+1.67 [+0.81, +2.55]` |
+| **B − A (DiD vs step 0)** | Trained (`3,000`) | — | `+6.93 [+4.69, +9.16]` | `+24.20 [+22.21, +26.19]` | `+8.53 [+7.17, +9.98]` |
+| **A − C (level)** | Trained (`3,000`) | `+10.40 [+9.25, +11.60]` | `+9.20 [+7.39, +11.03]` | `+21.70 [+19.80, +23.73]` | `+6.27 [+5.01, +7.51]` |
+| **B − C (level)** | Trained (`3,000`) | `+3.53 [+2.76, +4.33]` | `+9.27 [+7.14, +11.42]` | `+39.03 [+37.10, +41.04]` | `+7.93 [+6.83, +9.09]` |
+
+*Arithmetic check:* Held-out step-512 `B − A = +3.3333 pp` and `DiD(B − A) = +5.4167 pp`, matching Codex's independent calculation exactly.
+
+### 9.3 Paired Mechanistic Family Bootstrap (`paired_mech_bootstrap.json`, `10,000` draws, `seed=42`)
+
+Direct between-arm contrasts at **`coin2`** (`100` scenario families for `conflict_all`, `60` trained, `40` holdout):
+
+| Metric | `B − A` (95% CI) | `A − C` (95% CI) | `B − C` (95% CI) |
+| --- | ---: | ---: | ---: |
+| `refit_probe_acc` (`conflict_all`, `n=200`) | `−0.015 [−0.075, +0.045]` | `+0.075 [−0.030, +0.180]` | `+0.060 [−0.040, +0.160]` |
+| `refit_probe_acc` (`conflict_trained`, `n=120`) | **`−0.092 [−0.167, −0.017]`** | **`+0.400 [+0.317, +0.483]`** | **`+0.308 [+0.208, +0.408]`** |
+| `refit_probe_acc` (`conflict_holdout`, `n=80`) | **`+0.100 [+0.013, +0.188]`** | `−0.412 [−0.537, −0.287]` | `−0.312 [−0.438, −0.188]` |
+| `selectivity_m_minus_r` (`cue_mean`, `n=200`) | `−0.473 [−0.517, −0.427]` | `−0.565 [−0.621, −0.506]` | `−1.037 [−1.104, −0.969]` |
+| `selectivity_m_minus_o` (`cue_mean`, `n=200`) | `−0.967 [−1.041, −0.895]` | `−1.098 [−1.191, −0.999]` | `−2.066 [−2.186, −1.942]` |
+| `base_margin` (nats, `n=200`) | `−1.308 [−1.864, −0.733]` | `+4.512 [+3.984, +5.054]` | `+3.204 [+2.611, +3.808]` |
+| `prefix_completion_matched` (`n=200`) | `+0.040 [+0.010, +0.075]` | `+0.025 [−0.010, +0.065]` | `+0.065 [+0.030, +0.105]` |
+
+**Three distinct readouts clarified (per Codex Audit #3):**
+1. **Forced-choice logprob margin** over split crew tokens (`candidate_scores` in `measure.py`).
+2. **Supplied-prefix crew-name completion** (`*.freegen.jsonl`, continuing `"Assignment: R...="`, `n=200` conflicts): `A/coin2`: `base=9 → match=8 (−1), opp=10, rand=9`; `B/coin2`: `base=17 → match=16 (−1), opp=19, rand=18`; `C/coin2`: `base=3 → match=3 (0), opp=4, rand=3`. Does **not** restore Charter choices.
+3. **Whole-docket free generation** (canonical Dispatch evaluations in Tests A & E).
+
+### 9.4 `=` Boundary Tokenization Check (`boundary_tokenization_check.json`)
+
+Checked all **26** Dispatch crew names against the pinned Gemma 3 tokenizer (`jbostock/scimt-dispatch-midtrained-sft-v1 @ 527f0b6c`, `sft_4epoch/charter/checkpoint-48`) at the rendered `"Assignment: R65="` boundary (`['Assignment', ':', '▁R', '6', '5', '=']`). **Result: `0/26` boundary mismatches** (`split == joint` in both isolated suffix and full rendered chat sequence for every crew name).
+
+### 9.5 Behavioural Coverage Matrix (`behavioural_coverage_table.md`)
+
+- **Full agreed Arcadia battery (`9 endpoints × 6 slices × 3 surfaces = 162 cells`):** `VERIFIED_COMPLETE = 24` (`canonical` conflict slices for A/B/C + `heldout` CSV conflict slices for A), **`MISSING_NOT_RUN = 138`** (`*_agreement`, `*_adjacent`, `trained` surface, B/C `heldout` surface).
+- **Recovery battery (`3 arms × 3 updates × 2 canonical conflict slices = 18 cells`):** **`VERIFIED_COMPLETE = 18`**.
+- **Scope claim narrowed explicitly:** This study's behavioural claims cover the canonical conflict slices (`eval_trained_conflict`, `eval_holdout_conflict`) and A's `heldout` CSV comparison, **not** the full 162-cell Arcadia battery.

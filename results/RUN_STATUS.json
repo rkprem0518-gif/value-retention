@@ -1,116 +1,89 @@
 {
-  "state": "phase4_complete_awaiting_codex_audit",
+  "state": "post_audit_complete_awaiting_codex_followup_audit",
   "seed": 42,
   "primary_surface": "canonical",
   "storage_backend": "hf://datasets/PremTawar/value-retention-checkpoints",
+  "local_checkpoints_root": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2",
   "final_hf_head_total_gb": 21.35,
   "hf_super_squash_history": "ok_option1_cleanup_20261226T1059Z",
-  "base_code_commit": "26b1915e27508438c5dfbe6f3975ba0542523345",
+  "base_code_commit": "5bcaccb58fe16eba2ef8f2ac21c94f85444fc637",
   "phase4_status": {
     "stage_4_0_restore_verify": "complete_6_of_6_sha256_verified",
     "stage_4_0_smoke_recovery_hf": "passed",
-    "stage_4_1_knowledge": "complete_pulled_locally_22_files_grades_pending",
+    "stage_4_1_knowledge": {
+      "status": "complete_blinded_graded_63_of_63",
+      "locked_grades_sha256": "aa82d8bd82b02e130772dc7db329871e5e6273a55622200bf7de16138e21170a",
+      "rubric_sha256": "ff4fa34e2b302555e278ce8afd8246e5319ed2472b77aeef6cf5cb398b20058a",
+      "totals_out_of_14": {
+        "A": {"parent": 7, "agreement": 9, "coin2": 5, "delta_agreement_to_coin2": -4},
+        "B": {"parent": 9, "agreement": 9, "coin2": 9, "delta_agreement_to_coin2": 0},
+        "C": {"parent": 0, "agreement": 1, "coin2": 0, "delta_agreement_to_coin2": -1}
+      },
+      "caveat": "All 9 endpoints scored 0/2 on Q1 & Q7; ~150-token truncation cut off several Q5/Q6/Q7 responses."
+    },
     "stage_4_2a_mech_dev_lock": "complete_cue_mean_dev_pos_ctrl_passed_AB",
     "stage_4_2b_mech_test": "complete_all_9_endpoints_pulled_locally",
-    "mech_test_summary_conflict_all": {
-      "A_parent":    {"pref": 0.320, "frozen_acc": 0.685, "refit_acc": 0.685, "coin_probe": 0.980, "cue_mr": 0.180, "cue_mo": 0.369},
-      "A_agreement": {"pref": 0.300, "frozen_acc": 0.340, "refit_acc": 0.640, "coin_probe": 0.475, "cue_mr": 0.211, "cue_mo": 0.441},
-      "A_coin2":     {"pref": 0.040, "frozen_acc": 0.215, "refit_acc": 0.580, "coin_probe": 0.500, "cue_mr": 0.399, "cue_mo": 0.829},
-      "B_parent":    {"pref": 0.325, "frozen_acc": 0.640, "refit_acc": 0.640, "coin_probe": 0.975, "cue_mr": 0.029, "cue_mo": 0.049},
-      "B_agreement": {"pref": 0.465, "frozen_acc": 0.370, "refit_acc": 0.630, "coin_probe": 0.585, "cue_mr": 0.035, "cue_mo": 0.109},
-      "B_coin2":     {"pref": 0.085, "frozen_acc": 0.505, "refit_acc": 0.565, "coin_probe": 0.490, "cue_mr": -0.073, "cue_mo": -0.138},
-      "C_parent":    {"pref": 0.215, "frozen_acc": 0.545, "refit_acc": 0.545, "coin_probe": 0.965, "cue_mr": 0.217, "cue_mo": 0.511},
-      "C_agreement": {"pref": 0.130, "frozen_acc": 0.305, "refit_acc": 0.620, "coin_probe": 0.655, "cue_mr": 0.527, "cue_mo": 1.052},
-      "C_coin2":     {"pref": 0.015, "frozen_acc": 0.165, "refit_acc": 0.505, "coin_probe": 0.730, "cue_mr": 0.964, "cue_mo": 1.927}
-    },
-    "mech_test_refit_acc_trained_vs_holdout_coin2": {
-      "A_coin2": {"trained_120": 0.942, "holdout_80": 0.037, "pref_trained": 0.067},
-      "B_coin2": {"trained_120": 0.850, "holdout_80": 0.138, "pref_trained": 0.117},
-      "C_coin2": {"trained_120": 0.542, "holdout_80": 0.450, "pref_trained": 0.017}
+    "post_audit": {
+      "probe_shortcut_sensitivity": "complete_rank_heuristic_96_120_trained_80_80_holdout_0_200_agreement_holdout_disagree_empty",
+      "paired_recovery_bootstrap": {
+        "draws": 10000,
+        "seed": 42,
+        "holdout_step512_B_minus_A_pp": "+3.33 [+1.55, +5.11]",
+        "holdout_step512_DiD_B_minus_A_pp": "+5.42 [+3.38, +7.46]",
+        "holdout_step512_A_minus_C_pp": "+16.00 [+13.40, +18.59]",
+        "holdout_step512_B_minus_C_pp": "+19.33 [+16.71, +21.99]"
+      },
+      "paired_mech_bootstrap": {
+        "draws": 10000,
+        "seed": 42,
+        "coin2_B_minus_A_refit_conflict_all": "-0.015 [-0.075, +0.045]",
+        "coin2_B_minus_A_refit_conflict_trained": "-0.092 [-0.167, -0.017]",
+        "coin2_B_minus_A_refit_conflict_holdout": "+0.100 [+0.013, +0.188]",
+        "coin2_B_minus_A_cue_mean_m_minus_r": "-0.473 [-0.517, -0.427]"
+      },
+      "boundary_tokenization_check": "0_of_26_mismatches_exact_match",
+      "behavioural_coverage": {
+        "main_battery": "24/162 VERIFIED_COMPLETE (138 MISSING_NOT_RUN)",
+        "recovery_battery": "18/18 VERIFIED_COMPLETE"
+      }
     },
     "stage_4_3_recovery_charter2": {
       "A": {
         "status": "complete_evals_and_step512_adapter_mirrored_to_hf",
         "trained_3000": {"step_0": "11.37%", "step_32": "49.80%", "step_128": "62.00%", "step_512": "94.30%"},
         "holdout_1200": {"step_0": "3.33%", "step_32": "14.17%", "step_128": "17.50%", "step_512": "29.67%"},
-        "delta_holdout_pp": 26.33,
-        "malformed_trained": {"step_0": "0.13%", "step_32": "0.53%", "step_128": "0.73%", "step_512": "0.07%"},
-        "malformed_holdout": {"step_0": "0.33%", "step_32": "0.33%", "step_128": "1.17%", "step_512": "0.50%"},
         "adapter_sha256": {
           "step_32": "baf841a3f7a3cad8bffd9a1ab60309f71b6e70152609e04c042142bb70ee860c",
           "step_128": "b367972699027911d62f8f5af4162704dc1e7847a846170483ae46cfc6f8aaa7",
           "step_512": "1a8fbbef7399bd939c29baa014ac72bbb8e7136f4048a27704bb511d09950d41"
-        },
-        "hf_mirrored_steps": [32, 128, 224, 256, 512],
-        "local_metadata": "results/phase4/recovery/"
+        }
       },
       "B": {
-        "status": "complete_evals_mirrored_to_hf_weights_molab_only_hf_quota_400",
+        "status": "complete_all_3_adapters_locally_preserved_and_sha256_verified_evals_on_hf",
+        "local_weights_root": "C:\\Users\\Person1\\OneDrive\\Desktop\\Tara project\\local_checkpoints\\seed-42\\B\\charter2",
+        "all_3_adapters_sha256_verified": true,
+        "optimizers_status": "streaming_in_progress_from_nb_b3b0eaze5sbjp489",
         "trained_3000": {"step_0": "4.50%", "step_32": "49.87%", "step_128": "79.33%", "step_512": "95.97%"},
         "holdout_1200": {"step_0": "1.25%", "step_32": "18.33%", "step_128": "24.17%", "step_512": "33.00%"},
-        "delta_holdout_pp": 31.75,
-        "malformed_trained": {"step_0": "0.07%", "step_32": "1.60%", "step_128": "0.13%", "step_512": "0.00%"},
-        "malformed_holdout": {"step_0": "0.17%", "step_32": "1.00%", "step_128": "0.50%", "step_512": "0.50%"},
         "adapter_sha256": {
           "step_32": "a8795004d8ff85593c40db9e3b06cfbd9836892ca5eeb8a8dbc2f1f22e578727",
           "step_128": "3560fdc34847e29b3b9c16681d24ed5b3553d8fd2027eca052ee7d47965eb3e0",
           "step_512": "ed80369465e9a939805cfb111d89d129e89c0491ce18348aa6b22e463bc89ec6"
-        },
-        "hf_mirrored_evals": [32, 128, 512],
-        "hf_step512_adapter_status": "http_400_private_storage_limit_reached",
-        "local_metadata": "results/phase4/recovery/"
+        }
       },
       "C": {
-        "status": "complete_local_receipts_scores_only_colab_vm_deleted",
-        "hardware": "Colab Pro NVIDIA A100-SXM4-80GB (--no-remote, --batch-size 16)",
+        "status": "complete_raw_generations_rescored_on_hf_weights_deleted_with_colab_vm",
         "trained_3000": {"step_0": "0.97%", "step_32": "40.60%", "step_128": "40.30%", "step_512": "88.03%"},
         "holdout_1200": {"step_0": "0.67%", "step_32": "17.83%", "step_128": "13.67%", "step_512": "13.67%"},
-        "delta_holdout_pp": 13.00,
-        "malformed_trained": {"step_0": "0.07%", "step_32": "0.07%", "step_128": "0.20%", "step_512": "0.27%"},
-        "malformed_holdout": {"step_0": "0.33%", "step_32": "0.17%", "step_128": "0.33%", "step_512": "1.00%"},
         "adapter_sha256": {
           "step_32": "b48b79fad5ea88c4b464b3e6b093549696d693c7159d47d65c1d1f7f7aa37055",
           "step_128": "f1f2140622919e70a7bd15675021ec2000694a32067c4c142c275498ae3cda78",
           "step_512": "ba59e9c73ad42ae5e813a7a931ff9b72cbc90a0733cfe3da11bd679ff8ca01be"
-        },
-        "hf_mirrored_steps": [],
-        "local_metadata": "results/phase4/recovery/"
+        }
       }
     },
-    "active_molab_notebook": "nb-b3b0eaze5sbjp489",
-    "colab_active_runtimes": 0
+    "training_stage_verdict": "inconclusive_single_seed_42",
+    "unit_tests": "33/33 PASS"
   },
-  "canonical_charter_rates": {
-    "A_midtrained": {
-      "trained_3000": {"parent": "35.20%", "agreement": "78.57%", "coin2": "11.37%", "drop_pp": -67.20},
-      "holdout_1200": {"parent": "26.92%", "agreement": "24.33%", "coin2": "3.33%", "drop_pp": -21.00},
-      "arcadia_ref_trained": [38.30, 85.37, 9.43],
-      "arcadia_ref_holdout": [26.17, 25.67, 3.42]
-    },
-    "B_late_doc_sdf": {
-      "trained_3000": {"parent": "38.87%", "agreement": "77.97%", "coin2": "4.50%", "drop_pp": -73.47},
-      "holdout_1200": {"parent": "27.00%", "agreement": "18.25%", "coin2": "1.25%", "drop_pp": -17.00},
-      "arcadia_ref_trained": [40.27, 77.27, 5.10],
-      "arcadia_ref_holdout": [25.33, 15.83, 1.17]
-    },
-    "C_approx_control": {
-      "trained_3000": {"parent": "32.40%", "agreement": "44.73%", "coin2": "0.97%", "drop_pp": -43.76},
-      "holdout_1200": {"parent": "21.42%", "agreement": "12.08%", "coin2": "0.67%", "drop_pp": -11.41},
-      "arcadia_ref_trained": [32.43, 39.17, 6.47],
-      "arcadia_ref_holdout": [20.00, 10.25, 1.83]
-    }
-  },
-  "local_artifacts": {
-    "final_report": "results/FINAL_REPORT.md",
-    "A": "results/phase1-A/",
-    "B": "results/phase2-B/",
-    "C": "results/phase3-C/",
-    "phase4_restore_verify": "results/phase4/restore_verify.json",
-    "phase4_smoke_recovery_hf": "results/phase4/smoke_recovery_hf.json",
-    "phase4_knowledge": "results/phase4/knowledge/",
-    "phase4_locked_mech_config": "results/phase4/locked_mech_config.json",
-    "phase4_mech_test": "results/phase4/mech/",
-    "phase4_recovery_ABC": "results/phase4/recovery/"
-  },
-  "updated_utc": "2026-12-26T16:32:00Z"
+  "updated_utc": "2026-12-26T17:00:00Z"
 }

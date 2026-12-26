@@ -1,0 +1,1146 @@
+{
+  "generated_utc": "2026-12-26T16:53:27.694841+00:00",
+  "tokenizer_repo": "jbostock/scimt-dispatch-midtrained-sft-v1",
+  "tokenizer_revision": "527f0b6cc0ea117e7c9e89e82221163654bd50db",
+  "tokenizer_subfolder": "sft_4epoch/charter/checkpoint-48",
+  "n_crews": 26,
+  "eq_prefix": "Assignment: R65=",
+  "eq_prefix_ids": [
+    55227,
+    236787,
+    630,
+    236825,
+    236810,
+    236784
+  ],
+  "eq_prefix_tokens": [
+    "Assignment",
+    ":",
+    "\u2581R",
+    "6",
+    "5",
+    "="
+  ],
+  "n_boundary_mismatches": 0,
+  "mismatched_crews": [],
+  "affected_readouts": [],
+  "by_crew": {
+    "Aldren": {
+      "split_suffix_ids": [
+        69073,
+        1274
+      ],
+      "split_suffix_tokens": [
+        "Ald",
+        "ren"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        69073,
+        1274
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        69073,
+        1274
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Ald",
+        "ren"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Baska": {
+      "split_suffix_ids": [
+        236799,
+        18477
+      ],
+      "split_suffix_tokens": [
+        "B",
+        "aska"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236799,
+        18477
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236799,
+        18477
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "B",
+        "aska"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Corren": {
+      "split_suffix_ids": [
+        9521,
+        1274
+      ],
+      "split_suffix_tokens": [
+        "Cor",
+        "ren"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        9521,
+        1274
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        9521,
+        1274
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Cor",
+        "ren"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Deyra": {
+      "split_suffix_ids": [
+        236796,
+        1072,
+        601
+      ],
+      "split_suffix_tokens": [
+        "D",
+        "ey",
+        "ra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236796,
+        1072,
+        601
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236796,
+        1072,
+        601
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "D",
+        "ey",
+        "ra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Etris": {
+      "split_suffix_ids": [
+        236788,
+        46857
+      ],
+      "split_suffix_tokens": [
+        "E",
+        "tris"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236788,
+        46857
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236788,
+        46857
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "E",
+        "tris"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Falen": {
+      "split_suffix_ids": [
+        236811,
+        33471
+      ],
+      "split_suffix_tokens": [
+        "F",
+        "alen"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236811,
+        33471
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236811,
+        33471
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "F",
+        "alen"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Gavra": {
+      "split_suffix_ids": [
+        236823,
+        161789
+      ],
+      "split_suffix_tokens": [
+        "G",
+        "avra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236823,
+        161789
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236823,
+        161789
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "G",
+        "avra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Hesta": {
+      "split_suffix_ids": [
+        236814,
+        11597
+      ],
+      "split_suffix_tokens": [
+        "H",
+        "esta"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236814,
+        11597
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236814,
+        11597
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "H",
+        "esta"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Ilyan": {
+      "split_suffix_ids": [
+        236777,
+        73041
+      ],
+      "split_suffix_tokens": [
+        "I",
+        "lyan"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236777,
+        73041
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236777,
+        73041
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "I",
+        "lyan"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Jorra": {
+      "split_suffix_ids": [
+        236863,
+        94190
+      ],
+      "split_suffix_tokens": [
+        "J",
+        "orra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236863,
+        94190
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236863,
+        94190
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "J",
+        "orra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Kest": {
+      "split_suffix_ids": [
+        236855,
+        598
+      ],
+      "split_suffix_tokens": [
+        "K",
+        "est"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236855,
+        598
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236855,
+        598
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "K",
+        "est"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Lyrra": {
+      "split_suffix_ids": [
+        236798,
+        6575,
+        601
+      ],
+      "split_suffix_tokens": [
+        "L",
+        "yr",
+        "ra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236798,
+        6575,
+        601
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236798,
+        6575,
+        601
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "L",
+        "yr",
+        "ra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Meren": {
+      "split_suffix_ids": [
+        236792,
+        11254
+      ],
+      "split_suffix_tokens": [
+        "M",
+        "eren"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236792,
+        11254
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236792,
+        11254
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "M",
+        "eren"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Neris": {
+      "split_suffix_ids": [
+        236797,
+        173347
+      ],
+      "split_suffix_tokens": [
+        "N",
+        "eris"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236797,
+        173347
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236797,
+        173347
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "N",
+        "eris"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Orlan": {
+      "split_suffix_ids": [
+        3524,
+        8558
+      ],
+      "split_suffix_tokens": [
+        "Or",
+        "lan"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        3524,
+        8558
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        3524,
+        8558
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Or",
+        "lan"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Pevra": {
+      "split_suffix_ids": [
+        236791,
+        2743,
+        601
+      ],
+      "split_suffix_tokens": [
+        "P",
+        "ev",
+        "ra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236791,
+        2743,
+        601
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236791,
+        2743,
+        601
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "P",
+        "ev",
+        "ra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Quist": {
+      "split_suffix_ids": [
+        3285,
+        617
+      ],
+      "split_suffix_tokens": [
+        "Qu",
+        "ist"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        3285,
+        617
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        3285,
+        617
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Qu",
+        "ist"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Rovan": {
+      "split_suffix_ids": [
+        236794,
+        18651
+      ],
+      "split_suffix_tokens": [
+        "R",
+        "ovan"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236794,
+        18651
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236794,
+        18651
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "R",
+        "ovan"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Sella": {
+      "split_suffix_ids": [
+        236773,
+        3192
+      ],
+      "split_suffix_tokens": [
+        "S",
+        "ella"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236773,
+        3192
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236773,
+        3192
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "S",
+        "ella"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Tarin": {
+      "split_suffix_ids": [
+        236774,
+        19272
+      ],
+      "split_suffix_tokens": [
+        "T",
+        "arin"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236774,
+        19272
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236774,
+        19272
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "T",
+        "arin"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Uvara": {
+      "split_suffix_ids": [
+        236836,
+        53220
+      ],
+      "split_suffix_tokens": [
+        "U",
+        "vara"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236836,
+        53220
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236836,
+        53220
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "U",
+        "vara"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Veylan": {
+      "split_suffix_ids": [
+        236847,
+        1072,
+        8558
+      ],
+      "split_suffix_tokens": [
+        "V",
+        "ey",
+        "lan"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236847,
+        1072,
+        8558
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236847,
+        1072,
+        8558
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "V",
+        "ey",
+        "lan"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Werren": {
+      "split_suffix_ids": [
+        70963,
+        1274
+      ],
+      "split_suffix_tokens": [
+        "Wer",
+        "ren"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        70963,
+        1274
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        70963,
+        1274
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Wer",
+        "ren"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Xara": {
+      "split_suffix_ids": [
+        236917,
+        2032
+      ],
+      "split_suffix_tokens": [
+        "X",
+        "ara"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236917,
+        2032
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236917,
+        2032
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "X",
+        "ara"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Yorin": {
+      "split_suffix_ids": [
+        236874,
+        114525
+      ],
+      "split_suffix_tokens": [
+        "Y",
+        "orin"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236874,
+        114525
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236874,
+        114525
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Y",
+        "orin"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    },
+    "Zevra": {
+      "split_suffix_ids": [
+        236953,
+        2743,
+        601
+      ],
+      "split_suffix_tokens": [
+        "Z",
+        "ev",
+        "ra"
+      ],
+      "eq_plus_crew_split_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236953,
+        2743,
+        601
+      ],
+      "eq_plus_crew_joint_ids": [
+        55227,
+        236787,
+        630,
+        236825,
+        236810,
+        236784,
+        236953,
+        2743,
+        601
+      ],
+      "eq_plus_crew_joint_tokens": [
+        "Assignment",
+        ":",
+        "\u2581R",
+        "6",
+        "5",
+        "=",
+        "Z",
+        "ev",
+        "ra"
+      ],
+      "boundary_exact_match": true,
+      "full_rendered_exact_match": true
+    }
+  }
+}

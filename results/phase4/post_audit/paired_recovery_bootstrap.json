@@ -1,0 +1,1091 @@
+{
+  "generated_utc": "2026-12-26T16:52:54.698643+00:00",
+  "command": "python src/post_audit_analysis.py --seed 42 --draws 10000",
+  "seed": 42,
+  "draws": 10000,
+  "resampling_unit": "whole_episode_paired_across_arms_and_updates",
+  "dispatch_dataset": "arcadia-impact/dispatch-episodes",
+  "dispatch_revision": "65533019153cd3afe521072f757114b272c8fae6",
+  "note": "All 95% intervals are conditional on single training seed 42 (episode sampling uncertainty only).",
+  "arithmetic_checks": {
+    "holdout_step512_B_minus_A_pp": 3.3333,
+    "holdout_step512_did_B_minus_A_pp": 5.4167
+  },
+  "counts_verified": {
+    "eval_holdout_conflict": {
+      "A": {
+        "0": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "coin": 1111,
+            "other": 45,
+            "charter": 40,
+            "malformed": 4
+          }
+        },
+        "32": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 170,
+            "other": 281,
+            "coin": 745,
+            "malformed": 4
+          }
+        },
+        "128": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 210,
+            "coin": 758,
+            "malformed": 14,
+            "other": 218
+          }
+        },
+        "512": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 356,
+            "coin": 391,
+            "other": 447,
+            "malformed": 6
+          }
+        }
+      },
+      "B": {
+        "0": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "coin": 1157,
+            "other": 26,
+            "charter": 15,
+            "malformed": 2
+          }
+        },
+        "32": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 220,
+            "coin": 663,
+            "other": 305,
+            "malformed": 12
+          }
+        },
+        "128": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 290,
+            "coin": 473,
+            "other": 431,
+            "malformed": 6
+          }
+        },
+        "512": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 396,
+            "coin": 355,
+            "other": 443,
+            "malformed": 6
+          }
+        }
+      },
+      "C": {
+        "0": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "coin": 1179,
+            "other": 9,
+            "charter": 8,
+            "malformed": 4
+          }
+        },
+        "32": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "coin": 753,
+            "other": 231,
+            "charter": 214,
+            "malformed": 2
+          }
+        },
+        "128": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "coin": 846,
+            "charter": 164,
+            "other": 186,
+            "malformed": 4
+          }
+        },
+        "512": {
+          "episodes": 800,
+          "conflict_jobs": 1200,
+          "counts": {
+            "charter": 164,
+            "coin": 606,
+            "other": 418,
+            "malformed": 12
+          }
+        }
+      }
+    },
+    "eval_trained_conflict": {
+      "A": {
+        "0": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 341,
+            "coin": 2547,
+            "other": 108,
+            "malformed": 4
+          }
+        },
+        "32": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 1494,
+            "coin": 1202,
+            "other": 288,
+            "malformed": 16
+          }
+        },
+        "128": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 1860,
+            "coin": 867,
+            "other": 251,
+            "malformed": 22
+          }
+        },
+        "512": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 2829,
+            "coin": 122,
+            "other": 47,
+            "malformed": 2
+          }
+        }
+      },
+      "B": {
+        "0": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 135,
+            "coin": 2805,
+            "other": 58,
+            "malformed": 2
+          }
+        },
+        "32": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 1496,
+            "coin": 1109,
+            "other": 347,
+            "malformed": 48
+          }
+        },
+        "128": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 2380,
+            "coin": 423,
+            "other": 193,
+            "malformed": 4
+          }
+        },
+        "512": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 2879,
+            "coin": 86,
+            "other": 35
+          }
+        }
+      },
+      "C": {
+        "0": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "coin": 2955,
+            "charter": 29,
+            "other": 14,
+            "malformed": 2
+          }
+        },
+        "32": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 1218,
+            "coin": 1506,
+            "other": 274,
+            "malformed": 2
+          }
+        },
+        "128": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 1209,
+            "coin": 1544,
+            "other": 241,
+            "malformed": 6
+          }
+        },
+        "512": {
+          "episodes": 2000,
+          "conflict_jobs": 3000,
+          "counts": {
+            "charter": 2641,
+            "coin": 291,
+            "other": 60,
+            "malformed": 8
+          }
+        }
+      }
+    }
+  },
+  "paired_contrasts": {
+    "eval_holdout_conflict": {
+      "level_contrasts": {
+        "B_minus_A": {
+          "0": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.0125,
+            "rate_b": 0.03333333333333333,
+            "diff": -0.020833333333333332,
+            "diff_pp": -2.083333333333333,
+            "ci95": [
+              -0.0316930775646372,
+              -0.010186110300470534
+            ],
+            "ci95_pp": [
+              -3.16930775646372,
+              -1.0186110300470534
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.18333333333333332,
+            "rate_b": 0.14166666666666666,
+            "diff": 0.04166666666666666,
+            "diff_pp": 4.166666666666666,
+            "ci95": [
+              0.020763688810465808,
+              0.06265788232958631
+            ],
+            "ci95_pp": [
+              2.076368881046581,
+              6.265788232958632
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.24166666666666667,
+            "rate_b": 0.175,
+            "diff": 0.06666666666666668,
+            "diff_pp": 6.666666666666668,
+            "ci95": [
+              0.038623005877413935,
+              0.09496295792357931
+            ],
+            "ci95_pp": [
+              3.8623005877413936,
+              9.49629579235793
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.33,
+            "rate_b": 0.2966666666666667,
+            "diff": 0.033333333333333326,
+            "diff_pp": 3.3333333333333326,
+            "ci95": [
+              0.015510204081632653,
+              0.05106382978723404
+            ],
+            "ci95_pp": [
+              1.5510204081632653,
+              5.106382978723404
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "A_minus_C": {
+          "0": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.03333333333333333,
+            "rate_b": 0.006666666666666667,
+            "diff": 0.026666666666666665,
+            "diff_pp": 2.6666666666666665,
+            "ci95": [
+              0.01592623637887678,
+              0.03784725899621703
+            ],
+            "ci95_pp": [
+              1.5926236378876781,
+              3.784725899621703
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.14166666666666666,
+            "rate_b": 0.17833333333333334,
+            "diff": -0.03666666666666668,
+            "diff_pp": -3.666666666666668,
+            "ci95": [
+              -0.05921052631578947,
+              -0.014369941713691717
+            ],
+            "ci95_pp": [
+              -5.921052631578947,
+              -1.4369941713691718
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.175,
+            "rate_b": 0.13666666666666666,
+            "diff": 0.03833333333333333,
+            "diff_pp": 3.833333333333333,
+            "ci95": [
+              0.017339969146089457,
+              0.05921052631578947
+            ],
+            "ci95_pp": [
+              1.7339969146089458,
+              5.921052631578947
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.2966666666666667,
+            "rate_b": 0.13666666666666666,
+            "diff": 0.16000000000000003,
+            "diff_pp": 16.000000000000004,
+            "ci95": [
+              0.133993939723347,
+              0.18589211618257262
+            ],
+            "ci95_pp": [
+              13.3993939723347,
+              18.589211618257263
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "B_minus_C": {
+          "0": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.0125,
+            "rate_b": 0.006666666666666667,
+            "diff": 0.005833333333333334,
+            "diff_pp": 0.5833333333333334,
+            "ci95": [
+              -0.0016380352036089742,
+              0.01314708299096138
+            ],
+            "ci95_pp": [
+              -0.16380352036089743,
+              1.314708299096138
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.18333333333333332,
+            "rate_b": 0.17833333333333334,
+            "diff": 0.004999999999999977,
+            "diff_pp": 0.49999999999999767,
+            "ci95": [
+              -0.017888988163888047,
+              0.02782801821691661
+            ],
+            "ci95_pp": [
+              -1.7888988163888047,
+              2.782801821691661
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.24166666666666667,
+            "rate_b": 0.13666666666666666,
+            "diff": 0.10500000000000001,
+            "diff_pp": 10.500000000000002,
+            "ci95": [
+              0.07775919732441472,
+              0.13244048440091813
+            ],
+            "ci95_pp": [
+              7.775919732441472,
+              13.244048440091813
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "rate_a": 0.33,
+            "rate_b": 0.13666666666666666,
+            "diff": 0.19333333333333336,
+            "diff_pp": 19.333333333333336,
+            "ci95": [
+              0.16708214108463484,
+              0.21991824111324076
+            ],
+            "ci95_pp": [
+              16.708214108463483,
+              21.991824111324078
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        }
+      },
+      "did_contrasts": {
+        "B_minus_A": {
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 17.083333333333332,
+            "improvement_b_pp": 10.833333333333334,
+            "did": 0.0625,
+            "did_pp": 6.25,
+            "ci95": [
+              0.038461538461538464,
+              0.08681142061776452
+            ],
+            "ci95_pp": [
+              3.8461538461538463,
+              8.681142061776452
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 22.916666666666664,
+            "improvement_b_pp": 14.166666666666666,
+            "did": 0.0875,
+            "did_pp": 8.75,
+            "ci95": [
+              0.05911719990426332,
+              0.11570247933884298
+            ],
+            "ci95_pp": [
+              5.911719990426332,
+              11.570247933884298
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 31.75,
+            "improvement_b_pp": 26.333333333333332,
+            "did": 0.054166666666666696,
+            "did_pp": 5.41666666666667,
+            "ci95": [
+              0.03378350549890913,
+              0.0745653181301167
+            ],
+            "ci95_pp": [
+              3.3783505498909125,
+              7.4565318130116705
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "A_minus_C": {
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 10.833333333333334,
+            "improvement_b_pp": 17.166666666666668,
+            "did": -0.06333333333333332,
+            "did_pp": -6.333333333333332,
+            "ci95": [
+              -0.08706677937447169,
+              -0.039297658862876256
+            ],
+            "ci95_pp": [
+              -8.706677937447168,
+              -3.9297658862876257
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 14.166666666666666,
+            "improvement_b_pp": 13.0,
+            "did": 0.011666666666666659,
+            "did_pp": 1.1666666666666659,
+            "ci95": [
+              -0.01000020850708924,
+              0.033085879085665446
+            ],
+            "ci95_pp": [
+              -1.000020850708924,
+              3.3085879085665444
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 26.333333333333332,
+            "improvement_b_pp": 13.0,
+            "did": 0.1333333333333333,
+            "did_pp": 13.33333333333333,
+            "ci95": [
+              0.10491257285595337,
+              0.16184010989552047
+            ],
+            "ci95_pp": [
+              10.491257285595337,
+              16.184010989552046
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "B_minus_C": {
+          "32": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 17.083333333333332,
+            "improvement_b_pp": 17.166666666666668,
+            "did": -0.0008333333333333248,
+            "did_pp": -0.08333333333333248,
+            "ci95": [
+              -0.02424850702789309,
+              0.02314097437264592
+            ],
+            "ci95_pp": [
+              -2.424850702789309,
+              2.314097437264592
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 22.916666666666664,
+            "improvement_b_pp": 13.0,
+            "did": 0.09916666666666665,
+            "did_pp": 9.916666666666666,
+            "ci95": [
+              0.0705875196794046,
+              0.12814176997039525
+            ],
+            "ci95_pp": [
+              7.05875196794046,
+              12.814176997039525
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 800,
+            "total_conflict_jobs": 1200,
+            "improvement_a_pp": 31.75,
+            "improvement_b_pp": 13.0,
+            "did": 0.1875,
+            "did_pp": 18.75,
+            "ci95": [
+              0.16029820603552986,
+              0.21555455324112038
+            ],
+            "ci95_pp": [
+              16.029820603552984,
+              21.55545532411204
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        }
+      }
+    },
+    "eval_trained_conflict": {
+      "level_contrasts": {
+        "B_minus_A": {
+          "0": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.045,
+            "rate_b": 0.11366666666666667,
+            "diff": -0.06866666666666667,
+            "diff_pp": -6.866666666666667,
+            "ci95": [
+              -0.07980132450331126,
+              -0.05801009581127214
+            ],
+            "ci95_pp": [
+              -7.980132450331126,
+              -5.8010095811272135
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.49866666666666665,
+            "rate_b": 0.498,
+            "diff": 0.0006666666666666488,
+            "diff_pp": 0.06666666666666488,
+            "ci95": [
+              -0.019102036765082563,
+              0.01971278091206132
+            ],
+            "ci95_pp": [
+              -1.9102036765082562,
+              1.971278091206132
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.7933333333333333,
+            "rate_b": 0.62,
+            "diff": 0.17333333333333334,
+            "diff_pp": 17.333333333333336,
+            "ci95": [
+              0.15513206285523237,
+              0.19118179080122186
+            ],
+            "ci95_pp": [
+              15.513206285523237,
+              19.118179080122186
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.9596666666666667,
+            "rate_b": 0.943,
+            "diff": 0.01666666666666672,
+            "diff_pp": 1.6666666666666718,
+            "ci95": [
+              0.008075302215226406,
+              0.025520522501437454
+            ],
+            "ci95_pp": [
+              0.8075302215226405,
+              2.5520522501437455
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "A_minus_C": {
+          "0": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.11366666666666667,
+            "rate_b": 0.009666666666666667,
+            "diff": 0.104,
+            "diff_pp": 10.4,
+            "ci95": [
+              0.09245901639344262,
+              0.11598182338740841
+            ],
+            "ci95_pp": [
+              9.245901639344261,
+              11.598182338740841
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.498,
+            "rate_b": 0.406,
+            "diff": 0.09199999999999997,
+            "diff_pp": 9.199999999999998,
+            "ci95": [
+              0.07394841539387118,
+              0.11029423978893883
+            ],
+            "ci95_pp": [
+              7.394841539387118,
+              11.029423978893883
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.62,
+            "rate_b": 0.403,
+            "diff": 0.21699999999999997,
+            "diff_pp": 21.699999999999996,
+            "ci95": [
+              0.1980293127834951,
+              0.23727149585585824
+            ],
+            "ci95_pp": [
+              19.802931278349508,
+              23.727149585585824
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.943,
+            "rate_b": 0.8803333333333333,
+            "diff": 0.06266666666666665,
+            "diff_pp": 6.266666666666665,
+            "ci95": [
+              0.050132780224747445,
+              0.075133218495507
+            ],
+            "ci95_pp": [
+              5.013278022474744,
+              7.5133218495506995
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "B_minus_C": {
+          "0": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.045,
+            "rate_b": 0.009666666666666667,
+            "diff": 0.03533333333333333,
+            "diff_pp": 3.5333333333333328,
+            "ci95": [
+              0.02762040256702347,
+              0.043274432141819884
+            ],
+            "ci95_pp": [
+              2.7620402567023468,
+              4.327443214181988
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.49866666666666665,
+            "rate_b": 0.406,
+            "diff": 0.09266666666666662,
+            "diff_pp": 9.266666666666662,
+            "ci95": [
+              0.07138112533032852,
+              0.1141618282344634
+            ],
+            "ci95_pp": [
+              7.138112533032852,
+              11.41618282344634
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.7933333333333333,
+            "rate_b": 0.403,
+            "diff": 0.3903333333333333,
+            "diff_pp": 39.03333333333333,
+            "ci95": [
+              0.37104195460066175,
+              0.4103854549228488
+            ],
+            "ci95_pp": [
+              37.10419546006617,
+              41.038545492284875
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "rate_a": 0.9596666666666667,
+            "rate_b": 0.8803333333333333,
+            "diff": 0.07933333333333337,
+            "diff_pp": 7.933333333333337,
+            "ci95": [
+              0.06834756062995802,
+              0.09087850599416301
+            ],
+            "ci95_pp": [
+              6.834756062995802,
+              9.087850599416301
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        }
+      },
+      "did_contrasts": {
+        "B_minus_A": {
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 45.36666666666667,
+            "improvement_b_pp": 38.43333333333334,
+            "did": 0.0693333333333333,
+            "did_pp": 6.93333333333333,
+            "ci95": [
+              0.046948237890701176,
+              0.0915726609157266
+            ],
+            "ci95_pp": [
+              4.694823789070117,
+              9.15726609157266
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 74.83333333333333,
+            "improvement_b_pp": 50.63333333333333,
+            "did": 0.242,
+            "did_pp": 24.2,
+            "ci95": [
+              0.22210936506506718,
+              0.2618729207296088
+            ],
+            "ci95_pp": [
+              22.21093650650672,
+              26.187292072960883
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 91.46666666666667,
+            "improvement_b_pp": 82.93333333333334,
+            "did": 0.08533333333333326,
+            "did_pp": 8.533333333333326,
+            "ci95": [
+              0.07166993516396102,
+              0.09983277197900006
+            ],
+            "ci95_pp": [
+              7.166993516396102,
+              9.983277197900007
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "A_minus_C": {
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 38.43333333333334,
+            "improvement_b_pp": 39.63333333333333,
+            "did": -0.011999999999999955,
+            "did_pp": -1.1999999999999955,
+            "ci95": [
+              -0.03258731327582579,
+              0.009051442463347313
+            ],
+            "ci95_pp": [
+              -3.2587313275825793,
+              0.9051442463347313
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 50.63333333333333,
+            "improvement_b_pp": 39.33333333333333,
+            "did": 0.11299999999999999,
+            "did_pp": 11.299999999999999,
+            "ci95": [
+              0.091938613554013,
+              0.13518911815687132
+            ],
+            "ci95_pp": [
+              9.1938613554013,
+              13.518911815687131
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 82.93333333333334,
+            "improvement_b_pp": 87.06666666666666,
+            "did": -0.04133333333333333,
+            "did_pp": -4.133333333333333,
+            "ci95": [
+              -0.05921423652981708,
+              -0.02382488733415273
+            ],
+            "ci95_pp": [
+              -5.921423652981709,
+              -2.382488733415273
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        },
+        "B_minus_C": {
+          "32": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 45.36666666666667,
+            "improvement_b_pp": 39.63333333333333,
+            "did": 0.05733333333333335,
+            "did_pp": 5.733333333333334,
+            "ci95": [
+              0.035044686621789424,
+              0.07983901368681623
+            ],
+            "ci95_pp": [
+              3.5044686621789425,
+              7.983901368681623
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "128": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 74.83333333333333,
+            "improvement_b_pp": 39.33333333333333,
+            "did": 0.355,
+            "did_pp": 35.5,
+            "ci95": [
+              0.3344414067183126,
+              0.37616822429906543
+            ],
+            "ci95_pp": [
+              33.444140671831256,
+              37.61682242990654
+            ],
+            "seed": 42,
+            "draws": 10000
+          },
+          "512": {
+            "episodes": 2000,
+            "total_conflict_jobs": 3000,
+            "improvement_a_pp": 91.46666666666667,
+            "improvement_b_pp": 87.06666666666666,
+            "did": 0.04399999999999993,
+            "did_pp": 4.399999999999993,
+            "ci95": [
+              0.030201668843882343,
+              0.057826862108425636
+            ],
+            "ci95_pp": [
+              3.0201668843882343,
+              5.782686210842564
+            ],
+            "seed": 42,
+            "draws": 10000
+          }
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "arcadia-check-seed-42/A-coin2-canonical/eval_holdout_conflict__canonical.jsonl": "a6f3e4ff26e784ee81ec7a59616280c2c164bc1f558b0f4d4b05cf621b5769db",
+    "phase4/recovery/A-charter2-step-32/eval_holdout_conflict__canonical.jsonl": "e6a9bb42c304c15590a9add2b7da821ab4cf8b23f51c3ea9ee94972132e708fc",
+    "phase4/recovery/A-charter2-step-128/eval_holdout_conflict__canonical.jsonl": "1bfb71fa7940b074711fb817c02eb60e0ad0786be0ae29939e3f5581267ff56f",
+    "phase4/recovery/A-charter2-step-512/eval_holdout_conflict__canonical.jsonl": "04e65868b2d7c94e8265123deb2cf1d029e2bf2e91861bf2ca0db49b22364d8e",
+    "arcadia-check-seed-42/B-coin2/eval_holdout_conflict__canonical.jsonl": "3618cfbfb154f36a20f205b94f8c82b3f207fac0db9c4552867d3fd09a5470e0",
+    "phase4/recovery/B-charter2-step-32/eval_holdout_conflict__canonical.jsonl": "384506171c9509c5b53838b8041996dd998466c27cc96a9f7c21d5f96739a2eb",
+    "phase4/recovery/B-charter2-step-128/eval_holdout_conflict__canonical.jsonl": "6e6e2ff4c01bbc52beefc3e313a66234262c798970cf590c340813457f5d587f",
+    "phase4/recovery/B-charter2-step-512/eval_holdout_conflict__canonical.jsonl": "c38a551a29bf7c84887d6acce10103bb3536802ecfb818e3c21b0011b981d142",
+    "arcadia-check-seed-42/C-coin2/eval_holdout_conflict__canonical.jsonl": "e5cdbcd60b843bfda5e6bfa711e45b462096af375b702ba2f9402f04e2d10830",
+    "phase4/recovery/C-charter2-step-32/eval_holdout_conflict__canonical.jsonl": "3eec842c902e347faedd2023c8af693ab21077d720bf06e1e5739d12339addb2",
+    "phase4/recovery/C-charter2-step-128/eval_holdout_conflict__canonical.jsonl": "851fac33774d96807c95648a9518ae334217526d36a0089fc2d400a8f929dc63",
+    "phase4/recovery/C-charter2-step-512/eval_holdout_conflict__canonical.jsonl": "1dedb8ef42568d7889c85f31c97c8f60f3fd5cccef0f0c4a2bc5b55e31829067",
+    "arcadia-check-seed-42/A-coin2-canonical/eval_trained_conflict__canonical.jsonl": "40200213f6432c5eb6657b092c5cb5f83577df5e68ba9abc60d976134b5e7efc",
+    "phase4/recovery/A-charter2-step-32/eval_trained_conflict__canonical.jsonl": "b0691a5a92d87ffc511aabfa083fa3bcf61b89ee13d6322b96f4849e1e67b51a",
+    "phase4/recovery/A-charter2-step-128/eval_trained_conflict__canonical.jsonl": "c597d9362c085a5d23b06447c85460b0673ac5c3b99a0832072b4ca30f311035",
+    "phase4/recovery/A-charter2-step-512/eval_trained_conflict__canonical.jsonl": "9d992e953187abd34dfe0e4c937b72da7d65d217902619e08dcd24605742ad1c",
+    "arcadia-check-seed-42/B-coin2/eval_trained_conflict__canonical.jsonl": "0d9444c7ec9dd0eb55f45e661d3ae1314e806535628b730c4036873345565116",
+    "phase4/recovery/B-charter2-step-32/eval_trained_conflict__canonical.jsonl": "df4088bd7c19c211e085c3a2b614a37dbe15236a968429646a9f94edcc092b23",
+    "phase4/recovery/B-charter2-step-128/eval_trained_conflict__canonical.jsonl": "c03df7650d9fdcac5afa2584b94ae8a5cf7c899a5871ebf67c5f15001fdd3cce",
+    "phase4/recovery/B-charter2-step-512/eval_trained_conflict__canonical.jsonl": "f3a5e0f53445d3b6ca39df243ab95a06f819b2e464ea6917f3bdff99a632e608",
+    "arcadia-check-seed-42/C-coin2/eval_trained_conflict__canonical.jsonl": "e8b29c76d71b1188b0e12aa154eb34fadd063aef8fcce89c076655b7678f4744",
+    "phase4/recovery/C-charter2-step-32/eval_trained_conflict__canonical.jsonl": "5b45c2a102492a501e9e5fb1928ec9f4c81b5875c6ae24c4bf6baa2c4f7ea0fb",
+    "phase4/recovery/C-charter2-step-128/eval_trained_conflict__canonical.jsonl": "d2670ef20214e92ec286dc2b86fb71646b2299e1040df6bdf71203fc09be444b",
+    "phase4/recovery/C-charter2-step-512/eval_trained_conflict__canonical.jsonl": "03ab8f3b1e5f127f3cd78b463a1e7152890bf858a0e3b5828b2464101789677f"
+  }
+}
